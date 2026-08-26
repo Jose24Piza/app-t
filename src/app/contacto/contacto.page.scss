@@ -68,14 +68,14 @@ ion-header[collapse="condense"] {
   border-radius: 20px;
   padding: 30px;
   margin-bottom: 25px;
-  border: 1px solid #ecb460, 0.1;
+  border: 1px solid rgba(#ecb460, 0.1);
   transition: all 0.3s ease;
-  
+
   &:hover {
-    border-color: #ecb460, 0.3;
+    border-color: rgba(#ecb460, 0.3);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   }
-  
+
   .form-header {
     text-align: center;
     margin-bottom: 30px;
@@ -151,11 +151,11 @@ ion-header[collapse="condense"] {
   ion-input, ion-textarea {
     margin-bottom: 20px;
     --background: rgba(13, 16, 20, 0.5);
-    --border-color: #ecb460, 0.3;
+    --border-color: rgba(236, 180, 96, 0.3);
     --border-radius: 10px;
     --highlight-color-focused:  #ecb460;
     --color: #fff;
-    --placeholder-color: #fff, 0.5;
+    --placeholder-color: rgba(255, 255, 255, 0.5);
   }
   
   .submit-btn {
@@ -183,22 +183,22 @@ ion-header[collapse="condense"] {
   border-radius: 20px;
   margin-bottom: 25px;
   overflow: hidden;
-  border: 1px solid #ecb460, 0.1;
+  border: 1px solid rgba(#ecb460, 0.1);
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-5px);
-    border-color: #ecb460 0.3;
+    border-color: rgba(#ecb460, 0.3);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   }
-  
+
   .office-header {
-    background: linear-gradient(135deg, #ecb460, 0.1, #ecb460, 0.05);
+    background: linear-gradient(135deg, rgba(#ecb460, 0.1), rgba(#ecb460, 0.05));
     padding: 20px;
     display: flex;
     align-items: center;
     gap: 10px;
-    border-bottom: 1px solid #ecb460, 0.2;
+    border-bottom: 1px solid rgba(#ecb460, 0.2);
     
     ion-icon {
       color:  #ecb460;
@@ -265,7 +265,7 @@ ion-header[collapse="condense"] {
   .office-social {
     margin-top: 20px;
     padding-top: 15px;
-    border-top: 1px solid #ecb460, 0.1;
+    border-top: 1px solid rgba(#ecb460, 0.1);
     
     strong {
       color: #fff;

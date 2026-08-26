@@ -154,7 +154,10 @@ ion-col {
   width: 100%;
   position: relative;
   overflow: hidden;
-  
+  animation: fadeInUp 0.6s ease-out;
+  animation-fill-mode: both;
+
+
   &::before {
     content: '';
     position: absolute;
@@ -336,11 +339,6 @@ ion-col {
 }
 
 // Animaciones escalonadas para las tarjetas
-.paso-card {
-  animation: fadeInUp 0.6s ease-out;
-  animation-fill-mode: both;
-}
-
 @for $i from 1 through 10 {
   .paso-card:nth-child(#{$i}) {
     animation-delay: #{$i * 0.08}s;

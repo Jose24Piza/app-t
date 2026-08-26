@@ -15,13 +15,6 @@ ion-menu.md ion-list {
 
 ion-menu.md ion-note {
   margin-bottom: 30px;
-}
-
-ion-menu.md ion-list-header {
-  /* styles commented out */
-}
-
-ion-menu.md ion-note {
   padding-left: 10px;
   color: #D2A057;
 }
@@ -79,7 +72,7 @@ ion-menu.ios ion-list {
 
 ion-menu.ios ion-note {
   line-height: 24px;
-  margin-bottom: 20px;
+  margin-bottom: 8px;
 }
 
 ion-menu.ios ion-item {
@@ -105,10 +98,6 @@ ion-menu.ios ion-list-header,
 ion-menu.ios ion-note {
   padding-left: 16px;
   padding-right: 16px;
-}
-
-ion-menu.ios ion-note {
-  margin-bottom: 8px;
 }
 
 ion-note {

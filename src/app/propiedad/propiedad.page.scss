@@ -495,19 +495,14 @@ ion-content {
     --border-color: rgba($color-accent-light, 0.2);
     --border-radius: 10px;
     --highlight-color-focused: $color-accent-light;
-    --color: #ffffff;
+    --color: #ffffff; // ya cubre .native-input / .input-wrapper (heredan color)
     --placeholder-color: rgba(255, 255, 255, 0.4);
-    
-    .native-input {
-      color: #ffffff !important;
-    }
-    
-    .label-text {
+
+    // El label necesita un tono distinto al del texto escrito; ion-input
+    // no expone --label-color, así que hace falta ::ng-deep para llegar
+    // a su Shadow DOM (.label-text no tiene color propio en Ionic).
+    ::ng-deep .label-text {
       color: rgba(255, 255, 255, 0.6) !important;
-    }
-    
-    .input-wrapper {
-      color: #ffffff !important;
     }
   }
   

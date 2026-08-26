@@ -74,17 +74,19 @@ ion-content {
   --clear-button-color: #ecb460;
   --cancel-button-color: #ecb460;
   padding: 0;
-  
-  .searchbar-input-container {
-    .searchbar-input {
-      border: 1px solid rgba(236, 180, 96, 0.2);
-      border-radius: 12px;
-      
-      &:focus {
-        border-color: #ecb460;
-        box-shadow: 0 0 15px rgba(236, 180, 96, 0.1);
-      }
-    }
+
+  // ion-searchbar renderiza el input dentro de su Shadow DOM y no expone
+  // ::part(), así que hace falta ::ng-deep para poder darle borde/foco.
+  ::ng-deep .searchbar-input {
+    border: 1px solid rgba(236, 180, 96, 0.2);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  // Ionic agrega esta clase al host (<ion-searchbar>) cuando el input tiene foco
+  &.searchbar-has-focus ::ng-deep .searchbar-input {
+    border-color: #ecb460;
+    box-shadow: 0 0 15px rgba(236, 180, 96, 0.1);
   }
 }
 

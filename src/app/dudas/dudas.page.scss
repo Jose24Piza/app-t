@@ -156,7 +156,10 @@ ion-header[collapse="condense"] {
   cursor: pointer;
   overflow: hidden;
   position: relative;
-  
+  animation: fadeInUp 0.5s ease-out;
+  animation-fill-mode: both;
+
+
   &::before {
     content: '';
     position: absolute;
@@ -323,32 +326,6 @@ ion-header[collapse="condense"] {
       }
     }
     
-    .contact-link {
-      color: $color-accent-light;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      position: relative;
-      
-      &::after {
-        content: '';
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: $color-accent-light;
-        transition: width 0.3s ease;
-      }
-      
-      &:hover {
-        color: $color-hover;
-        
-        &::after {
-          width: 100%;
-        }
-      }
-    }
   }
 }
 
@@ -380,11 +357,6 @@ ion-header[collapse="condense"] {
 }
 
 // Animaciones escalonadas para los items
-.faq-item {
-  animation: fadeInUp 0.5s ease-out;
-  animation-fill-mode: both;
-}
-
 @for $i from 1 through 6 {
   .faq-item:nth-child(#{$i}) {
     animation-delay: #{$i * 0.08}s;

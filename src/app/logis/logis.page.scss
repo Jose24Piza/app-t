@@ -20,53 +20,7 @@
     flex-direction: column;
     padding: 3%;
   }
-  
-  #contact-form label {
-    margin-bottom: 5px;
-  }
-  
-  #contact-form input {
-    background-color: #15161A;
-    border-radius: 5px;
-    color: #fcfcfc;
-    padding: 10px;
-    margin-bottom: 15px;
-  }
-  ion-segment-button{
-    color: #fff;
-  }
-  
-  #contact-form p {
-    margin: 10px 0;
-  }
-  #contact-form button {
-    
-    background-color: #353940;
-    margin-top: 18px;
-    border: none;
-    border-radius: 5px;
-    color: #fff;
-    padding: 10px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  textarea{
-    background-color: #15161A;
-    border: 2px solid #5C5C5F;
-    color: #fcfcfc;
-    border-radius: 5px;
 
-
-  }
-  
-  #contact-form button:hover {
-    background-color: #777;
-  }
-  .info{
-    background-color: hwb(0 70% 30%);
-    border-radius: 12px;
-    color: #15161A;
-  }
 .f{
     margin-bottom: 2%;
 }
