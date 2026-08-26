@@ -1,0 +1,360 @@
+// Variables de color
+$color-primary: #0D1014;
+$color-secondary: #212934;
+$color-accent: #D2A057;
+$color-accent-light: #ecb460;
+$color-text: #fff;
+$color-text-dark: #212934;
+
+ion-content {
+  --background: none;
+  background-color: $color-primary;
+  position: relative;
+  
+  // Overlay para mejorar legibilidad
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(13, 16, 20, 0.92);
+    pointer-events: none;
+  }
+}
+
+// Logo en el header
+.logTop {
+  height: 45px;
+  width: auto;
+  margin: 0 auto;
+  display: block;
+  
+  @media (max-width: 768px) {
+    height: 35px;
+  }
+}
+
+ion-toolbar {
+  --background: rgba(13, 16, 20, 0.95);
+  --border-color: $color-accent-light;
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+}
+
+// Título del header colapsado
+ion-header[collapse="condense"] {
+  ion-toolbar {
+    --background: transparent;
+    
+    ion-title {
+      color: $color-accent-light;
+      font-size: 2rem;
+      font-weight: 700;
+      
+      @media (max-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+// Card principal de servicios
+.servicios {
+  margin: 20px;
+  background: transparent;
+  box-shadow: none;
+  animation: fadeInUp 0.8s ease-out;
+  
+  .subtitulo {
+    color: $color-accent-light;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+    text-align: left;
+    padding-bottom: 15px;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background: $color-accent-light;
+      border-radius: 2px;
+    }
+    
+    @media (max-width: 768px) {
+      font-size: 2rem;
+      text-align: center;
+      display: block;
+      
+      &::after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+      }
+    }
+  }
+}
+
+// Grid y columnas
+ion-grid {
+  position: relative;
+  z-index: 1;
+}
+
+ion-row {
+  margin: 0 -10px;
+}
+
+// Tarjetas de servicios (versión mejorada con fuentes más grandes)
+.ventajas {
+  background: rgba(33, 41, 52, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 30px 25px;
+  margin: 15px 10px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba($color-accent-light, 0.2);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp 0.8s ease-out;
+  animation-fill-mode: both;
+  
+  &:hover {
+    transform: translateY(-5px);
+    border-color: $color-accent-light;
+    box-shadow: 0 10px 30px rgba($color-accent-light, 0.15);
+    background: rgba(33, 41, 52, 0.9);
+  }
+  
+  // Animaciones escalonadas
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+  
+  // Iconos de Ionic - TAMAÑO AGRANDADO
+  .servicios-icon {
+    font-size: 90px;  /* Aumentado de 70px a 90px */
+    margin: 0 auto 20px;
+    color: #fff;
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      transform: scale(1.1);
+    }
+    
+    @media (max-width: 768px) {
+      font-size: 70px;  /* Aumentado de 50px a 70px en móvil */
+    }
+  }
+  
+  // Imágenes pequeñas - TAMAÑO AGRANDADO
+  .i-peque {
+    width: 100px;  /* Aumentado de 70px a 100px */
+    height: 100px; /* Aumentado de 70px a 100px */
+    margin: 0 auto 20px;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      transform: scale(1.1);
+    }
+    
+    @media (max-width: 768px) {
+      width: 80px;   /* Aumentado de 60px a 80px en móvil */
+      height: 80px;  /* Aumentado de 60px a 80px en móvil */
+    }
+  }
+  
+  h4 {
+    color: $color-accent-light;
+    font-size: 1.5rem;  /* Aumentado de 1.3rem a 1.5rem */
+    font-weight: 700;
+    margin: 15px 0;
+    
+    @media (max-width: 768px) {
+      font-size: 1.3rem;  /* Aumentado de 1.2rem a 1.3rem */
+    }
+  }
+  
+  h6 {
+    color: $color-text;
+    font-size: 1.05rem;  /* Aumentado de 0.95rem a 1.05rem */
+    line-height: 1.7;
+    opacity: 0.95;
+    margin-top: 10px;
+    text-align: center;
+    
+    @media (max-width: 768px) {
+      font-size: 0.95rem;  /* Aumentado de 0.9rem a 0.95rem */
+    }
+  }
+  
+  .ventajas-hr {
+    background: $color-accent-light;
+    height: 2px;
+    width: 60px;  /* Aumentado de 50px a 60px */
+    margin: 15px auto;
+    border: none;
+    border-radius: 2px;
+  }
+}
+
+// Estilo especial para la última tarjeta (que ocupa toda la fila)
+ion-col[size="12"] {
+  &.ventajas {
+    text-align: left;
+    
+    h4, h6 {
+      text-align: center;
+    }
+    
+    .i-peque {
+      float: left;
+      margin-right: 25px;
+      margin-bottom: 15px;
+      
+      @media (max-width: 768px) {
+        float: none;
+        margin: 0 auto 25px;
+      }
+    }
+    
+    .servicios-icon {
+      float: left;
+      margin-right: 25px;
+      margin-bottom: 15px;
+      
+      @media (max-width: 768px) {
+        float: none;
+        margin: 0 auto 25px;
+      }
+    }
+    
+    h6 {
+      text-align: justify;
+      clear: both;
+      font-size: 1.05rem;  /* Consistente con el tamaño aumentado */
+      
+      @media (max-width: 768px) {
+        text-align: center;
+        font-size: 0.95rem;
+      }
+    }
+  }
+}
+
+// Responsive para tablets
+@media (min-width: 769px) and (max-width: 1023px) {
+  .servicios {
+    margin: 15px;
+  }
+  
+  .subtitulo {
+    font-size: 2.2rem;
+  }
+  
+  .ventajas {
+    padding: 25px 20px;
+    
+    h4 {
+      font-size: 1.4rem;  /* Tamaño intermedio para tablet */
+    }
+    
+    .servicios-icon {
+      font-size: 80px;  /* Tamaño intermedio para tablet */
+    }
+    
+    .i-peque {
+      width: 90px;   /* Tamaño intermedio para tablet */
+      height: 90px;  /* Tamaño intermedio para tablet */
+    }
+  }
+}
+
+// Responsive para móviles
+@media (max-width: 767px) {
+  .servicios {
+    margin: 10px;
+    
+    .subtitulo {
+      margin-bottom: 30px;
+    }
+  }
+  
+  .ventajas {
+    padding: 20px 15px;
+    margin: 10px 0;
+    
+    h4 {
+      font-size: 1.3rem;
+    }
+    
+    h6 {
+      font-size: 0.95rem;
+    }
+  }
+  
+  // Ajuste para la última tarjeta en móvil
+  ion-col[size="12"].ventajas {
+    .i-peque, .servicios-icon {
+      float: none;
+      margin: 0 auto 25px;
+      display: block;
+    }
+  }
+}
+
+// Animaciones
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Scrollbar personalizada
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-accent-light;
+  border-radius: 4px;
+  
+  &:hover {
+    background: $color-accent;
+  }
+}
+
+// Ajustes de Ionic Card
+ion-card {
+  --background: transparent;
+  box-shadow: none;
+}
+
+// Reducción de animaciones para accesibilidad
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

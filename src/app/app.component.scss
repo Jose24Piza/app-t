@@ -1,0 +1,141 @@
+ion-menu ion-content {
+  --background: #03060B;
+}
+
+ion-menu.md ion-content {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+ion-menu.md ion-list {
+  padding: 20px 0;
+}
+
+ion-menu.md ion-note {
+  margin-bottom: 30px;
+}
+
+ion-menu.md ion-list-header {
+  /* styles commented out */
+}
+
+ion-menu.md ion-note {
+  padding-left: 10px;
+  color: #D2A057;
+}
+
+ion-menu.md ion-list#inbox-list {
+  border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
+  background-color: #03060B;
+}
+
+ion-menu.md ion-list#inbox-list ion-list-header {
+  font-size: 22px;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+ion-menu.md ion-list ion-list-header {
+  font-size: 16px;
+  margin-bottom: 18px;
+  color: #bc4a15;
+  min-height: 26px;
+}
+
+ion-menu.md ion-item {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  border-radius: 4px;
+  --background: #03060B; /* Background color for unselected items */
+  color: #f9f9f9; /* Text color */
+}
+
+ion-menu.md ion-item.selected {
+  --background: #1E2126; /* Background color for selected item */
+  color: #D2A057; /* Text color for selected item */
+}
+
+ion-menu.md ion-item.selected ion-icon {
+  color: #D2A057; /* Icon color for selected item */
+}
+
+ion-menu.md ion-item ion-icon {
+  color: #f9f9f9; /* Icon color for unselected items */
+}
+
+ion-menu.md ion-item ion-label {
+  font-weight: 500;
+}
+
+ion-menu.ios ion-content {
+  --padding-bottom: 20px;
+}
+
+ion-menu.ios ion-list {
+  padding: 20px 0 0 0;
+}
+
+ion-menu.ios ion-note {
+  line-height: 24px;
+  margin-bottom: 20px;
+}
+
+ion-menu.ios ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 50px;
+}
+
+ion-menu.ios ion-item.selected ion-icon {
+  color: #D2A057; /* Icon color for selected item in iOS */
+}
+
+ion-menu.ios ion-item ion-icon {
+  font-size: 24px;
+  color: #D2A057;
+}
+
+ion-menu.ios ion-list#labels-list ion-list-header {
+  margin-bottom: 8px;
+}
+
+ion-menu.ios ion-list-header,
+ion-menu.ios ion-note {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+ion-menu.ios ion-note {
+  margin-bottom: 8px;
+}
+
+ion-note {
+  display: inline-block;
+  font-size: 16px;
+  color: var(--ion-color-medium-shade);
+}
+
+ion-item.selected {
+  --color: #ffdead; /* Text color for selected item */
+}
+
+.logo {
+  width: 90%;
+  padding: 2%;
+}
+
+/* Add hover effect for unselected items */
+ion-menu.md ion-item:hover:not(.selected) {
+  --background: #353b45; /* Hover background color for unselected items */
+  color: #ffdead; /* Hover text color for unselected items */
+}
+
+ion-menu.md ion-item:hover:not(.selected) ion-icon {
+  color: #ffdead; /* Hover icon color  */
+}
+
+ion-menu.md ion-item:hover:not(.selected) ion-label {
+  color: #ffdead; /* Hover text color*/
+}

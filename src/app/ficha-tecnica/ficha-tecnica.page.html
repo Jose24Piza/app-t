@@ -1,0 +1,207 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="../"></ion-back-button>
+    </ion-buttons>
+    <ion-title> <b>Propiedad: {{ propiedad.clave }}</b></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Contenedor principal centrado con ancho fijo para consistencia -->
+  <div class="content-wrapper">
+    <!-- Contenedor para PDF con márgenes de impresión -->
+    <div #content class="pdf-container cuadro printable-content">
+      
+      <!-- Espacio para margen superior -->
+      <div class="print-margin-top"></div>
+      
+      <!-- Contenido principal con márgenes laterales -->
+      <div class="print-content">
+      <!-- Ficha tecnica -->        
+        <ion-row>
+          <ion-col size="12">
+            <div class="titulo-principal">
+              <h1><b>FICHA TÉCNICA</b></h1>
+            </div>
+          </ion-col>
+        </ion-row>
+      <!-- Precios y logos -->        
+        <ion-row>
+          <ion-col size="2">
+            <img class="logo" src="../../assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png">
+          </ion-col>
+          <ion-col size="8">
+            <ion-row>
+              <ion-col size="12"  >
+                <p class="Precios1">PRECIO DE VENTA: ${{ propiedad.precioV }}.00</p>
+            <div class="linea"></div> 
+                <p class="Precios2" *ngIf="propiedad.precioM">VALOR COMERCIAL: ${{ propiedad.precioM }}.00</p>
+              </ion-col>              
+            </ion-row>
+          </ion-col>
+          <ion-col size="2">
+            <img class="logo" src="../../assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png">
+          </ion-col>
+        </ion-row>
+<!-- Direccion -->
+        <ion-row>
+          <ion-col size="12" >
+            <h2 class="direc"><ion-icon name="location-sharp"></ion-icon> {{ propiedad.colonia }} - CD. {{ propiedad.ciudad }} - {{ propiedad.estado }}</h2>
+          </ion-col>
+        </ion-row>
+
+        <!-- Sección 1: Plantilla y Descripción -->
+        <ion-row class="seccion">
+          <ion-col size-md="6" size="6" class="columna">
+            <h3 class="subtitulo">Casa</h3>
+            <div class="imagen-contenedor" >
+              <img  [src]="propiedad.img" alt="Imagen de la propiedad" class="imagen-propiedad">
+            </div>
+          </ion-col>
+          <ion-col size-md="6" size="6" class="columna">
+            <h3 class="subtitulo">Plano</h3>
+            <div class="imagen-contenedor">
+              <ng-container *ngIf="propiedad.img3; else noImage">
+                <img  [src]="propiedad.img3" alt="Plano de la propiedad" class="imagen-propiedad">
+              </ng-container>
+                  <ng-template #noImage>
+                  <img class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Imagen alternativa">
+                </ng-template>
+            </div>            
+
+          </ion-col>
+        </ion-row>
+
+        <!-- Sección 2: Casa y Plano -->
+        <ion-row class="seccion">
+          <ion-col size-md="6" size="6" class="columna">
+            <h3 class="subtitulo">Plantilla</h3>
+            <div class="imagen-contenedor">
+              <img [src]="propiedad.img2" alt="Imagen de la casa" class="imagen-propiedad">
+            </div>
+          </ion-col>
+          <ion-col size-md="6" size="6" class="columna">
+            <h3 class="subtitulo">Descripción</h3>
+            <div class="descripcion">
+
+<!--Descripcion segun el tipo de venta-->
+                <p *ngIf="propiedad.transaccion === 'Cesion de derechos'">
+                  Las cesiones de derechos o normalmente conocidas como remates bancarios, 
+                  son cuando una persona adquiere un crédito hipotecario ante una institución financiera, 
+                  lo incumple o deja de pagar y entra a cartera vencida. 
+                  La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía, 
+                  recuperando por este medio el préstamo otorgado.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Escritura'">
+                    La escrituración es el proceso legal mediante el cual un fedatario público reconoce a determinada persona como titular 
+                    del inmueble adquirido, a través de una escritura pública que se formaliza con la inscripción en el Registro Público de 
+                    la Propiedad y el Comercio.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Adjudicación'">
+                  Proceso a través del cual la autoridad judicial atribuye la propiedad del bien al mejor postor o 
+                  al acreedor ejecutante, como consecuencia y última instancia de un procedimiento de ejecución de sentencia.
+                </p> 
+                <p *ngIf="propiedad.transaccion === 'Dacion'">
+                  La dación en pago es un mecanismo legal que permite a un deudor saldar una deuda entregando un bien, 
+                  generalmente un inmueble, en lugar de realizar el pago en efectivo. Esto se utiliza comúnmente en el contexto de hipotecas, 
+                  donde el propietario entrega la propiedad al banco para cancelar la deuda pendiente.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Compra/Venta'">
+                  La compraventa es el contrato mediante el cual una persona (el vendedor o propietario) 
+                  se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
+                   a cambio del pago de un precio cierto en dinero.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Renta'">
+                  Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario) 
+                  a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario 
+                  sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Infonavit'">
+                  Compra que actualmente está financiada a través de un préstamo 
+                  hipotecario del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (INFONAVIT).
+                </p>
+
+                <!--aaaaaaaaaaaaaaa-->              
+            </div>
+            <h3 class="subtitulo">Notas</h3>
+              <p>{{ propiedad.descripcion }}</p>
+
+
+          </ion-col>
+        </ion-row>
+ 
+        <!-- Sección de características principales -->
+        <ion-row class="seccion">
+          <ion-col size="12">
+            <div class="caracteristicas-container">
+              <div class="caracteristica-item">
+                <div class="caracteristica-icono">
+                  <ion-icon name="bed"></ion-icon>
+                </div>
+                <div class="caracteristica-texto">
+                  <p class="caracteristica-titulo">Habitaciones</p>
+                  <p class="caracteristica-valor">{{ propiedad.habitaciones || 'N/A' }}</p>
+                </div>
+              </div>
+              
+              <div class="caracteristica-item">
+                <div class="caracteristica-icono">
+                  <ion-icon name="water"></ion-icon>
+                </div>
+                <div class="caracteristica-texto">
+                  <p class="caracteristica-titulo"> Baño{{ propiedad.bat > 1 ? 's' : '' }}</p>
+                  <p class="caracteristica-valor">{{ propiedad.banos || 'N/A' }}</p>
+                </div>
+              </div>
+              
+              <div class="caracteristica-item">
+                <div class="caracteristica-icono">
+                  <ion-icon name="business"></ion-icon>
+                </div>
+                <div class="caracteristica-texto">
+                  <p class="caracteristica-titulo">Terreno</p>
+                  <p class="caracteristica-valor">{{ propiedad.terreno || 'N/A' }} m²</p>
+                </div>
+              </div>
+              
+              <div class="caracteristica-item">
+                <div class="caracteristica-icono">
+                  <ion-icon name="home"></ion-icon>
+                </div>
+                <div class="caracteristica-texto">
+                  <p class="caracteristica-titulo">Construcción</p>
+                  <p class="caracteristica-valor">{{ propiedad.construccion || 'N/A' }} m²</p>
+                </div>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+
+
+      </div>
+      
+      <!-- Espacio para margen inferior -->
+      <div class="print-margin-bottom"></div>
+      
+    </div>
+  </div>
+
+  <!-- Botón de descarga (se ocultará al generar PDF) -->
+  <ion-fab horizontal="end" vertical="bottom" slot="fixed" class="no-print">
+    <ion-fab-button color="danger" (click)="downloadPDF()" [disabled]="isLoading">
+      <ion-icon class="w" name="download"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Spinner de carga -->
+  <div *ngIf="isLoading" class="loading-overlay no-print">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Generando PDF...</p>
+  </div>
+</ion-content>

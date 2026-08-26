@@ -1,0 +1,7 @@
+{
+  "name": "triomphe",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

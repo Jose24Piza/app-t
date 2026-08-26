@@ -1,0 +1,535 @@
+// Variables de color - CORREGIDAS
+$color-primary: #0D1014;
+$color-secondary: #212934;
+$color-accent: #D2A057;
+$color-accent-light: #ecb460;
+$color-accent-hover: #f0c674;
+$color-text: #ffffff;
+$color-text-dark: #212934;
+$color-gold: #D2A057;
+$color-gold-light: #ecb460;
+$color-gold-hover: #f0c674;
+
+// IMPORTANTE: Si $color-accent-light no funciona, usa directamente los valores hexadecimales
+
+ion-content {
+  --background: none;
+  background-color: #0D1014;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(210, 160, 87, 0.03) 0%, rgba(13, 16, 20, 0.98) 100%);
+    pointer-events: none;
+  }
+}
+
+.logTop {
+  height: 45px;
+  width: auto;
+  margin: 0 auto;
+  display: block;
+  
+  @media (max-width: 768px) {
+    height: 35px;
+  }
+}
+
+ion-toolbar {
+  --background: rgba(13, 16, 20, 0.95);
+  --border-color: #ecb460;
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+}
+
+ion-header[collapse="condense"] {
+  ion-toolbar {
+    --background: transparent;
+    
+    ion-title {
+      color: #ecb460;
+      font-size: 2rem;
+      font-weight: 700;
+      
+      @media (max-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+// Contenedor principal
+.terminos-container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+// Card principal
+.terminos-card {
+  background: rgba(33, 41, 52, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(236, 180, 96, 0.1);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+// Header
+.terminos-header {
+  background: linear-gradient(135deg, rgba(236, 180, 96, 0.15), rgba(236, 180, 96, 0.05));
+  padding: 40px 30px 30px;
+  text-align: center;
+  border-bottom: 1px solid rgba(236, 180, 96, 0.1);
+  
+  .header-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, rgba(236, 180, 96, 0.2), rgba(236, 180, 96, 0.05));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(236, 180, 96, 0.3);
+    
+    ion-icon {
+      font-size: 3rem;
+      color: #ecb460;
+    }
+  }
+  
+  .terminos-titulo {
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+    
+    .highlight {
+      color: #ecb460;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #ecb460, transparent);
+        border-radius: 2px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      font-size: 1.8rem;
+    }
+  }
+  
+  .terminos-decoration {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #ecb460, transparent);
+    margin: 20px auto;
+    border-radius: 2px;
+  }
+  
+  .terminos-fecha {
+    color: #ffffff;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin: 0;
+    
+    strong {
+      color: #ecb460;
+      font-weight: 600;
+    }
+  }
+}
+
+// Secciones
+.terminos-section {
+  padding: 30px 30px 20px;
+  border-bottom: 1px solid rgba(236, 180, 96, 0.05);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba(236, 180, 96, 0.02);
+  }
+  
+  &:last-of-type {
+    border-bottom: none;
+  }
+  
+  .section-number {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ecb460;
+    background: rgba(236, 180, 96, 0.1);
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(236, 180, 96, 0.2);
+  }
+  
+  .section-title {
+    color: #ecb460;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 5px 0 15px;
+    
+    @media (max-width: 768px) {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .section-divider {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #ecb460, transparent);
+    margin-bottom: 20px;
+    border-radius: 2px;
+  }
+  
+  .section-content {
+    p {
+      color: #ffffff;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      text-align: justify;
+      margin: 0;
+      opacity: 0.92;
+      
+      strong {
+        color: #ecb460;
+        font-weight: 600;
+      }
+      
+      @media (max-width: 768px) {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+    }
+    
+    .intro-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      opacity: 0.95;
+      
+      strong {
+        color: #ecb460;
+      }
+      
+      @media (max-width: 768px) {
+        font-size: 0.95rem;
+      }
+    }
+  }
+}
+
+// Lista de términos
+.terminos-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    padding: 8px 0;
+    text-align: justify;
+    opacity: 0.92;
+    
+    ion-icon {
+      color: #ecb460;
+      font-size: 1.2rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    
+    @media (max-width: 768px) {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+  }
+}
+
+// Enlaces
+.link-privacidad {
+  color: #ecb460;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #ecb460;
+    transition: width 0.3s ease;
+  }
+  
+  &:hover {
+    color: #f0c674;
+    
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+.link-contacto {
+  color: #ecb460;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    color: #f0c674;
+    text-decoration: underline;
+  }
+}
+
+// Contacto info
+.contact-info {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    background: rgba(13, 16, 20, 0.4);
+    border-radius: 10px;
+    border: 1px solid rgba(236, 180, 96, 0.1);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(13, 16, 20, 0.6);
+      border-color: rgba(236, 180, 96, 0.3);
+      transform: translateX(5px);
+    }
+    
+    ion-icon {
+      color: #ecb460;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    
+    div {
+      strong {
+        color: #ffffff;
+        font-size: 0.85rem;
+        display: block;
+        margin-bottom: 3px;
+        opacity: 0.7;
+      }
+      
+      a {
+        color: #ffffff;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        
+        &:hover {
+          color: #ecb460;
+        }
+      }
+    }
+  }
+}
+
+// Aceptación
+.terminos-aceptacion {
+  margin: 20px 30px 30px;
+  padding: 25px;
+  background: linear-gradient(135deg, rgba(236, 180, 96, 0.12), rgba(236, 180, 96, 0.04));
+  border-radius: 15px;
+  border: 1px solid rgba(236, 180, 96, 0.2);
+  
+  .aceptacion-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    
+    ion-icon {
+      color: #ecb460;
+      font-size: 2rem;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    
+    div {
+      h3 {
+        color: #ecb460;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 8px;
+        
+        @media (max-width: 768px) {
+          font-size: 1rem;
+        }
+      }
+      
+      p {
+        color: #ffffff;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+        opacity: 0.92;
+        
+        @media (max-width: 768px) {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+// Footer
+.terminos-footer {
+  padding: 25px 30px;
+  text-align: center;
+  border-top: 1px solid rgba(236, 180, 96, 0.1);
+  background: rgba(13, 16, 20, 0.3);
+  
+  p {
+    color: #ffffff;
+    font-size: 0.85rem;
+    margin: 0;
+    opacity: 0.7;
+    
+    ion-icon {
+      color: #ecb460;
+      margin-right: 5px;
+    }
+    
+    strong {
+      color: #ecb460;
+      font-weight: 600;
+    }
+  }
+  
+  .footer-sub {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+}
+
+// Animaciones
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.terminos-container {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+// Animaciones escalonadas para secciones
+.terminos-section {
+  animation: fadeInUp 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+@for $i from 1 through 10 {
+  .terminos-section:nth-child(#{$i + 1}) {
+    animation-delay: #{$i * 0.05}s;
+  }
+}
+
+// Scrollbar personalizada
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D1014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ecb460;
+  border-radius: 4px;
+  
+  &:hover {
+    background: #D2A057;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .terminos-container {
+    padding: 10px;
+  }
+  
+  .terminos-header {
+    padding: 30px 20px;
+    
+    .header-icon {
+      width: 60px;
+      height: 60px;
+      
+      ion-icon {
+        font-size: 2.2rem;
+      }
+    }
+  }
+  
+  .terminos-section {
+    padding: 20px 20px 15px;
+  }
+  
+  .terminos-aceptacion {
+    margin: 15px 20px 20px;
+    padding: 20px;
+  }
+  
+  .terminos-footer {
+    padding: 20px;
+  }
+  
+  .contact-info .contact-item {
+    flex-direction: column;
+    text-align: center;
+    
+    ion-icon {
+      margin-bottom: 5px;
+    }
+  }
+}
+
+// Reducción de animaciones para accesibilidad
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

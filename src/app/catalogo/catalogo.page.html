@@ -1,0 +1,176 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-img class="logTop" src="../../assets/imagenes/Logo.png"></ion-img>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Catálogo de Propiedades</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Botón de filtros flotante -->
+  <ion-fab vertical="top" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="toggleSelectOptions()" class="fab-filter">
+      <ion-icon name="funnel-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Panel de filtros -->
+  <div class="filter-panel" [ngClass]="{'filter-visible': showSelects, 'filter-hidden': !showSelects}">
+    <div class="filter-header">
+      <h3>
+        <ion-icon name="options-outline"></ion-icon>
+        Filtros de búsqueda
+      </h3>
+      <ion-button fill="clear" (click)="toggleSelectOptions()" class="close-filter">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-md="4">
+          <ion-select 
+            fill="outline" 
+            id="estado" 
+            [(ngModel)]="estadoSeleccionado" 
+            (ionChange)="filtroEst_Ciu()" 
+            interface="popover" 
+            placeholder="Seleccionar Estado" 
+            class="filter-select">
+            <ion-select-option *ngFor="let estado of estados" [value]="estado.estado">
+              {{ estado.estado }}
+            </ion-select-option>
+          </ion-select>
+        </ion-col>
+        
+        <ion-col size="12" size-md="4">
+          <ion-select 
+            fill="outline" 
+            id="ciudad" 
+            [(ngModel)]="ciudadSeleccionada" 
+            (ionChange)="obtenerPropiedadesxCiu()" 
+            interface="popover" 
+            placeholder="Seleccionar Ciudad" 
+            [disabled]="!ciudades || ciudades.length === 0" 
+            class="filter-select">
+            <ion-select-option *ngFor="let ciudad of ciudades" [value]="ciudad.ciudad">
+              {{ ciudad.ciudad }}
+            </ion-select-option>
+          </ion-select>
+        </ion-col>
+        
+        <ion-col size="12" size-md="4">
+          <ion-select 
+            fill="outline" 
+            id="colonia" 
+            [(ngModel)]="coloniaSeleccionada" 
+            (ionChange)="obtenerPropiedadesxColonia()" 
+            interface="popover" 
+            placeholder="Seleccionar Colonia" 
+            [disabled]="!colonias || colonias.length === 0" 
+            class="filter-select">
+            <ion-select-option *ngFor="let colonia of colonias" [value]="colonia">
+              {{ colonia }}
+            </ion-select-option>
+          </ion-select>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Grid de propiedades -->
+  <div class="propiedades-grid">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-md="6" size-lg="4" *ngFor="let propiedad of propiedades; let i = index">
+          <div class="propiedad-card" [style.animation-delay]="i * 0.05 + 's'">
+            <div class="card-image-container">
+              <img class="propiedad-img" [src]="propiedad.img" alt="Foto de la propiedad">
+              
+              <!-- Etiqueta de transacción -->
+              <div class="card-badge" *ngIf="propiedad?.transaccion">
+                {{ propiedad.transaccion }}
+              </div>
+              
+              <!-- Etiqueta de etapa -->
+              <div class="card-stage" *ngIf="propiedad?.etapa">
+                <ion-icon name="time-outline"></ion-icon>
+                En {{ propiedad.etapa }}
+              </div>
+            </div>
+
+            <div class="card-content">
+              <div class="card-header">
+                <h3 class="card-price">${{ propiedad.precioV | number }} MXN</h3>
+                <p class="card-code">{{ propiedad.clave }}</p>
+              </div>
+              
+              <div class="card-location">
+                <ion-icon name="location-outline"></ion-icon>
+                <b>{{ propiedad.colonia }}</b>
+                <p>{{ propiedad.ciudad }}, {{ propiedad.estado }}</p>
+              </div>
+
+              <div class="card-details">
+                <div class="detail-chip" *ngIf="propiedad?.recamaras">
+                  <ion-icon name="bed-outline"></ion-icon>
+                  <span>{{ propiedad.recamaras }} rec.</span>
+                </div>
+                <div class="detail-chip" *ngIf="propiedad?.bat">
+                  <ion-icon name="water-outline"></ion-icon>
+                  <span>{{ propiedad.bat }} baños</span>
+                </div>
+                <div class="detail-chip" *ngIf="propiedad?.plantas">
+                  <ion-icon name="layers-outline"></ion-icon>
+                  <span>{{ propiedad.plantas }} plantas</span>
+                </div>
+              </div>
+
+              <div class="card-areas" *ngIf="propiedad?.terreno || propiedad?.construccion">
+                <div class="area-item" *ngIf="propiedad?.terreno">
+                  <span class="area-label">Terreno</span>
+                  <span class="area-value">{{ propiedad.terreno }} m²</span>
+                </div>
+                <div class="area-item" *ngIf="propiedad?.construccion">
+                  <span class="area-label">Construcción</span>
+                  <span class="area-value">{{ propiedad.construccion }} m²</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <ion-button class="action-btn view-btn" (click)="Propiedad(propiedad.clave)">
+                <ion-icon slot="start" name="eye-outline"></ion-icon>
+                Ver detalles
+              </ion-button>
+              <ion-button class="action-btn contact-btn" (click)="Agendar()">
+                <ion-icon slot="start" name="person-outline"></ion-icon>
+                Contactar
+              </ion-button>
+              <ion-button class="action-btn whatsapp-btn" (click)="contactar(propiedad)">
+                <ion-icon slot="start" name="logo-whatsapp"></ion-icon>
+                WhatsApp
+              </ion-button>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Mensaje cuando no hay propiedades -->
+  <div class="empty-state" *ngIf="propiedades?.length === 0">
+    <ion-icon name="home-outline"></ion-icon>
+    <h3>No se encontraron propiedades</h3>
+    <p>Intenta con otros filtros de búsqueda</p>
+  </div>
+</ion-content>

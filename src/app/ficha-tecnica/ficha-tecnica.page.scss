@@ -1,0 +1,358 @@
+/* Estilos generales para el contenido */
+.content-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pdf-container {
+  width: 100%;
+  max-width: 210mm; /* Ancho estándar A4 */
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Márgenes para impresión */
+.printable-content {
+  position: relative;
+  min-height: 297mm; /* Alto estándar A4 */
+}
+
+.print-margin-top {
+  height: 2mm; /* Margen superior para impresión */
+}
+
+.print-margin-bottom {
+  height: 2mm; /* Margen inferior para impresión */
+}
+
+.print-content {
+  padding: 0 5mm; /* Márgenes izquierdo y derecho */
+  min-height: calc(297mm - 20mm); /* Alto total menos márgenes */
+}
+
+/* Estilos del título principal */
+.titulo-principal {
+  background-color: #24283A;
+  color: var(--ion-color-primary-contrast);
+  text-align: center;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 8px 0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.titulo-principal h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Secciones con menos espaciado */
+.seccion {
+  margin: 2px 0 !important;
+}
+
+.columna {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.subtitulo {
+  font-family: 'Lovelace';
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 8px !important;
+  font-size: 1.2rem;
+  color: #24283A;
+}
+
+/* CONTENEDORES DE IMAGEN MÁS GRANDES */
+.imagen-contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1px !important;
+  min-height: 200px; /* Altura mínima aumentada */
+
+}
+
+/* IMÁGENES MÁS GRANDES */
+.imagen-propiedad {
+  max-width: 100%;
+  height: auto;
+  max-height: 380px !important; /* Aumentar altura máxima */
+  min-height: 180px; /* Altura mínima */
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  object-fit: cover; /* Mejor ajuste de la imagen */
+}
+
+.descripcion {
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  border-left: 3px solid #24283A;
+  margin-bottom: 8px !important;
+}
+
+.descripcion p {
+  margin: 0;
+  line-height: 1.4;
+  text-align: justify;
+  font-size: 0.9rem;
+}
+
+/* Estilos para impresión - IMÁGENES MÁS GRANDES TAMBIÉN */
+@media print {
+  @page {
+    margin: 15mm;
+    size: A4;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .printable-content {
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .print-margin-top,
+  .print-margin-bottom {
+    display: none;
+  }
+  
+  .print-content {
+    padding: 0;
+    margin: 0;
+  }
+  
+  body {
+    background: white !important;
+  }
+  
+  .titulo-principal {
+    background-color: #24283A !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin: 5px 0 !important;
+    padding: 8px !important;
+  }
+  
+  .seccion {
+    margin: 5px 0 !important;
+  }
+  
+  .imagen-contenedor {
+    min-height: 180px; /* Altura mínima en impresión */
+  }
+  
+  .imagen-propiedad {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    max-height: 220px !important; /* Más grande en impresión */
+    min-height: 160px;
+  }
+  
+  .descripcion {
+    background-color: transparent !important;
+    border-left: 3px solid #24283A !important;
+    padding: 8px !important;
+    margin-bottom: 5px !important;
+  }
+}
+
+/* Spinner de carga */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  color: white;
+}
+
+.loading-overlay ion-spinner {
+  transform: scale(1.5);
+  margin-bottom: 15px;
+}
+
+/* Asegurar que el contenido sea visible en pantalla */
+ion-content {
+  --background: #f5f5f5;
+}
+
+.cuadro {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.Precios2, .Precios1, .direc {
+  font-family: 'Lovelace';
+  font-weight: bold;
+  text-align: center;
+  font-size: clamp(14px, 5vw, 18px);
+  margin: 3px 0 !important;
+}
+
+.Precios1 {
+  font-size: clamp(20px, 6vw, 32px);
+}
+.direc{
+  font-size: clamp(18px, 6vw, 24px);
+}
+.linea {
+  margin: 1px auto !important;
+  border-top: 2px solid black;
+  width: 100%;
+}
+
+/* Responsive para móviles - IMÁGENES MÁS GRANDES TAMBIÉN */
+@media (max-width: 768px) {
+  .seccion {
+    margin: 5px 0 !important;
+  }
+  
+  .columna {
+    padding: 5px;
+  }
+  
+  .subtitulo {
+    font-size: 1.1rem;
+    margin-bottom: 5px !important;
+  }
+  
+  .imagen-contenedor {
+    min-height: 160px; /* Altura mínima en móviles */
+  }
+  
+  .imagen-propiedad {
+    max-height: 200px !important; /* Más grande en móviles */
+    min-height: 140px;
+  }
+}
+
+/* CARACTERÍSTICAS - ICONOS MÁS GRANDES */
+.caracteristicas-container {
+  background-color: #24283A;
+  border-radius: 8px;
+  padding: 8px !important; /* Un poco más de padding para iconos grandes */
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 8px 0 !important;
+}
+
+.caracteristica-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.caracteristica-icono {
+  margin-bottom: 6px !important; /* Un poco más de espacio para iconos grandes */
+}
+
+/* ICONOS MÁS GRANDES */
+.caracteristica-icono ion-icon {
+  font-size: 28px !important; /* Aumentar significativamente el tamaño */
+  color: white;
+  min-width: 20px; /* Ancho mínimo */
+  min-height: 20px; /* Alto mínimo */
+}
+
+.caracteristica-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.caracteristica-titulo {
+  margin: 0;
+  font-size: 10px; /* Texto ligeramente más grande */
+  opacity: 0.8;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.caracteristica-valor {
+  margin: 0;
+  font-size: 13px; /* Texto ligeramente más grande */
+  font-weight: 600;
+  color: white;
+}
+
+/* ICONO DE UBICACIÓN MÁS GRANDE */
+.Precios1 ion-icon {
+  font-size: 28px !important; /* Icono de ubicación más grande */
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* LOGOS MÁS GRANDES */
+.logo {
+  max-width: 115px !important; /* Aumentar tamaño de logos */
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Responsive para pantallas pequeñas - ICONOS MÁS GRANDES TAMBIÉN */
+@media (max-width: 768px) {
+  .caracteristicas-container {
+    padding: 8px !important;
+    margin: 5px 0 !important;
+  }
+  
+ 
+  
+  .caracteristica-titulo {
+    font-size: 10px;
+  }
+  
+  .caracteristica-valor {
+    font-size: 13px;
+  }
+  
+  .Precios1 ion-icon {
+    font-size: 24px !important; /* Icono ubicación en móviles */
+  }
+  
+  .logo {
+    max-width: 95px !important; /* Logos en móviles */
+  }
+}
+
+/* Estilos adicionales para mejorar visualización de imágenes */
+.imagen-optimizada {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 250px;
+  object-fit: contain; /* Mantener proporciones sin recortar */
+}
+
+ion-row:has(ion-col[size="8"]) {
+  margin-top: -8px !important;
+}
+ion-row:has(ion-col[size="12"]) {
+  margin-top: -11px !important;
+}
+ion-row:has(ion-col[size="6"]) {
+  margin-top: -11px !important;
+}

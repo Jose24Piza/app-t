@@ -1,0 +1,498 @@
+// Variables de color - CORREGIDAS
+$color-primary: #0D1014;
+$color-secondary: #212934;
+$color-accent: #D2A057;
+$color-accent-light: #ecb460;
+$color-text: #ffffff;
+$color-success: #28a745;
+$color-danger: #dc3545;
+$color-warning: #ffc107;
+$color-info: #17a2b8;
+
+ion-content {
+  --background: none;
+  background-color: #0D1014;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(210, 160, 87, 0.03) 0%, rgba(13, 16, 20, 0.98) 100%);
+    pointer-events: none;
+  }
+}
+
+// Header
+.header-toolbar {
+  --background: rgba(13, 16, 20, 0.95);
+  --border-color: #ecb460;
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+  
+  .header-title {
+    color: #ecb460;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  
+  .logout-header-btn {
+    --color: #ffffff;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    
+    .logout-label {
+      font-size: 0.8rem;
+      margin-left: 4px;
+    }
+    
+    &:hover {
+      --color: #dc3545;
+    }
+  }
+}
+
+// Searchbar
+.search-toolbar {
+  --background: rgba(13, 16, 20, 0.95);
+  --border-color: rgba(236, 180, 96, 0.1);
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+  padding: 0 10px;
+}
+
+.custom-searchbar {
+  --background: rgba(33, 41, 52, 0.6);
+  --border-radius: 12px;
+  --box-shadow: none;
+  --color: #ffffff;
+  --placeholder-color: rgba(255, 255, 255, 0.5);
+  --icon-color: #ecb460;
+  --clear-button-color: #ecb460;
+  --cancel-button-color: #ecb460;
+  padding: 0;
+  
+  .searchbar-input-container {
+    .searchbar-input {
+      border: 1px solid rgba(236, 180, 96, 0.2);
+      border-radius: 12px;
+      
+      &:focus {
+        border-color: #ecb460;
+        box-shadow: 0 0 15px rgba(236, 180, 96, 0.1);
+      }
+    }
+  }
+}
+
+// Counter
+.counter-container {
+  padding: 15px 20px;
+  text-align: center;
+  
+  .counter-text {
+    color: #ffffff;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    
+    ion-icon {
+      color: #ecb460;
+      font-size: 1.2rem;
+    }
+  }
+}
+
+// Property List
+.inventa {
+  padding: 0 10px 100px;
+}
+
+.property-list {
+  background: transparent;
+  padding: 0;
+  
+  .property-item {
+    --background: rgba(33, 41, 52, 0.6);
+    --border-radius: 16px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(236, 180, 96, 0.1);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    
+    &:hover {
+      --background: rgba(33, 41, 52, 0.8);
+      border-color: rgba(236, 180, 96, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+    
+    .property-thumbnail {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      margin-right: 16px;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+      
+      &:hover img {
+        transform: scale(1.05);
+      }
+      
+      .thumbnail-badge {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: rgba(13, 16, 20, 0.8);
+        border-radius: 50%;
+        padding: 4px;
+        font-size: 0.6rem;
+        
+        ion-icon {
+          color: #ecb460;
+          font-size: 0.8rem;
+        }
+      }
+    }
+    
+    .property-label {
+      margin: 0;
+      padding: 0;
+    }
+  }
+}
+
+// Property Content
+.property-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+  
+  .property-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    
+    .location-icon {
+      color: #ecb460;
+      font-size: 1rem;
+    }
+  }
+  
+  .property-code {
+    --background: rgba(236, 180, 96, 0.15);
+    --color: #ecb460;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(236, 180, 96, 0.2);
+  }
+}
+
+.property-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+  
+  .property-colonia {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    
+    .colonia-icon {
+      color: #ecb460;
+      font-size: 1rem;
+    }
+  }
+  
+  .property-price {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(236, 180, 96, 0.1);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(236, 180, 96, 0.2);
+    
+    .price-icon {
+      color: #ecb460;
+      font-size: 1rem;
+    }
+    
+    .price-value {
+      color: #ecb460;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+  }
+}
+
+.property-features {
+  display: flex;
+  gap: 15px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+  
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    background: rgba(13, 16, 20, 0.4);
+    padding: 4px 12px;
+    border-radius: 20px;
+    
+    ion-icon {
+      color: #ecb460;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Action Buttons
+.button-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  
+  .action-btn {
+    flex: 1;
+    min-width: 80px;
+    --border-radius: 10px;
+    height: 38px;
+    font-size: 0.8rem;
+    --box-shadow: none;
+    
+    ion-icon {
+      font-size: 1rem;
+    }
+    
+    &.edit-btn {
+      --background: #ecb460;
+      --background-hover: #D2A057;
+      --color: #0D1014;
+    }
+    
+    &.delete-btn {
+      --background: #dc3545;
+      --background-hover: #c82333;
+      --color: #ffffff;
+    }
+    
+    &.image-btn {
+      --background: rgba(255, 193, 7, 0.8);
+      --background-hover: #ffc107;
+      --color: #0D1014;
+    }
+  }
+}
+
+// Empty State
+.empty-state-item {
+  --background: transparent;
+  --padding: 40px 20px;
+  border: none;
+  
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    
+    .empty-icon {
+      font-size: 4rem;
+      color: #ecb460;
+      opacity: 0.3;
+      margin-bottom: 20px;
+    }
+    
+    h3 {
+      color: #ffffff;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    
+    p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// FAB Buttons
+.add-fab {
+  --background: #ecb460;
+  --background-activated: #D2A057;
+  --box-shadow: 0 4px 20px rgba(236, 180, 96, 0.4);
+  width: 60px;
+  height: 60px;
+  
+  ion-icon {
+    color: #0D1014;
+    font-size: 2rem;
+  }
+  
+  &::after {
+    content: 'Agregar propiedad';
+    position: absolute;
+    right: 70px;
+    background: rgba(13, 16, 20, 0.9);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(236, 180, 96, 0.2);
+  }
+  
+  &:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.property-item {
+  animation: fadeInUp 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+@for $i from 1 through 20 {
+  .property-item:nth-child(#{$i}) {
+    animation-delay: #{$i * 0.05}s;
+  }
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D1014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ecb460;
+  border-radius: 4px;
+  
+  &:hover {
+    background: #D2A057;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .property-item {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    
+    .property-thumbnail {
+      width: 80px;
+      height: 80px;
+      margin-right: 12px;
+    }
+  }
+  
+  .property-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .property-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .button-container {
+    .action-btn {
+      font-size: 0.7rem;
+      min-width: 60px;
+      height: 34px;
+      
+      ion-icon {
+        font-size: 0.8rem;
+      }
+    }
+  }
+  
+  .logout-header-btn .logout-label {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .property-features {
+    gap: 8px;
+    
+    .feature-item {
+      font-size: 0.7rem;
+      padding: 3px 10px;
+    }
+  }
+  
+  .property-details .property-price {
+    padding: 4px 10px;
+    
+    .price-value {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// Reducción de animaciones
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

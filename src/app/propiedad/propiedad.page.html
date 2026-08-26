@@ -1,0 +1,313 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/catalogo"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-text class="header-title">Detalles de la propiedad</ion-text>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div #content>
+    <!-- Sección Hero -->
+    <div class="hero-section">
+      <ion-grid fixed>
+        <ion-row>
+          <ion-col size="12" size-md="7">
+            <div class="title-section">
+              <div class="property-badge" *ngIf="propiedad?.transaccion">
+                {{ propiedad.transaccion }}
+              </div>
+              <h1 class="property-title">{{ propiedad.transaccion }}</h1>
+              <p class="property-location">
+                <ion-icon name="location-outline"></ion-icon>
+                {{ propiedad.colonia }}, {{ propiedad.ciudad }}, {{ propiedad.estado }}
+              </p>
+              <div class="property-code">
+                <ion-icon name="pricetag-outline"></ion-icon>
+                Clave: {{ propiedad.clave }}
+              </div>
+            </div>
+          </ion-col>
+          <ion-col size="12" size-md="5">
+            <div class="price-section">
+              <div class="price-card" *ngIf="propiedad?.precioV">
+                <span class="price-label">Precio Triomphe</span>
+                <h2 class="price-value">${{ propiedad.precioV | number }} MXN</h2>
+                <div class="price-badge" *ngIf="propiedad?.precioM">
+                  <span class="market-price">
+                    <ion-icon name="pricetag-outline"></ion-icon>
+                    Valor Mercado: ${{ propiedad.precioM | number }} MXN
+                  </span>
+                </div>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <!-- Galería de imágenes -->
+    <div class="gallery-section">
+      <ion-grid fixed>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <div class="image-container" *ngIf="propiedad?.img" (click)="openImage(propiedad.img)">
+              <img [src]="propiedad.img" alt="Propiedad imagen 1" class="property-img">
+              <div class="image-overlay">
+                <ion-icon name="expand-outline"></ion-icon>
+                <span>Ver imagen</span>
+              </div>
+            </div>
+            <div class="image-placeholder" *ngIf="!propiedad?.img">
+              <ion-icon name="image-outline"></ion-icon>
+              <p>Sin imagen</p>
+            </div>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <div class="image-container" *ngIf="propiedad?.img2" (click)="openImage(propiedad.img2)">
+              <img [src]="propiedad.img2" alt="Propiedad imagen 2" class="property-img">
+              <div class="image-overlay">
+                <ion-icon name="expand-outline"></ion-icon>
+                <span>Ver imagen</span>
+              </div>
+            </div>
+            <div class="image-placeholder" *ngIf="!propiedad?.img2">
+              <ion-icon name="image-outline"></ion-icon>
+              <p>Sin imagen</p>
+            </div>
+          </ion-col>
+        </ion-row>
+        <ion-row *ngIf="propiedad?.img3">
+          <ion-col size="12" size-md="8" offset-md="2">
+            <div class="image-container plano" (click)="openImage(propiedad.img3)">
+              <img [src]="propiedad.img3" alt="Plano de la propiedad" class="property-img">
+              <div class="image-overlay">
+                <ion-icon name="expand-outline"></ion-icon>
+                <span>Ver plano</span>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <!-- Información de la propiedad -->
+    <ion-grid fixed>
+      <ion-row>
+        <!-- Columna izquierda: Información -->
+        <ion-col size="12" size-md="6">
+          <div class="info-card">
+            <!-- Descripción -->
+            <div class="info-section">
+              <h3 class="section-title">
+                <ion-icon name="document-text-outline"></ion-icon>
+                Descripción
+              </h3>
+              
+              <div class="description-content">
+                <h4 class="transaction-type">{{ propiedad.transaccion }}</h4>
+                
+                <p *ngIf="propiedad.transaccion === 'Cesion de derechos'" class="description-text">
+                  Las cesiones de derechos o normalmente conocidas como remates bancarios, 
+                  son cuando una persona adquiere un crédito hipotecario ante una institución financiera, 
+                  lo incumple o deja de pagar y entra a cartera vencida. 
+                  La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía, 
+                  recuperando por este medio el préstamo otorgado.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Escritura'" class="description-text">
+                  La escrituración es el proceso legal mediante el cual un fedatario público reconoce a determinada persona como titular 
+                  del inmueble adquirido, a través de una escritura pública que se formaliza con la inscripción en el Registro Público de 
+                  la Propiedad y el Comercio.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Adjudicación'" class="description-text">
+                  Proceso a través del cual la autoridad judicial atribuye la propiedad del bien al mejor postor o 
+                  al acreedor ejecutante, como consecuencia y última instancia de un procedimiento de ejecución de sentencia.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Dacion'" class="description-text">
+                  La dación en pago es un mecanismo legal que permite a un deudor saldar una deuda entregando un bien, 
+                  generalmente un inmueble, en lugar de realizar el pago en efectivo. Esto se utiliza comúnmente en el contexto de hipotecas, 
+                  donde el propietario entrega la propiedad al banco para cancelar la deuda pendiente.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Compra/Venta'" class="description-text">
+                  La compraventa es el contrato mediante el cual una persona (el vendedor o propietario) 
+                  se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
+                  a cambio del pago de un precio cierto en dinero.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Renta'" class="description-text">
+                  Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario) 
+                  a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario 
+                  sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
+                </p>
+
+                <p *ngIf="propiedad.transaccion === 'Infonavit'" class="description-text">
+                  Compra que actualmente está financiada a través de un préstamo 
+                  hipotecario del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (INFONAVIT).
+                </p>
+
+                <p class="description-text" *ngIf="propiedad?.descripcion">{{ propiedad.descripcion }}</p>
+              </div>
+            </div>
+
+            <!-- Detalles -->
+            <div class="info-section">
+              <h3 class="section-title">
+                <ion-icon name="home-outline"></ion-icon>
+                Detalles de la propiedad
+              </h3>
+              
+              <div class="details-grid">
+                <div class="detail-item">
+                  <span class="detail-label">Clave de la Propiedad</span>
+                  <span class="detail-value">{{ propiedad.clave }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Tipo de Venta</span>
+                  <span class="detail-value">{{ propiedad.transaccion }}</span>
+                </div>
+                <div class="detail-item" *ngIf="propiedad?.etapa">
+                  <span class="detail-label">Etapa</span>
+                  <span class="detail-value">{{ propiedad.etapa }}</span>
+                </div>
+                <div class="detail-item highlight">
+                  <span class="detail-label">Precio Triomphe</span>
+                  <span class="detail-value price-highlight">${{ propiedad.precioV | number }} MXN</span>
+                </div>
+                <div class="detail-item" *ngIf="propiedad?.terreno">
+                  <span class="detail-label">Superficie de terreno</span>
+                  <span class="detail-value">{{ propiedad.terreno }} m²</span>
+                </div>
+                <div class="detail-item" *ngIf="propiedad?.construccion">
+                  <span class="detail-label">Construcción</span>
+                  <span class="detail-value">{{ propiedad.construccion }} m²</span>
+                </div>
+                <div class="detail-item" *ngIf="propiedad?.recamaras">
+                  <span class="detail-label">Recámaras</span>
+                  <span class="detail-value">{{ propiedad.recamaras }}</span>
+                </div>
+                <div class="detail-item" *ngIf="propiedad?.bat">
+                  <span class="detail-label">Baños</span>
+                  <span class="detail-value">{{ propiedad.bat }}</span>
+                </div>
+                <div class="detail-item" *ngIf="propiedad?.plantas">
+                  <span class="detail-label">Número de plantas</span>
+                  <span class="detail-value">{{ propiedad.plantas }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones de descarga -->
+            <div class="download-section">
+              <ng-container *ngIf="propiedad.ficha">
+                <a [href]="propiedad.ficha" target="_blank" rel="noopener noreferrer" class="download-link">
+                  <ion-button expand="block" class="download-btn">
+                    <ion-icon slot="start" name="cloud-download-outline"></ion-icon>
+                    <b>Descargar ficha técnica</b>
+                  </ion-button>
+                </a>
+              </ng-container>
+
+              <ion-button expand="block" class="generate-btn" (click)="Ficha(propiedad.clave)">
+                <ion-icon slot="start" name="document-outline"></ion-icon>
+                <b>Generar ficha técnica</b>
+              </ion-button>
+              
+              <div class="download-note">
+                <ion-icon name="information-circle-outline"></ion-icon>
+                <strong>NOTA:</strong> Se recomienda generar en pantallas grandes para una mejor calidad
+              </div>
+            </div>
+          </div>
+        </ion-col>
+
+        <!-- Columna derecha: Formulario de contacto -->
+        <ion-col size="12" size-md="6">
+          <div class="form-card">
+            <h2 class="form-title">
+              <ion-icon name="chatbubbles-outline"></ion-icon>
+              Contáctanos
+            </h2>
+            <p class="form-subtitle">¿Te interesa esta propiedad? Déjanos tus datos y te contactaremos</p>
+
+            <form (ngSubmit)="sendWhatsAppMessage()">
+              <div class="form-logo">
+                <img src="../../assets/imagenes/Logo.png" alt="Triomphe" class="logo-img">
+              </div>
+
+              <ion-input
+                required
+                label="Nombre completo"
+                label-placement="floating"
+                fill="outline"
+                [(ngModel)]="formData.name"
+                name="name"
+                placeholder="Ej: Juan Pérez"
+                error-text="Favor ingresar un nombre de contacto"
+                class="custom-input"
+              ></ion-input>
+
+              <ion-input
+                required
+                label="Teléfono"
+                label-placement="floating"
+                fill="outline"
+                type="tel"
+                [(ngModel)]="formData.phone"
+                name="phone"
+                placeholder="Ej: 5551234567"
+                error-text="Favor ingresar un número para contactarlo"
+                class="custom-input"
+              ></ion-input>
+
+              <ion-input
+                label="Correo electrónico"
+                label-placement="floating"
+                fill="outline"
+                type="email"
+                [(ngModel)]="formData.email"
+                name="email"
+                placeholder="ejemplo@correo.com"
+                class="custom-input"
+              ></ion-input>
+
+              <ion-textarea
+                label="Mensaje"
+                label-placement="floating"
+                fill="outline"
+                [(ngModel)]="formData.message"
+                name="message"
+                rows="4"
+                placeholder="Escribe tu mensaje aquí..."
+                class="custom-textarea"
+              ></ion-textarea>
+
+              <ion-button expand="block" class="submit-btn" type="submit">
+                <b>Enviar mensaje</b>
+                <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
+              </ion-button>
+
+              <p class="form-footer">Te responderemos a la brevedad posible</p>
+            </form>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- ✅ Modal para ver imágenes ampliadas -->
+  <div class="image-modal" *ngIf="showImageModal" (click)="closeImage()">
+    <div class="image-modal-content" (click)="$event.stopPropagation()">
+      <button class="close-modal-btn" (click)="closeImage()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <img [src]="selectedImage" alt="Imagen ampliada" class="modal-image">
+    </div>
+  </div>
+</ion-content>

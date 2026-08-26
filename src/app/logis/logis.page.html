@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="form-container">
+    <h1>Iniciar Sesión</h1>
+    <div id="contact-form">
+      <ion-input class="f" 
+                 required
+                 label="Usuario" 
+                 label-placement="floating" 
+                 fill="outline" 
+                 [(ngModel)]="username" 
+                 name="username">
+      </ion-input>
+
+      <ion-input class="f"  
+                 required
+                 label="Contraseña" 
+                 label-placement="floating" 
+                 fill="outline" 
+                 type="password" 
+                 [(ngModel)]="password" 
+                 name="password">
+      </ion-input>
+
+
+
+      <div class="button-container">
+        <ion-button expand="full" 
+                   (click)="login()" 
+                   color="success">Iniciar Sesión</ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

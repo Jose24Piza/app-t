@@ -1,0 +1,470 @@
+// Variables de color
+$color-primary: #0D1014;
+$color-secondary: #212934;
+$color-accent: #D2A057;
+$color-accent-light: #ecb460;
+$color-text: #fff;
+$color-text-dark: #212934;
+$color-success: #25D366;
+$color-info: #2196F3;
+$color-warning: #FF9800;
+
+ion-content {
+  --background: none;
+  background-color: $color-primary;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(210, 160, 87, 0.03) 0%, rgba(13, 16, 20, 0.98) 100%);
+    pointer-events: none;
+  }
+}
+
+.logTop {
+  height: 45px;
+  width: auto;
+  margin: 0 auto;
+  display: block;
+  
+  @media (max-width: 768px) {
+    height: 35px;
+  }
+}
+
+ion-toolbar {
+  --background: rgba(13, 16, 20, 0.95);
+  --border-color: $color-accent-light;
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+}
+
+ion-header[collapse="condense"] {
+  ion-toolbar {
+    --background: transparent;
+    
+    ion-title {
+      color: $color-accent-light;
+      font-size: 2rem;
+      font-weight: 700;
+      
+      @media (max-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+// FAB Button
+.fab-filter {
+  --background: $color-accent-light;
+  --background-activated: #D2A057;
+  --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  
+  ion-icon {
+    color: #212934;
+    font-size: 1.5rem;
+  }
+}
+
+// Panel de filtros
+.filter-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(33, 41, 52, 0.98);
+  backdrop-filter: blur(15px);
+  z-index: 1000;
+  padding: 20px;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+  border-bottom: 1px solid rgba($color-accent-light, 0.2);
+  
+  &.filter-visible {
+    transform: translateY(0);
+  }
+  
+  .filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba($color-accent-light, 0.2);
+    
+    h3 {
+      color: $color-accent-light;
+      font-size: 1.2rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      ion-icon {
+        font-size: 1.3rem;
+      }
+    }
+    
+    .close-filter {
+      --color: $color-text;
+      --padding-start: 0;
+      --padding-end: 0;
+      margin: 0;
+      height: 32px;
+    }
+  }
+  
+  .filter-select {
+    margin-bottom: 15px;
+    --background: rgba(13, 16, 20, 0.8);
+    --border-color: rgba($color-accent-light, 0.3);
+    --border-radius: 10px;
+    --color: $color-text;
+    --placeholder-color: rgba($color-text, 0.6);
+    --highlight-color-focused: $color-accent-light;
+  }
+}
+
+// Grid de propiedades
+.propiedades-grid {
+  padding: 20px;
+  margin-top: 0;
+  
+  ion-row {
+    margin: 0 -10px;
+  }
+  
+  ion-col {
+    padding: 10px;
+  }
+}
+
+// Tarjeta de propiedad
+.propiedad-card {
+  background: rgba(33, 41, 52, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba($color-accent-light, 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp 0.5s ease-out;
+  animation-fill-mode: both;
+  
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba($color-accent-light, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+  
+  .card-image-container {
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+    background: #1a1a2e; // Fondo oscuro por si la imagen no llena
+
+    .propiedad-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; // ✅ Ajusta la imagen sin recortar
+      transition: transform 0.3s ease;
+    }
+    
+    &:hover .propiedad-img {
+      transform: scale(1.05);
+    }
+    
+    .card-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: $color-accent-light;
+      color: #212934;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .card-stage {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(13, 16, 20, 0.85);
+      backdrop-filter: blur(5px);
+      color: $color-text;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      
+      ion-icon {
+        font-size: 0.8rem;
+        color: $color-accent-light;
+      }
+    }
+  }
+  
+  .card-content {
+    padding: 20px;
+    flex: 1;
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      
+      .card-price {
+        color: $color-accent-light;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin: 0;
+        
+        @media (max-width: 768px) {
+          font-size: 1.2rem;
+        }
+      }
+      
+      .card-code {
+        color: $color-text;
+        font-size: 0.75rem;
+        opacity: 0.6;
+        margin: 0;
+      }
+    }
+    
+    .card-location {
+      margin-bottom: 15px;
+      
+      ion-icon {
+        color: $color-accent-light;
+        font-size: 0.9rem;
+        margin-right: 5px;
+        vertical-align: middle;
+      }
+      
+      b {
+        color: $color-text;
+        font-size: 0.9rem;
+      }
+      
+      p {
+        color: $color-text;
+        font-size: 0.8rem;
+        opacity: 0.7;
+        margin: 5px 0 0 0;
+      }
+    }
+    
+    .card-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+      
+      .detail-chip {
+        background: rgba(13, 16, 20, 0.5);
+        border-radius: 20px;
+        padding: 5px 12px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        
+        ion-icon {
+          color: $color-accent-light;
+          font-size: 0.9rem;
+        }
+        
+        span {
+          color: $color-text;
+          font-size: 0.75rem;
+        }
+      }
+    }
+    
+    .card-areas {
+      display: flex;
+      gap: 15px;
+      padding-top: 10px;
+      border-top: 1px solid rgba($color-accent-light, 0.1);
+      
+      .area-item {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        .area-label {
+          color: $color-text;
+          font-size: 0.7rem;
+          opacity: 0.6;
+        }
+        
+        .area-value {
+          color: $color-accent-light;
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+  
+  .card-actions {
+    display: flex;
+    padding: 15px 20px 20px;
+    gap: 10px;
+    border-top: 1px solid rgba($color-accent-light, 0.1);
+    
+    .action-btn {
+      flex: 1;
+      --border-radius: 10px;
+      height: 40px;
+      font-size: 0.75rem;
+      --box-shadow: none;
+      
+      ion-icon {
+        font-size: 1rem;
+      }
+    }
+    
+    .view-btn {
+      --background: rgba(33, 41, 52, 0.8);
+      --background-hover: rgba(33, 41, 52, 1);
+      --border: 1px solid rgba($color-accent-light, 0.3);
+      --color: #fff;
+    }
+    
+    .contact-btn {
+      --background: #2196F3;
+      --background-hover: #1976D2;
+    }
+    
+    .whatsapp-btn {
+      --background: #25D366;
+      --background-hover: #128C7E;
+      color: #0D1014;
+    }
+  }
+}
+
+// Empty state
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  
+  ion-icon {
+    font-size: 5rem;
+    color: $color-accent-light;
+    opacity: 0.5;
+    margin-bottom: 20px;
+  }
+  
+  h3 {
+    color: #212934;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    color: #212934;
+    font-size: 1rem;
+    opacity: 0.7;
+  }
+}
+
+// Animaciones
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Scrollbar personalizada
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-accent-light;
+  border-radius: 4px;
+  
+  &:hover {
+    background: $color-accent;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .propiedades-grid {
+    padding: 15px;
+  }
+  
+  .propiedad-card {
+    .card-actions {
+      flex-direction: column;
+      gap: 8px;
+      
+      .action-btn {
+        width: 100%;
+      }
+    }
+    
+    .card-content {
+      padding: 15px;
+    }
+  }
+  
+  .filter-panel {
+    padding: 15px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .propiedad-card {
+    .card-actions {
+      .action-btn {
+        font-size: 0.7rem;
+        
+        ion-icon {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+// Loading state (opcional)
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  
+  ion-spinner {
+    width: 50px;
+    height: 50px;
+    color: $color-accent-light;
+  }
+}

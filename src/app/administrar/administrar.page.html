@@ -1,0 +1,143 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-text class="header-title">
+        <b>Catálogo de Propiedades</b>
+      </ion-text>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" class="logout-header-btn">
+        <ion-icon name="log-out-outline"></ion-icon>
+        <ion-label class="logout-label">Salir</ion-label>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Barra de búsqueda -->
+  <ion-toolbar class="search-toolbar">
+    <ion-searchbar 
+      [(ngModel)]="bscador" 
+      (ionInput)="buscarPropiedades()" 
+      debounce="300" 
+      showClearButton="true"
+      placeholder="Buscar por ciudad, estado, colonia o clave"
+      class="custom-searchbar">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Catálogo de Propiedades</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Contador de propiedades -->
+  <div class="counter-container">
+    <ion-text class="counter-text">
+      <ion-icon name="home-outline"></ion-icon>
+      {{ propiedades.length }} propiedades disponibles
+    </ion-text>
+  </div>
+
+  <!-- Lista de propiedades -->
+  <div class="inventa">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-md="8" offset-md="2">
+          <ion-list class="property-list">
+            <ion-item *ngFor="let propiedad of propiedades" class="property-item" lines="full">
+              <ion-thumbnail slot="start" class="property-thumbnail">
+                <img [src]="propiedad.img" alt="Propiedad">
+                <div class="thumbnail-badge">
+                  <ion-icon name="image-outline"></ion-icon>
+                </div>
+              </ion-thumbnail>
+              
+              <ion-label class="property-label">
+                <!-- Ubicación y clave -->
+                <div class="property-header">
+                  <div class="property-location">
+                    <ion-icon name="location-outline" class="location-icon"></ion-icon>
+                    <span class="location-text">
+                      Cd. {{ propiedad.ciudad }}, Est. {{ propiedad.estado }}
+                    </span>
+                  </div>
+                  <ion-badge class="property-code">{{ propiedad.clave }}</ion-badge>
+                </div>
+
+                <!-- Colonia y precio -->
+                <div class="property-details">
+                  <h2 class="property-colonia">
+                    <ion-icon name="home-outline" class="colonia-icon"></ion-icon>
+                    {{ propiedad.colonia }}
+                  </h2>
+                  <div class="property-price">
+                    <ion-icon name="cash-outline" class="price-icon"></ion-icon>
+                    <span class="price-value">${{ propiedad.precioV | number }} MX</span>
+                  </div>
+                </div>
+
+                <!-- Detalles adicionales -->
+                <div class="property-features" *ngIf="propiedad.recamaras || propiedad.bat || propiedad.terreno">
+                  <div class="feature-item" *ngIf="propiedad.recamaras">
+                    <ion-icon name="bed-outline"></ion-icon>
+                    <span>{{ propiedad.recamaras }} rec.</span>
+                  </div>
+                  <div class="feature-item" *ngIf="propiedad.bat">
+                    <ion-icon name="water-outline"></ion-icon>
+                    <span>{{ propiedad.bat }} baños</span>
+                  </div>
+                  <div class="feature-item" *ngIf="propiedad.terreno">
+                    <ion-icon name="resize-outline"></ion-icon>
+                    <span>{{ propiedad.terreno }} m²</span>
+                  </div>
+                  <div class="feature-item" *ngIf="propiedad.construccion">
+                    <ion-icon name="build-outline"></ion-icon>
+                    <span>{{ propiedad.construccion }} m²</span>
+                  </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="button-container">
+                  <ion-button class="action-btn edit-btn" (click)="Propiedad(propiedad.clave)">
+                    <ion-icon slot="start" name="create-outline"></ion-icon>
+                    <b>Editar</b>
+                  </ion-button>
+                  <ion-button class="action-btn delete-btn" (click)="eliminarPropiedad(propiedad.clave)">
+                    <ion-icon slot="start" name="trash-outline"></ion-icon>
+                    <b>Eliminar</b>
+                  </ion-button>
+                  <ion-button class="action-btn image-btn" (click)="EliminarIMG(getFileName(propiedad.img))">
+                    <ion-icon slot="start" name="image-outline"></ion-icon>
+                    <b>Eliminar imagen</b>
+                  </ion-button>
+                </div>
+              </ion-label>
+            </ion-item>
+
+            <!-- Mensaje cuando no hay propiedades -->
+            <ion-item *ngIf="propiedades.length === 0" class="empty-state-item">
+              <ion-label class="empty-state">
+                <ion-icon name="home-outline" class="empty-icon"></ion-icon>
+                <h3>No hay propiedades disponibles</h3>
+                <p>Agrega tu primera propiedad usando el botón de abajo</p>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Botón flotante para agregar -->
+  <ion-fab horizontal="end" vertical="bottom" slot="fixed">
+    <ion-fab-button class="add-fab" (click)="Agregar()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

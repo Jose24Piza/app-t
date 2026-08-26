@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>    
+    <ion-title>
+      <ion-img class="logTop" src="../../assets/imagenes/Logo.png"></ion-img>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Servicios</ion-title>
+    </ion-toolbar>
+  </ion-header> 
+
+  <ion-card class="servicios">
+    <h1 class="subtitulo">Servicios:</h1>
+    
+    <ion-grid fixed>
+      <ion-row>
+        <!-- Servicio 1 -->
+        <ion-col size="12" size-md="4">
+          <div class="ventajas">
+            <img class="i-peque" src="../../assets/imagenes/Proceso/3--2.png" alt="Corretaje">
+            <hr class="ventajas-hr">
+            <h4>Corretaje, Compra y venta de Propiedades:</h4>
+            <h6>
+              Asesoramos y facilitamos todo el proceso de compra y venta de inmuebles, 
+              garantizando transacciones seguras y beneficiosas. 
+            </h6>
+          </div>
+        </ion-col>
+
+        <!-- Servicio 2 -->
+        <ion-col size="12" size-md="4">
+          <div class="ventajas">
+            <ion-icon class="servicios-icon" name="people-outline"></ion-icon>
+            <hr class="ventajas-hr">
+            <h4>Intermediación en la compra de cesiones de derechos:</h4>
+            <h6>
+              Contamos con una amplia cartera de propiedades de instituciones financieras a 
+              nivel nacional, ideales para inversión o vivienda (remates bancarios). 
+            </h6>
+          </div>
+        </ion-col>
+
+        <!-- Servicio 3 -->
+        <ion-col size="12" size-md="4">
+          <div class="ventajas">
+            <ion-icon class="servicios-icon" name="trending-up-outline"></ion-icon>
+            <hr class="ventajas-hr">
+            <h4>Asesorías en:</h4>
+            <h6>
+              Inmobiliario, Contable, legal, notarial y financieras.
+            </h6>
+          </div>
+        </ion-col>
+
+        <!-- Servicio 4 (ancho completo) -->
+        <ion-col size="12">
+          <div class="ventajas">
+            <img class="i-peque" src="../../assets/imagenes/Proceso/7--2.png" alt="Asesoría">
+            <hr class="ventajas-hr">
+            <h4>Especializados en:</h4>
+            <h6>
+              Resolución de su crédito hipotecario (cancelación, traspaso, reestructura).
+              <br><br>
+              Legal: Ofrecemos servicios legales especializados para la protección de sus intereses y la resolución de cualquier conflicto inmobiliario.
+              <br><br>
+              Notarial: Trabajamos con diversas notarías a nivel nacional, por lo que garantizamos el mejor asesoramiento para cada caso particular.             </h6>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</ion-content>
