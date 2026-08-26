@@ -152,7 +152,8 @@
                 <ion-icon slot="start" name="eye-outline"></ion-icon>
                 Ver detalles
               </ion-button>
-              <ion-button class="action-btn contact-btn" (click)="Agendar()">
+              <!-- Abre el modal de contacto (al final del archivo) con la clave de esta propiedad autocompletada -->
+              <ion-button class="action-btn contact-btn" (click)="abrirFormularioContacto(propiedad)">
                 <ion-icon slot="start" name="person-outline"></ion-icon>
                 Contactar
               </ion-button>
@@ -173,4 +174,75 @@
     <h3>No se encontraron propiedades</h3>
     <p>Intenta con otros filtros de búsqueda</p>
   </div>
+
+  <!-- ================================================================== -->
+  <!-- MODAL "CONTACTAR" — mismo formato que el formulario de la página   -->
+  <!-- Contáctanos (contacto.page.html: ion-input outline con label       -->
+  <!-- flotante + ion-textarea + botón de WhatsApp).                      -->
+  <!-- Un solo modal compartido por el botón "Contactar" de cada tarjeta; -->
+  <!-- se abre con abrirFormularioContacto(propiedad), que guarda la      -->
+  <!-- propiedad en "propiedadSeleccionada" y autocompleta el campo       -->
+  <!-- "Clave de la propiedad" con propiedad.clave (formData.clave).      -->
+  <!-- ================================================================== -->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarFormulario()" class="solicitud-modal">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Contactar</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarFormulario()">
+              <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <div class="form-card">
+          <div class="form-header">
+            <h2 class="form-title">
+              <ion-icon name="chatbubbles-outline"></ion-icon>
+              Contactar sobre esta propiedad
+            </h2>
+            <p class="form-description" *ngIf="propiedadSeleccionada">
+              {{ propiedadSeleccionada.colonia }}, {{ propiedadSeleccionada.ciudad }} —
+              déjanos tus datos y nuestro equipo se pondrá en contacto contigo.
+            </p>
+          </div>
+
+          <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
+            <!-- Campo autocompletado con propiedad.clave; solo lectura para que -->
+            <!-- el usuario vea confirmado a qué propiedad se refiere su mensaje -->
+            <ion-input readonly label="Clave de la propiedad" label-placement="floating" fill="outline"
+              [(ngModel)]="formData.clave" name="clave" class="clave-autocompletada">
+            </ion-input>
+
+            <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
+              [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
+              error-text="Favor ingresar un nombre de contacto">
+            </ion-input>
+
+            <ion-input required label="Teléfono" label-placement="floating" fill="outline" type="tel"
+              [(ngModel)]="formData.phone" name="phone" placeholder="Ej: 5551234567"
+              error-text="Favor ingresar un número para contactarlo">
+            </ion-input>
+
+            <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
+              [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
+            </ion-input>
+
+            <ion-textarea label="Mensaje (opcional)" label-placement="floating" fill="outline"
+              [(ngModel)]="formData.message" name="message" rows="4"
+              placeholder="Cuéntanos qué más necesitas saber...">
+            </ion-textarea>
+
+            <ion-button expand="full" class="submit-btn" type="submit">
+              <b>Enviar mensaje</b>
+              <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
+            </ion-button>
+          </form>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

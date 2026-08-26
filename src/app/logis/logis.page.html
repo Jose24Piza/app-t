@@ -8,7 +8,7 @@
   <div class="form-container">
     <h1>Iniciar Sesión</h1>
     <div id="contact-form">
-      <ion-input class="f" 
+      <ion-input class="custom-input"
                  required
                  label="Usuario" 
                  label-placement="floating" 
@@ -17,7 +17,7 @@
                  name="username">
       </ion-input>
 
-      <ion-input class="f"  
+      <ion-input class="custom-input" 
                  required
                  label="Contraseña" 
                  label-placement="floating" 
@@ -30,9 +30,9 @@
 
 
       <div class="button-container">
-        <ion-button expand="full" 
-                   (click)="login()" 
-                   color="success">Iniciar Sesión</ion-button>
+        <ion-button expand="full"
+                   class="submit-btn"
+                   (click)="login()">Iniciar Sesión</ion-button>
       </div>
     </div>
   </div>

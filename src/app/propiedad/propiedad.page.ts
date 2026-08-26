@@ -15,6 +15,7 @@ export class PropiedadPage implements OnInit {
   
   // Datos del mensaje
   formData = {
+    clave: '',   // se autocompleta con propiedad.clave al cargar la propiedad
     name: '',
     phone: '',
     email: '',
@@ -46,6 +47,7 @@ export class PropiedadPage implements OnInit {
     this.servicioBackendService.obtenerPropiedad(clave).subscribe(
       data => {
         this.propiedad = data;
+        this.formData.clave = data?.clave || clave; // autocompleta el campo del formulario
         console.log('Propiedad cargada:', this.propiedad);
       },
       error => {
@@ -97,7 +99,7 @@ export class PropiedadPage implements OnInit {
 
   sendWhatsAppMessage() {
     // Obtener los valores del formulario
-    const { name, phone, email, message } = this.formData;
+    const { clave, name, phone, email, message } = this.formData;
 
     // Validar campos requeridos
     if (!name || !phone) {
@@ -108,6 +110,7 @@ export class PropiedadPage implements OnInit {
 
     // Crear el mensaje en el formato adecuado para WhatsApp
     const whatsappMessage = `*Nuevo contacto desde la app*\n\n` +
+                           `*Clave de la propiedad:* ${clave || 'No especificada'}\n` +
                            `*Nombre:* ${name}\n` +
                            `*Teléfono:* ${phone}\n` +
                            `*Email:* ${email || 'No especificado'}\n` +

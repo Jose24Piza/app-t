@@ -1,0 +1,61 @@
+// ============================================================
+// ESTILOS COMPARTIDOS DE FORMULARIO
+// ============================================================
+// Un único lugar que define cómo se ven los campos (ion-input /
+// ion-textarea / ion-select) y el botón de envío en TODOS los
+// formularios del sitio: contacto, servicios, propiedad, agregar,
+// editar, logis y regis. Antes cada página tenía sus propios valores
+// (bordes, transparencias, colores de placeholder) ligeramente
+// distintos; ahora todos comparten exactamente los mismos.
+//
+// Uso en el .scss de cada página:
+//   @import '../../theme/form-controls';
+//
+//   .custom-input, .custom-textarea, .custom-select {
+//     @include app-form-field;
+//   }
+//
+//   .submit-btn {
+//     @include app-form-submit-btn; // botón "guardar" (dorado)
+//     // o, para formularios que envían por WhatsApp:
+//     @include app-form-submit-btn($bg: #25D366, $bg-hover: #128C7E, $color: #ffffff);
+//   }
+// ============================================================
+
+@mixin app-form-field($accent: #ecb460) {
+  margin-bottom: 18px;
+  --background: rgba(13, 16, 20, 0.5);
+  --border-color: rgba(236, 180, 96, 0.25);
+  --border-radius: 10px;
+  --highlight-color-focused: #{$accent};
+  --color: #ffffff;
+  --placeholder-color: rgba(255, 255, 255, 0.45);
+
+  // ion-input/ion-textarea/ion-select no exponen ::part() para su label,
+  // así que hace falta ::ng-deep para poder darle un color propio
+  // (si no, el label se ve del mismo blanco que el texto escrito).
+  ::ng-deep .label-text {
+    color: rgba(255, 255, 255, 0.6) !important;
+  }
+}
+
+@mixin app-form-submit-btn($bg: #ecb460, $bg-hover: #D2A057, $color: #0D1014) {
+  margin-top: 10px;
+  --border-radius: 12px;
+  height: 50px;
+  font-size: 1rem;
+  --background: #{$bg};
+  --background-hover: #{$bg-hover};
+  --color: #{$color};
+  // Dentro de una custom property (--xxx) Sass no evalúa funciones salvo
+  // que se interpolen con #{}; sin esto quedaba "rgba($bg, 0.3)" literal.
+  --box-shadow: 0 4px 15px #{rgba($bg, 0.3)};
+
+  ion-icon {
+    color: #{$color};
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

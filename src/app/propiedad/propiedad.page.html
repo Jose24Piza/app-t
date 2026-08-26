@@ -241,6 +241,19 @@
                 <img src="../../assets/imagenes/Logo.png" alt="Triomphe" class="logo-img">
               </div>
 
+              <!-- Campo autocompletado con propiedad.clave (formData.clave); solo -->
+              <!-- lectura, para que el usuario vea confirmado a qué propiedad se  -->
+              <!-- refiere su mensaje (mismo patrón que en catalogo.page.html)     -->
+              <ion-input
+                readonly
+                label="Clave de la propiedad"
+                label-placement="floating"
+                fill="outline"
+                [(ngModel)]="formData.clave"
+                name="clave"
+                class="custom-input clave-autocompletada"
+              ></ion-input>
+
               <ion-input
                 required
                 label="Nombre completo"

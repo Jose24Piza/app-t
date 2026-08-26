@@ -9,7 +9,7 @@
   <div class="form-container">
     <h1>Registro</h1>
     <div id="contact-form">
-      <ion-input class="f" 
+      <ion-input class="custom-input"
                  required
                  label="Usuario" 
                  label-placement="floating" 
@@ -18,7 +18,7 @@
                  name="username">
       </ion-input>
 
-      <ion-input class="f"  
+      <ion-input class="custom-input" 
                  required
                  label="Contraseña" 
                  label-placement="floating" 
@@ -28,7 +28,7 @@
                  name="password">
       </ion-input>
 
-      <ion-input class="f"  
+      <ion-input class="custom-input" 
                  required
                  label="Confirmar Contraseña" 
                  label-placement="floating" 
@@ -39,9 +39,9 @@
       </ion-input>
 
       <div class="button-container">
-        <ion-button expand="full" 
-                   (click)="register()" 
-                   color="success">Registrar</ion-button>
+        <ion-button expand="full"
+                   class="submit-btn"
+                   (click)="register()">Registrar</ion-button>
       </div>
     </div>
   </div>

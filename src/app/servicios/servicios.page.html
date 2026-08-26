@@ -21,33 +21,51 @@
     
     <ion-grid fixed>
       <ion-row>
-        <!-- Servicio 1 -->
+        <!-- ============================================================ -->
+        <!-- SERVICIO 1: Corretaje, compra y venta de propiedades -->
+        <!-- ============================================================ -->
         <ion-col size="12" size-md="4">
           <div class="ventajas">
             <img class="i-peque" src="../../assets/imagenes/Proceso/3--2.png" alt="Corretaje">
             <hr class="ventajas-hr">
             <h4>Corretaje, Compra y venta de Propiedades:</h4>
             <h6>
-              Asesoramos y facilitamos todo el proceso de compra y venta de inmuebles, 
-              garantizando transacciones seguras y beneficiosas. 
+              Asesoramos y facilitamos todo el proceso de compra y venta de inmuebles,
+              garantizando transacciones seguras y beneficiosas.
             </h6>
+            <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
+            <ion-button class="solicitar-btn" fill="outline"
+              (click)="abrirFormulario('Corretaje, compra y venta de propiedades')">
+              Solicitar información
+              <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+            </ion-button>
           </div>
         </ion-col>
 
-        <!-- Servicio 2 -->
+        <!-- ============================================================ -->
+        <!-- SERVICIO 2: Intermediación en compra de cesiones de derechos -->
+        <!-- ============================================================ -->
         <ion-col size="12" size-md="4">
           <div class="ventajas">
             <ion-icon class="servicios-icon" name="people-outline"></ion-icon>
             <hr class="ventajas-hr">
             <h4>Intermediación en la compra de cesiones de derechos:</h4>
             <h6>
-              Contamos con una amplia cartera de propiedades de instituciones financieras a 
-              nivel nacional, ideales para inversión o vivienda (remates bancarios). 
+              Contamos con una amplia cartera de propiedades de instituciones financieras a
+              nivel nacional, ideales para inversión o vivienda (remates bancarios).
             </h6>
+            <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
+            <ion-button class="solicitar-btn" fill="outline"
+              (click)="abrirFormulario('Intermediación en compra de cesiones de derechos')">
+              Solicitar información
+              <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+            </ion-button>
           </div>
         </ion-col>
 
-        <!-- Servicio 3 -->
+        <!-- ============================================================ -->
+        <!-- SERVICIO 3: Asesorías (inmobiliario, contable, legal, etc.) -->
+        <!-- ============================================================ -->
         <ion-col size="12" size-md="4">
           <div class="ventajas">
             <ion-icon class="servicios-icon" name="trending-up-outline"></ion-icon>
@@ -56,10 +74,18 @@
             <h6>
               Inmobiliario, Contable, legal, notarial y financieras.
             </h6>
+            <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
+            <ion-button class="solicitar-btn" fill="outline"
+              (click)="abrirFormulario('Asesorías (inmobiliario, contable, legal, notarial y financieras)')">
+              Solicitar información
+              <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+            </ion-button>
           </div>
         </ion-col>
 
-        <!-- Servicio 4 (ancho completo) -->
+        <!-- ============================================================ -->
+        <!-- SERVICIO 4 (ancho completo): Especializados en crédito hipotecario, legal y notarial -->
+        <!-- ============================================================ -->
         <ion-col size="12">
           <div class="ventajas">
             <img class="i-peque" src="../../assets/imagenes/Proceso/7--2.png" alt="Asesoría">
@@ -71,9 +97,79 @@
               Legal: Ofrecemos servicios legales especializados para la protección de sus intereses y la resolución de cualquier conflicto inmobiliario.
               <br><br>
               Notarial: Trabajamos con diversas notarías a nivel nacional, por lo que garantizamos el mejor asesoramiento para cada caso particular.             </h6>
+            <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
+            <ion-button class="solicitar-btn" fill="outline"
+              (click)="abrirFormulario('Resolución de crédito hipotecario / Legal / Notarial')">
+              Solicitar información
+              <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+            </ion-button>
           </div>
         </ion-col>
       </ion-row>
     </ion-grid>
   </ion-card>
+
+  <!-- ================================================================== -->
+  <!-- MODAL "SOLICITAR INFORMACIÓN" — mismo formato que el formulario    -->
+  <!-- de la página Contáctanos (contacto.page.html: ion-input outline    -->
+  <!-- con label flotante + ion-textarea + botón de WhatsApp).            -->
+  <!-- Un solo modal compartido por los 4 botones de arriba; el título y  -->
+  <!-- el mensaje de WhatsApp usan "servicioSeleccionado" para saber       -->
+  <!-- desde qué tarjeta se abrió.                                        -->
+  <!-- ================================================================== -->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarFormulario()" class="solicitud-modal">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Solicitar información</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarFormulario()">
+              <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <div class="form-card">
+          <div class="form-header">
+            <h2 class="form-title">
+              <ion-icon name="chatbubbles-outline"></ion-icon>
+              {{ servicioSeleccionado }}
+            </h2>
+            <p class="form-description">
+              Déjanos tus datos y nuestro equipo de consultores se pondrá en contacto contigo
+              para darte más información sobre este servicio.
+            </p>
+          </div>
+
+          <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
+            <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
+              [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
+              error-text="Favor ingresar un nombre de contacto">
+            </ion-input>
+
+            <ion-input required label="Teléfono" label-placement="floating" fill="outline" type="tel"
+              [(ngModel)]="formData.phone" name="phone" placeholder="Ej: 5551234567"
+              error-text="Favor ingresar un número para contactarlo">
+            </ion-input>
+
+            <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
+              [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
+            </ion-input>
+
+            <ion-textarea label="Cuéntanos qué necesitas" label-placement="floating" fill="outline"
+              [(ngModel)]="formData.message" name="message" rows="4"
+              placeholder="Describe brevemente lo que buscas...">
+            </ion-textarea>
+
+            <ion-button expand="full" class="submit-btn" type="submit">
+              <b>Enviar mensaje</b>
+              <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
+            </ion-button>
+          </form>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

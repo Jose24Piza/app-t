@@ -1,3 +1,7 @@
+// Estilos compartidos de formulario (mismo look en contacto/servicios/
+// propiedad/agregar/editar/logis/regis) — ver src/theme/_form-controls.scss
+@import '../../theme/form-controls';
+
 // Variables de color - CORREGIDAS
 $color-primary: #0D1014;
 $color-secondary: #212934;
@@ -196,16 +200,11 @@ ion-header[collapse="condense"] {
   }
 }
 
-// Custom Inputs
+// Custom Inputs (mismo formato compartido que en contacto.page.scss,
+// ver src/theme/_form-controls.scss)
 .custom-input, .custom-select {
-  margin-bottom: 16px;
-  --background: rgba(13, 16, 20, 0.5);
-  --border-color: rgba(236, 180, 96, 0.2);
-  --border-radius: 10px;
-  --highlight-color-focused: #ecb460;
-  color: #ffffff;
-  --placeholder-color: rgba(255, 255, 255, 0.4);
-  
+  @include app-form-field;
+
   &.precio {
     --border-color: #ecb460;
     --background: rgba(236, 180, 96, 0.05);
@@ -213,12 +212,7 @@ ion-header[collapse="condense"] {
 }
 
 .custom-textarea {
-  --background: rgba(13, 16, 20, 0.5);
-  --border-color: rgba(236, 180, 96, 0.2);
-  --border-radius: 10px;
-  --highlight-color-focused: #ecb460;
-  --color: #ffffff;
-  --placeholder-color: rgba(255, 255, 255, 0.4);
+  @include app-form-field;
 }
 
 // Upload Box
@@ -319,22 +313,13 @@ ion-header[collapse="condense"] {
   border-top: 1px solid rgba(236, 180, 96, 0.1);
 }
 
+// Mismo formato compartido que en contacto.page.scss (ver
+// src/theme/_form-controls.scss); valores por defecto = botón dorado "guardar"
 .submit-btn {
-  --border-radius: 12px;
-  height: 50px;
-  font-size: 1rem;
-  --background: #ecb460;
-  --background-hover: #D2A057;
-  --color: #0D1014;
-  --box-shadow: 0 4px 20px rgba(236, 180, 96, 0.3);
-  
+  @include app-form-submit-btn;
+
   ion-icon {
     font-size: 1.2rem;
-    color: #0D1014;
-  }
-  
-  &:active {
-    transform: scale(0.98);
   }
 }
 

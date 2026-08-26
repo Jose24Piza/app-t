@@ -1,3 +1,7 @@
+// Estilos compartidos de formulario (mismo look en contacto/servicios/
+// propiedad/agregar/editar/logis/regis/catalogo) — ver src/theme/_form-controls.scss
+@import '../../theme/form-controls';
+
 // Variables de color
 $color-primary: #0D1014;
 $color-secondary: #212934;
@@ -382,6 +386,87 @@ ion-header[collapse="condense"] {
     color: #212934;
     font-size: 1rem;
     opacity: 0.7;
+  }
+}
+
+// ============================================================
+// MODAL "CONTACTAR"
+// Mismo formato visual que el formulario de la página Contáctanos
+// (contacto.page.scss: .form-card / .contact-form / .submit-btn).
+// ============================================================
+.solicitud-modal {
+  --border-radius: 20px;
+  --background: #{$color-primary};
+  --box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+  ion-header ion-toolbar {
+    --background: rgba(13, 16, 20, 0.95);
+    --color: #fff;
+    --border-color: rgba($color-accent-light, 0.3);
+  }
+
+  ion-content {
+    --background: #{$color-primary};
+  }
+
+  // Tamaño tipo tarjeta centrada en pantallas grandes; pantalla completa en móvil
+  @media (min-width: 769px) {
+    --width: 560px;
+    --height: min(680px, 90vh);
+  }
+}
+
+// Tarjeta del formulario dentro del modal (mismo estilo que en Contáctanos)
+.form-card {
+  background: transparent;
+  padding: 0;
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 25px;
+
+    .form-title {
+      color: $color-accent-light;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      ion-icon {
+        font-size: 1.6rem;
+      }
+    }
+
+    .form-description {
+      color: #fff;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      opacity: 0.8;
+    }
+  }
+}
+
+// Formulario (inputs + botón de envío por WhatsApp)
+.contact-form {
+  ion-input, ion-textarea {
+    @include app-form-field;
+  }
+
+  // Campo de la clave: autocompletado y de solo lectura, con una apariencia
+  // ligeramente distinta para que se note que no es editable.
+  .clave-autocompletada {
+    opacity: 0.75;
+  }
+
+  .submit-btn {
+    @include app-form-submit-btn($bg: #25D366, $bg-hover: #128C7E, $color: #fff);
+
+    ion-icon {
+      font-size: 1.3rem;
+    }
   }
 }
 

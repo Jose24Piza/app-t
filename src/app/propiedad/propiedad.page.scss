@@ -1,3 +1,7 @@
+// Estilos compartidos de formulario (mismo look en contacto/servicios/
+// propiedad/agregar/editar/logis/regis) — ver src/theme/_form-controls.scss
+@import '../../theme/form-controls';
+
 // Variables de color
 $color-primary: #0D1014;
 $color-secondary: #212934;
@@ -489,44 +493,28 @@ ion-content {
     }
   }
   
+  // Mismo formato compartido que en contacto.page.scss (ver
+  // src/theme/_form-controls.scss) — ya cubre .native-input/.input-wrapper
+  // (heredan --color) y el color del label vía ::ng-deep.
   .custom-input, .custom-textarea {
-    margin-bottom: 16px;
-    --background: rgba(13, 16, 20, 0.5);
-    --border-color: rgba($color-accent-light, 0.2);
-    --border-radius: 10px;
-    --highlight-color-focused: $color-accent-light;
-    --color: #ffffff; // ya cubre .native-input / .input-wrapper (heredan color)
-    --placeholder-color: rgba(255, 255, 255, 0.4);
-
-    // El label necesita un tono distinto al del texto escrito; ion-input
-    // no expone --label-color, así que hace falta ::ng-deep para llegar
-    // a su Shadow DOM (.label-text no tiene color propio en Ionic).
-    ::ng-deep .label-text {
-      color: rgba(255, 255, 255, 0.6) !important;
-    }
+    @include app-form-field;
   }
-  
+
+  // Campo de la clave: autocompletado y de solo lectura, con una apariencia
+  // ligeramente distinta para que se note que no es editable.
+  .clave-autocompletada {
+    opacity: 0.75;
+  }
+
   .submit-btn {
-    margin-top: 20px;
-    --border-radius: 12px;
-    height: 48px;
-    font-size: 1rem;
-    --background: #25D366;
-    --background-hover: #128C7E;
-    --color: #ffffff;
-    --box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-    
+    @include app-form-submit-btn($bg: #25D366, $bg-hover: #128C7E, $color: #fff);
+
     b {
       color: #ffffff;
     }
-    
+
     ion-icon {
       font-size: 1.3rem;
-      color: #ffffff;
-    }
-    
-    &:active {
-      transform: scale(0.98);
     }
   }
   
