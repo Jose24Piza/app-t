@@ -42,8 +42,10 @@ export class LogisPage implements OnInit {
         await loading.dismiss();
         console.log('Login successful', response);
 
-        // ✅ Verificar que el login fue exitoso
-        if (response && response.message === "Login successful") {
+        // ✅ Verificar que el login fue exitoso Y que llegó un token
+        // (isLoggedIn() ahora exige un token válido, así que sin token
+        // no hay sesión real aunque el backend reporte éxito)
+        if (response && response.message === "Login successful" && response.token) {
           // ✅ Guardar datos del usuario
           const userData = {
             id: response.user.id,
@@ -52,13 +54,10 @@ export class LogisPage implements OnInit {
             loginTime: new Date().toISOString()
           };
 
+          // ✅ Guardar el token primero
+          this.authService.storeToken(response.token);
           // ✅ Guardar en localStorage usando el AuthService
           this.authService.storeUserData(userData);
-          
-          // ✅ Si hay token, guardarlo también (para compatibilidad)
-          if (response.token) {
-            this.authService.storeToken(response.token);
-          }
 
           console.log('✅ Usuario guardado:', userData);
           console.log('✅ isLoggedIn:', localStorage.getItem('isLoggedIn'));
@@ -79,9 +78,12 @@ export class LogisPage implements OnInit {
             console.error('❌ Error en navegación:', error);
           });
         } else {
+          const credencialesInvalidas = !response || response.message !== "Login successful";
           const alert = await this.alertController.create({
             header: 'Error',
-            message: 'Credenciales incorrectas',
+            message: credencialesInvalidas
+              ? 'Credenciales incorrectas'
+              : 'No se pudo iniciar sesión: el servidor no devolvió un token de acceso.',
             buttons: ['OK']
           });
           await alert.present();

@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
 import { AuthService } from '../auth.service';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { AlertController, ToastController } from '@ionic/angular';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-administrar',
@@ -31,6 +32,13 @@ export class AdministrarPage implements OnInit {
   logout() {
     this.authService.logout();
     this.router.navigate(['/logis']);
+  }
+
+  // ✅ Header con el token para las llamadas que no pasan por ServicioBackendService
+  private getAuthHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      'Authorization': `Bearer ${this.authService.getToken()}`
+    });
   }
 
   ngOnInit() {
@@ -151,7 +159,7 @@ export class AdministrarPage implements OnInit {
   // ✅ ELIMINAR IMAGEN
   EliminarIMG(filename: string): Promise<void> {
     return new Promise((resolve, reject) => {
-      this.http.delete(`https://app.triomphebienesraices.com.mx/upload/uploads/${filename}`)
+      this.http.delete(`${environment.apiUrl}/upload/uploads/${filename}`, { headers: this.getAuthHeaders() })
         .subscribe({
           next: () => {
             console.log('Imagen eliminada:', filename);

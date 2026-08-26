@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +10,7 @@ import { Observable } from 'rxjs';
 export class AuthService {
   private tokenKey = 'authToken';
   private userKey = 'userData';
-  private apiUrl = 'https://app.triomphebienesraices.com.mx/api/users';
+  private apiUrl = `${environment.apiUrl}/api/users`;
 
   constructor(private http: HttpClient) { }
 
@@ -43,19 +44,52 @@ export class AuthService {
     return data ? JSON.parse(data) : null;
   }
 
-  // ✅ NUEVO: Verificar si está logueado (sin depender del token)
+  // ✅ Decodifica el payload de un JWT (base64url) sin verificar la firma
+  // (la firma solo puede validarla el backend; esto solo nos sirve para leer 'exp')
+  private decodeToken(token: string): any | null {
+    try {
+      const payload = token.split('.')[1];
+      if (!payload) return null;
+      const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split('')
+          .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+          .join('')
+      );
+      return JSON.parse(jsonPayload);
+    } catch {
+      return null;
+    }
+  }
+
+  // ✅ true si el token no existe, está corrupto, o ya venció (claim 'exp')
+  private isTokenExpired(token: string | null): boolean {
+    if (!token) return true;
+    const payload = this.decodeToken(token);
+    // Si el token no trae 'exp' no podemos validarlo aquí; se deja pasar
+    // y la caducidad la aplica el backend en cada request.
+    if (!payload || !payload.exp) return false;
+    return Date.now() >= payload.exp * 1000;
+  }
+
+  // ✅ Verifica sesión activa: requiere token presente, no vencido, y datos de usuario
   isLoggedIn(): boolean {
-    // Verifica que exista isLoggedIn y userData
-    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const isLoggedInFlag = localStorage.getItem('isLoggedIn') === 'true';
     const hasUserData = !!localStorage.getItem(this.userKey);
-    const hasToken = !!localStorage.getItem(this.tokenKey);
-    
-    // Puedes usar cualquiera de estas opciones:
-    // Opción 1: Solo con userData (recomendado si no usas token)
-    // return isLoggedIn && hasUserData;
-    
-    // Opción 2: Con token O userData (más flexible)
-    return isLoggedIn && (hasUserData || hasToken);
+    const token = this.getToken();
+
+    if (!isLoggedInFlag || !hasUserData || !token) {
+      return false;
+    }
+
+    if (this.isTokenExpired(token)) {
+      // Token vencido: limpiar sesión para no dejar rastros inválidos
+      this.logout();
+      return false;
+    }
+
+    return true;
   }
 
   // ✅ NUEVO: Obtener nombre de usuario

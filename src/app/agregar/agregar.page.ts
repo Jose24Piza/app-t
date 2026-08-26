@@ -4,7 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { EstadoServ } from '../EstadoServ';
 import { CiuServ } from '../CiuServ';
 import { AlertController, ToastController } from '@ionic/angular';
-import { HttpClient } from '@angular/common/http'; 
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-agregar',
@@ -46,8 +48,16 @@ export class AgregarPage implements OnInit {
     private CiuServ: CiuServ,
     private alertCtrl: AlertController,
     private toastController: ToastController,
-    private http: HttpClient
+    private http: HttpClient,
+    private authService: AuthService
   ) { }
+
+  // ✅ Header con el token para las llamadas que no pasan por ServicioBackendService
+  private getAuthHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      'Authorization': `Bearer ${this.authService.getToken()}`
+    });
+  }
 
   // ✅ MÉTODO PARA TRIGGER DE FILE INPUT
   triggerFileInput(inputId: string) {
@@ -126,7 +136,7 @@ export class AgregarPage implements OnInit {
         const formData = new FormData();
         formData.append('image', file, file.name);
     
-        this.http.post<{ file: { path: string } }>('https://app.triomphebienesraices.com.mx/upload', formData)  
+        this.http.post<{ file: { path: string } }>(`${environment.apiUrl}/upload`, formData, { headers: this.getAuthHeaders() })
         .subscribe(response => {
             console.log('Upload success', response);
             const imageUrl = response.file.path;
@@ -344,7 +354,7 @@ filtroEst_Ciu() {
 
   eliminarImagen(imageUrl: string) {
     if (confirm('¿Quieres eliminar esta imagen?')) {
-      this.http.post<{ success: boolean }>('https://app.triomphebienesraices.com.mx/delete', { path: imageUrl })
+      this.http.post<{ success: boolean }>(`${environment.apiUrl}/delete`, { path: imageUrl }, { headers: this.getAuthHeaders() })
         .subscribe(response => {
           if (response.success) {
             this.imageSrc = null;

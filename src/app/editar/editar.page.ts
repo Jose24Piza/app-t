@@ -2,7 +2,9 @@ import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
 import { AlertController, ToastController } from '@ionic/angular';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-editar',
@@ -41,8 +43,16 @@ export class EditarPage implements OnInit {
     private servicioBackendService: ServicioBackendService,
     private alertCtrl: AlertController,
     private toastController: ToastController,
-    private http: HttpClient
+    private http: HttpClient,
+    private authService: AuthService
   ) { }
+
+  // ✅ Header con el token para las llamadas que no pasan por ServicioBackendService
+  private getAuthHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      'Authorization': `Bearer ${this.authService.getToken()}`
+    });
+  }
 
   ngOnInit() {
     const clave = this.route.snapshot.paramMap.get('clave');
@@ -239,12 +249,13 @@ export class EditarPage implements OnInit {
         formData.append('image', file, file.name);
 
         this.http.post<{ file: { path: string } }>(
-          'https://app.triomphebienesraices.com.mx/upload', 
-          formData
+          `${environment.apiUrl}/upload`,
+          formData,
+          { headers: this.getAuthHeaders() }
         ).subscribe({
           next: (response) => {
             console.log('Upload success', response);
-            const imageUrl = `https://app.triomphebienesraices.com.mx${response.file.path}`;
+            const imageUrl = `${environment.apiUrl}${response.file.path}`;
             resolve(imageUrl);
           },
           error: (error) => {
@@ -271,7 +282,7 @@ export class EditarPage implements OnInit {
   EliminarIMG(filename: string, imageField: string): Promise<void> {
     return new Promise((resolve, reject) => {
       // ✅ CORREGIDO: Ruta completa con /uploads/
-    this.http.delete(`https://app.triomphebienesraices.com.mx/upload/uploads/${filename}`)
+    this.http.delete(`${environment.apiUrl}/upload/uploads/${filename}`, { headers: this.getAuthHeaders() })
 
         .subscribe({
           next: async () => {
