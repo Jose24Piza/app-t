@@ -11,11 +11,21 @@
     <div id="contact-form">
       <ion-input class="custom-input"
                  required
-                 label="Usuario" 
-                 label-placement="floating" 
-                 fill="outline" 
-                 [(ngModel)]="username" 
-                 name="username">
+                 label="Nombre completo"
+                 label-placement="floating"
+                 fill="outline"
+                 [(ngModel)]="name"
+                 name="name">
+      </ion-input>
+
+      <ion-input class="custom-input"
+                 required
+                 type="email"
+                 label="Correo electrónico"
+                 label-placement="floating"
+                 fill="outline"
+                 [(ngModel)]="email"
+                 name="email">
       </ion-input>
 
       <ion-input class="custom-input" 

@@ -172,56 +172,98 @@ ion-header[collapse="condense"] {
   @include app-form-field;
 }
 
-// Image Cards
-.image-card {
+// Galería de fotos (tabla "images", varias por propiedad)
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
   margin-bottom: 20px;
-  
-  .image-container {
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(236, 180, 96, 0.1);
-    
-    .image-preview {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      
-      @media (max-width: 768px) {
-        height: 160px;
-      }
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(236, 180, 96, 0.1);
+  aspect-ratio: 4 / 3;
+
+  &.is-cover {
+    border-color: #ecb460;
+    box-shadow: 0 0 0 2px rgba(236, 180, 96, 0.4);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(236, 180, 96, 0.95);
+    color: #0D1014;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    ion-icon {
+      font-size: 0.8rem;
     }
-    
-    .image-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(13, 16, 20, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      
-      &:hover {
-        opacity: 1;
-      }
-      
-      .delete-image {
-        --background: rgba(220, 53, 69, 0.9);
-        --background-hover: #dc3545;
-        --border-radius: 10px;
-        --color: #ffffff;
-        --padding-start: 20px;
-        --padding-end: 20px;
-        
-        ion-icon {
-          font-size: 1.2rem;
-        }
-      }
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(13, 16, 20, 0.85), transparent);
+    display: flex;
+    justify-content: flex-end;
+    padding: 6px;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    ion-button {
+      --padding-start: 6px;
+      --padding-end: 6px;
+      height: 32px;
+      margin: 0;
     }
+  }
+
+  &:hover .gallery-overlay {
+    opacity: 1;
+  }
+}
+
+.no-images {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.featured-toggle {
+  --background: transparent;
+  --border-color: transparent;
+
+  ion-checkbox {
+    margin-right: 12px;
+    --checkbox-background-checked: #ecb460;
+    --border-color-checked: #ecb460;
+  }
+
+  ion-label {
+    color: #ffffff;
   }
 }
 
@@ -316,14 +358,6 @@ ion-header[collapse="condense"] {
   }
 }
 
-.upload-btn {
-  margin-top: 12px;
-  --border-radius: 10px;
-  --background: #28a745;
-  --background-hover: #218838;
-  height: 40px;
-}
-
 // Submit Button
 .submit-container {
   margin-top: 30px;
@@ -385,8 +419,8 @@ ion-header[collapse="condense"] {
     min-height: 150px;
   }
   
-  .image-container .image-preview {
-    height: 160px;
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
 }
 

@@ -38,50 +38,47 @@
     <ion-grid>
       <ion-row>
         <ion-col size="12" size-md="4">
-          <ion-select 
-            fill="outline" 
-            id="estado" 
-            [(ngModel)]="estadoSeleccionado" 
-            (ionChange)="filtroEst_Ciu()" 
-            interface="popover" 
-            placeholder="Seleccionar Estado" 
+          <ion-select
+            fill="outline"
+            id="ciudad"
+            [(ngModel)]="ciudadSeleccionada"
+            (ionChange)="onFiltroChange()"
+            interface="popover"
+            placeholder="Todas las ciudades"
             class="filter-select">
-            <ion-select-option *ngFor="let estado of estados" [value]="estado.estado">
-              {{ estado.estado }}
+            <ion-select-option value="">Todas las ciudades</ion-select-option>
+            <ion-select-option *ngFor="let ciudad of ciudadesDisponibles" [value]="ciudad.value">
+              {{ ciudad.label }}
             </ion-select-option>
           </ion-select>
         </ion-col>
-        
+
         <ion-col size="12" size-md="4">
-          <ion-select 
-            fill="outline" 
-            id="ciudad" 
-            [(ngModel)]="ciudadSeleccionada" 
-            (ionChange)="obtenerPropiedadesxCiu()" 
-            interface="popover" 
-            placeholder="Seleccionar Ciudad" 
-            [disabled]="!ciudades || ciudades.length === 0" 
+          <ion-select
+            fill="outline"
+            id="tipo"
+            [(ngModel)]="tipoSeleccionado"
+            (ionChange)="onFiltroChange()"
+            interface="popover"
+            placeholder="Todos los tipos"
             class="filter-select">
-            <ion-select-option *ngFor="let ciudad of ciudades" [value]="ciudad.ciudad">
-              {{ ciudad.ciudad }}
-            </ion-select-option>
+            <ion-select-option value="">Todos los tipos</ion-select-option>
+            <ion-select-option value="casa">Casa</ion-select-option>
+            <ion-select-option value="departamento">Departamento</ion-select-option>
+            <ion-select-option value="terreno">Terreno</ion-select-option>
+            <ion-select-option value="local">Local</ion-select-option>
+            <ion-select-option value="bodega">Bodega</ion-select-option>
           </ion-select>
         </ion-col>
-        
+
         <ion-col size="12" size-md="4">
-          <ion-select 
-            fill="outline" 
-            id="colonia" 
-            [(ngModel)]="coloniaSeleccionada" 
-            (ionChange)="obtenerPropiedadesxColonia()" 
-            interface="popover" 
-            placeholder="Seleccionar Colonia" 
-            [disabled]="!colonias || colonias.length === 0" 
+          <ion-input
+            fill="outline"
+            placeholder="Buscar por título, colonia o clave"
+            [(ngModel)]="busqueda"
+            (ionInput)="aplicarFiltros()"
             class="filter-select">
-            <ion-select-option *ngFor="let colonia of colonias" [value]="colonia">
-              {{ colonia }}
-            </ion-select-option>
-          </ion-select>
+          </ion-input>
         </ion-col>
       </ion-row>
     </ion-grid>
@@ -94,61 +91,59 @@
         <ion-col size="12" size-md="6" size-lg="4" *ngFor="let propiedad of propiedades; let i = index">
           <div class="propiedad-card" [style.animation-delay]="i * 0.05 + 's'">
             <div class="card-image-container">
-              <img class="propiedad-img" [src]="propiedad.img" alt="Foto de la propiedad">
-              
-              <!-- Etiqueta de transacción -->
-              <div class="card-badge" *ngIf="propiedad?.transaccion">
-                {{ propiedad.transaccion }}
+              <img class="propiedad-img" [src]="imagenPortada(propiedad.images) || 'assets/imagenes/Logo.png'" alt="Foto de la propiedad">
+
+              <!-- Etiqueta de categoría (remate/renta/compra-venta) -->
+              <div class="card-badge" *ngIf="propiedad?.category">
+                {{ categoryLabel(propiedad.category) }}
               </div>
-              
-              <!-- Etiqueta de etapa -->
-              <div class="card-stage" *ngIf="propiedad?.etapa">
-                <ion-icon name="time-outline"></ion-icon>
-                En {{ propiedad.etapa }}
+
+              <!-- Etiqueta de tipo de inmueble -->
+              <div class="card-stage" *ngIf="propiedad?.type">
+                <ion-icon name="home-outline"></ion-icon>
+                {{ typeLabel(propiedad.type) }}
               </div>
             </div>
 
             <div class="card-content">
               <div class="card-header">
-                <h3 class="card-price">${{ propiedad.precioV | number }} MXN</h3>
-                <p class="card-code">{{ propiedad.clave }}</p>
+                <h3 class="card-price">${{ formatearPrecio(propiedad.price) }} MXN</h3>
+                <p class="card-code">{{ propiedad.code }}</p>
               </div>
-              
+
+              <p class="card-title">{{ propiedad.title }}</p>
+
               <div class="card-location">
                 <ion-icon name="location-outline"></ion-icon>
                 <b>{{ propiedad.colonia }}</b>
-                <p>{{ propiedad.ciudad }}, {{ propiedad.estado }}</p>
+                <p>{{ cityLabel(propiedad.city) }}</p>
               </div>
 
               <div class="card-details">
-                <div class="detail-chip" *ngIf="propiedad?.recamaras">
+                <div class="detail-chip" *ngIf="propiedad?.bedrooms">
                   <ion-icon name="bed-outline"></ion-icon>
-                  <span>{{ propiedad.recamaras }} rec.</span>
+                  <span>{{ propiedad.bedrooms }} rec.</span>
                 </div>
-                <div class="detail-chip" *ngIf="propiedad?.bat">
+                <div class="detail-chip" *ngIf="propiedad?.bathrooms">
                   <ion-icon name="water-outline"></ion-icon>
-                  <span>{{ propiedad.bat }} baños</span>
-                </div>
-                <div class="detail-chip" *ngIf="propiedad?.plantas">
-                  <ion-icon name="layers-outline"></ion-icon>
-                  <span>{{ propiedad.plantas }} plantas</span>
+                  <span>{{ propiedad.bathrooms }} baños</span>
                 </div>
               </div>
 
-              <div class="card-areas" *ngIf="propiedad?.terreno || propiedad?.construccion">
-                <div class="area-item" *ngIf="propiedad?.terreno">
+              <div class="card-areas" *ngIf="propiedad?.terrainMeters || propiedad?.constructionMeters">
+                <div class="area-item" *ngIf="propiedad?.terrainMeters">
                   <span class="area-label">Terreno</span>
-                  <span class="area-value">{{ propiedad.terreno }} m²</span>
+                  <span class="area-value">{{ propiedad.terrainMeters }} m²</span>
                 </div>
-                <div class="area-item" *ngIf="propiedad?.construccion">
+                <div class="area-item" *ngIf="propiedad?.constructionMeters">
                   <span class="area-label">Construcción</span>
-                  <span class="area-value">{{ propiedad.construccion }} m²</span>
+                  <span class="area-value">{{ propiedad.constructionMeters }} m²</span>
                 </div>
               </div>
             </div>
 
             <div class="card-actions">
-              <ion-button class="action-btn view-btn" (click)="Propiedad(propiedad.clave)">
+              <ion-button class="action-btn view-btn" (click)="Propiedad(propiedad.code)">
                 <ion-icon slot="start" name="eye-outline"></ion-icon>
                 Ver detalles
               </ion-button>
@@ -182,7 +177,7 @@
   <!-- Un solo modal compartido por el botón "Contactar" de cada tarjeta; -->
   <!-- se abre con abrirFormularioContacto(propiedad), que guarda la      -->
   <!-- propiedad en "propiedadSeleccionada" y autocompleta el campo       -->
-  <!-- "Clave de la propiedad" con propiedad.clave (formData.clave).      -->
+  <!-- "Clave de la propiedad" con propiedad.code (formData.clave).      -->
   <!-- ================================================================== -->
   <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarFormulario()" class="solicitud-modal">
     <ng-template>
@@ -211,7 +206,7 @@
           </div>
 
           <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
-            <!-- Campo autocompletado con propiedad.clave; solo lectura para que -->
+            <!-- Campo autocompletado con propiedad.code; solo lectura para que -->
             <!-- el usuario vea confirmado a qué propiedad se refiere su mensaje -->
             <ion-input readonly label="Clave de la propiedad" label-placement="floating" fill="outline"
               [(ngModel)]="formData.clave" name="clave" class="clave-autocompletada">

@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { formatearPrecio } from '../utils/precio.util';
+import { cityLabel } from '../utils/propiedad-labels.util';
 
 @Component({
   selector: 'app-ficha-tecnica',
@@ -12,6 +14,11 @@ import html2canvas from 'html2canvas';
 })
 export class FichaTecnicaPage implements OnInit {
   @ViewChild('content', { static: false }) content!: ElementRef;
+
+  // Precios guardados como string y a veces con comas (ver utils/precio.util.ts);
+  // se expone así para poder llamarlo desde el HTML como formatearPrecio(propiedad.price)
+  formatearPrecio = formatearPrecio;
+  cityLabel = cityLabel;
 
   propiedad: any = {};
   clave: string | null = '';

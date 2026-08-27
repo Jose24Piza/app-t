@@ -10,7 +10,7 @@ import { LoadingController, AlertController } from '@ionic/angular';
   styleUrls: ['./logis.page.scss'],
 })
 export class LogisPage implements OnInit {
-  username: string = "";
+  email: string = "";
   password: string = "";
 
   constructor(
@@ -21,10 +21,10 @@ export class LogisPage implements OnInit {
   ) {}
 
   async login() {
-    if (!this.username || !this.password) {
+    if (!this.email || !this.password) {
       const alert = await this.alertController.create({
         header: 'Error',
-        message: 'Por favor ingresa usuario y contraseña',
+        message: 'Por favor ingresa correo y contraseña',
         buttons: ['OK']
       });
       await alert.present();
@@ -37,7 +37,7 @@ export class LogisPage implements OnInit {
     });
     await loading.present();
 
-    this.authService.login(this.username, this.password).subscribe({
+    this.authService.login(this.email, this.password).subscribe({
       next: async (response: any) => {
         await loading.dismiss();
         console.log('Login successful', response);
@@ -49,7 +49,9 @@ export class LogisPage implements OnInit {
           // ✅ Guardar datos del usuario
           const userData = {
             id: response.user.id,
-            username: response.user.username,
+            name: response.user.name,
+            email: response.user.email,
+            role: response.user.role,
             loggedIn: true,
             loginTime: new Date().toISOString()
           };
@@ -65,7 +67,7 @@ export class LogisPage implements OnInit {
           // Mostrar mensaje de éxito
           const successAlert = await this.alertController.create({
             header: '¡Bienvenido!',
-            message: `Sesión iniciada como ${response.user.username}`,
+            message: `Sesión iniciada como ${response.user.name}`,
             buttons: ['OK']
           });
           await successAlert.present();
@@ -95,7 +97,7 @@ export class LogisPage implements OnInit {
         
         const alert = await this.alertController.create({
           header: 'Error',
-          message: 'Usuario o contraseña incorrectos',
+          message: 'Correo o contraseña incorrectos',
           buttons: ['OK']
         });
         await alert.present();

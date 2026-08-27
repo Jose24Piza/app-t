@@ -215,6 +215,21 @@ ion-header[collapse="condense"] {
   @include app-form-field;
 }
 
+.featured-toggle {
+  --background: transparent;
+  --border-color: transparent;
+
+  ion-checkbox {
+    margin-right: 12px;
+    --checkbox-background-checked: #ecb460;
+    --border-color-checked: #ecb460;
+  }
+
+  ion-label {
+    color: #ffffff;
+  }
+}
+
 // Upload Box
 .upload-box {
   border: 2px dashed rgba(236, 180, 96, 0.3);

@@ -1,6 +1,6 @@
 // auth.service.ts
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
 
@@ -10,16 +10,21 @@ import { environment } from '../environments/environment';
 export class AuthService {
   private tokenKey = 'authToken';
   private userKey = 'userData';
-  private apiUrl = `${environment.apiUrl}/api/users`;
+  // El backend ahora vive en MySQL (Sequelize) — login por email en vez de username,
+  // rutas movidas de /api/users a /api/auth (ver server/routes/auth.js).
+  private apiUrl = `${environment.apiUrl}/api/auth`;
 
   constructor(private http: HttpClient) { }
 
-  register(user: { username: string, password: string, confirmPassword: string }): Observable<any> {
-    return this.http.post(`${this.apiUrl}/register`, user);
+  // El backend exige estar logueado para registrar un usuario nuevo (POST
+  // /api/auth/register va detrás de authenticate), por eso lleva el Bearer token.
+  register(user: { name: string, email: string, password: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Authorization': `Bearer ${this.getToken()}` });
+    return this.http.post(`${this.apiUrl}/register`, user, { headers });
   }
 
-  login(username: string, password: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/login`, { username, password });
+  login(email: string, password: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/login`, { email, password });
   }
 
   // ✅ Método para almacenar el token (si existe)
@@ -92,10 +97,10 @@ export class AuthService {
     return true;
   }
 
-  // ✅ NUEVO: Obtener nombre de usuario
+  // ✅ Obtener nombre de usuario (el backend de MySQL usa "name", no "username")
   getUsername(): string | null {
     const userData = this.getUserData();
-    return userData ? userData.username : null;
+    return userData ? userData.name : null;
   }
 
   // ✅ MODIFICADO: Cerrar sesión eliminando todo

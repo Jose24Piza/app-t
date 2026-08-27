@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
 import { AuthService } from '../auth.service';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { AlertController, ToastController } from '@ionic/angular';
-import { environment } from '../../environments/environment';
+import { formatearPrecio } from '../utils/precio.util';
+import { cityLabel, imagenPortada } from '../utils/propiedad-labels.util';
 
 @Component({
   selector: 'app-administrar',
@@ -13,18 +13,21 @@ import { environment } from '../../environments/environment';
 })
 export class AdministrarPage implements OnInit {
 
-  imageSrc: string | null = null;
-  fileToUpload: File | null = null;
-  propiedad: any;
+  // Precios guardados como string y a veces con comas (ver utils/precio.util.ts);
+  // se expone así para poder llamarlo desde el HTML como formatearPrecio(propiedad.price)
+  formatearPrecio = formatearPrecio;
+  cityLabel = cityLabel;
+  imagenPortada = imagenPortada;
+
   bscador: string = '';
+  propiedadesTodas: any[] = []; // último resultado del backend, sin filtrar
   propiedades: any[] = [];
   isLoading: boolean = false;
 
   constructor(
     private authService: AuthService,
     private router: Router,
-    private ServicioBackendService: ServicioBackendService,
-    private http: HttpClient,
+    private servicioBackendService: ServicioBackendService,
     private alertController: AlertController,
     private toastController: ToastController
   ) { }
@@ -32,13 +35,6 @@ export class AdministrarPage implements OnInit {
   logout() {
     this.authService.logout();
     this.router.navigate(['/logis']);
-  }
-
-  // ✅ Header con el token para las llamadas que no pasan por ServicioBackendService
-  private getAuthHeaders(): HttpHeaders {
-    return new HttpHeaders({
-      'Authorization': `Bearer ${this.authService.getToken()}`
-    });
   }
 
   ngOnInit() {
@@ -59,8 +55,9 @@ export class AdministrarPage implements OnInit {
 
   obtenerPropiedades() {
     this.isLoading = true;
-    this.ServicioBackendService.obtenerPropiedades().subscribe(
+    this.servicioBackendService.obtenerPropiedades().subscribe(
       data => {
+        this.propiedadesTodas = data;
         this.propiedades = data;
         console.log('Propiedades cargadas:', this.propiedades.length);
         this.isLoading = false;
@@ -74,20 +71,19 @@ export class AdministrarPage implements OnInit {
   }
 
   buscarPropiedades() {
-    if (this.bscador.trim() !== '') {
-      const termino = this.bscador.toLowerCase().trim();
-      this.propiedades = this.propiedades.filter(propiedad =>
-        (propiedad.ciudad && propiedad.ciudad.toLowerCase().includes(termino)) ||
-        (propiedad.estado && propiedad.estado.toLowerCase().includes(termino)) ||
-        (propiedad.colonia && propiedad.colonia.toLowerCase().includes(termino)) ||
-        (propiedad.clave && propiedad.clave.toLowerCase().includes(termino))
-      );
-    } else {
-      this.obtenerPropiedades();
+    const termino = this.bscador.toLowerCase().trim();
+    if (termino === '') {
+      this.propiedades = this.propiedadesTodas;
+      return;
     }
+    this.propiedades = this.propiedadesTodas.filter(propiedad =>
+      (propiedad.title && propiedad.title.toLowerCase().includes(termino)) ||
+      (propiedad.colonia && propiedad.colonia.toLowerCase().includes(termino)) ||
+      (propiedad.code && propiedad.code.toLowerCase().includes(termino)) ||
+      cityLabel(propiedad.city).toLowerCase().includes(termino)
+    );
   }
 
-  // ✅ ELIMINAR PROPIEDAD - SIN RECARGAR PÁGINA
   async eliminarPropiedad(clave: string) {
     const alert = await this.alertController.create({
       header: 'Confirmar eliminación',
@@ -108,77 +104,23 @@ export class AdministrarPage implements OnInit {
     await alert.present();
   }
 
+  // El backend borra las imágenes de Cloudinary de la propiedad automáticamente
+  // al eliminarla (ver propertyController.js -> eliminarPropiedad), así que ya no
+  // hace falta borrarlas a mano desde aquí como antes.
   private confirmarEliminarPropiedad(clave: string) {
-    // Primero obtener la propiedad para saber qué imágenes eliminar
-    this.ServicioBackendService.obtenerPropiedad(clave).subscribe(
-      (propiedad) => {
-        const filenames = [];
-        if (propiedad.img) filenames.push(this.getFileName(propiedad.img));
-        if (propiedad.img2) filenames.push(this.getFileName(propiedad.img2));
-        if (propiedad.img3) filenames.push(this.getFileName(propiedad.img3));
-
-        // Eliminar imágenes en paralelo
-        const deletePromises = filenames.map(filename =>
-          this.EliminarIMG(filename).catch(error => {
-            console.warn(`Error deleting image ${filename}:`, error);
-          })
-        );
-
-        // Eliminar propiedad después de eliminar imágenes
-        Promise.all(deletePromises).finally(() => {
-          // ✅ CORREGIDO: Usar subscribe y NO recargar la página
-          this.ServicioBackendService.eliminarPropiedad(clave).subscribe(
-            (response) => {
-              console.log('Propiedad eliminada:', response);
-              this.presentToast('Propiedad eliminada con éxito', 'success');
-              // ✅ EN LUGAR DE window.location.reload()
-              // ✅ Actualizar la lista SIN recargar la página
-              this.obtenerPropiedades();
-            },
-            (error) => {
-              console.error('Error al eliminar la propiedad:', error);
-              this.presentToast('Error al eliminar la propiedad', 'danger');
-            }
-          );
-        });
+    this.servicioBackendService.eliminarPropiedad(clave).subscribe(
+      (response) => {
+        console.log('Propiedad eliminada:', response);
+        this.presentToast('Propiedad eliminada con éxito', 'success');
+        this.obtenerPropiedades();
       },
       (error) => {
-        console.error('Error al obtener la propiedad:', error);
-        this.presentToast('Error al obtener la propiedad', 'danger');
+        console.error('Error al eliminar la propiedad:', error);
+        this.presentToast('Error al eliminar la propiedad', 'danger');
       }
     );
   }
 
-  getFileName(url: string): string {
-    if (!url) return '';
-    const parts = url.split('/');
-    const filename = parts.pop();
-    return filename || '';
-  }
-
-  // ✅ ELIMINAR IMAGEN
-  EliminarIMG(filename: string): Promise<void> {
-    return new Promise((resolve, reject) => {
-      this.http.delete(`${environment.apiUrl}/upload/uploads/${filename}`, { headers: this.getAuthHeaders() })
-        .subscribe({
-          next: () => {
-            console.log('Imagen eliminada:', filename);
-            resolve();
-          },
-          error: (error) => {
-            console.error('Error al eliminar imagen:', error);
-            if (error.status === 404) {
-              console.warn('La imagen ya no existe en el servidor');
-              resolve(); // Resolver de todas formas
-            } else {
-              reject(error);
-            }
-          }
-        });
-    });
-  }
-
-  // Toast para mensajes
   async presentToast(message: string, color: string = 'primary') {
     const toast = await this.toastController.create({
       message: message,

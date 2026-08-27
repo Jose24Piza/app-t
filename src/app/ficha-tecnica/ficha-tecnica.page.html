@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="../"></ion-back-button>
     </ion-buttons>
-    <ion-title> <b>Propiedad: {{ propiedad.clave }}</b></ion-title>
+    <ion-title> <b>Propiedad: {{ propiedad.code }}</b></ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -34,10 +34,9 @@
           <ion-col size="8">
             <ion-row>
               <ion-col size="12"  >
-                <p class="Precios1">PRECIO DE VENTA: ${{ propiedad.precioV }}.00</p>
-            <div class="linea"></div> 
-                <p class="Precios2" *ngIf="propiedad.precioM">VALOR COMERCIAL: ${{ propiedad.precioM }}.00</p>
-              </ion-col>              
+                <p class="Precios1">PRECIO DE VENTA: ${{ formatearPrecio(propiedad.price) }}.00</p>
+            <div class="linea"></div>
+              </ion-col>
             </ion-row>
           </ion-col>
           <ion-col size="2">
@@ -47,90 +46,76 @@
 <!-- Direccion -->
         <ion-row>
           <ion-col size="12" >
-            <h2 class="direc"><ion-icon name="location-sharp"></ion-icon> {{ propiedad.colonia }} - CD. {{ propiedad.ciudad }} - {{ propiedad.estado }}</h2>
+            <h2 class="direc"><ion-icon name="location-sharp"></ion-icon> {{ propiedad.colonia }} - {{ cityLabel(propiedad.city) }}</h2>
           </ion-col>
         </ion-row>
 
-        <!-- Sección 1: Plantilla y Descripción -->
+        <!-- Sección 1: Casa y Plano — antes usaban los campos fijos img/img3; ahora -->
+        <!-- las fotos son una galería de tamaño variable (propiedad.images), así    -->
+        <!-- que se muestran la 1ra y 2da foto disponibles en esos mismos lugares.   -->
         <ion-row class="seccion">
           <ion-col size-md="6" size="6" class="columna">
             <h3 class="subtitulo">Casa</h3>
             <div class="imagen-contenedor" >
-              <img  [src]="propiedad.img" alt="Imagen de la propiedad" class="imagen-propiedad">
+              <img *ngIf="propiedad.images?.[0]" [src]="propiedad.images[0].url" alt="Imagen de la propiedad" class="imagen-propiedad">
+              <img *ngIf="!propiedad.images?.[0]" class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Sin imagen">
             </div>
           </ion-col>
           <ion-col size-md="6" size="6" class="columna">
             <h3 class="subtitulo">Plano</h3>
             <div class="imagen-contenedor">
-              <ng-container *ngIf="propiedad.img3; else noImage">
-                <img  [src]="propiedad.img3" alt="Plano de la propiedad" class="imagen-propiedad">
+              <ng-container *ngIf="propiedad.images?.[2]; else noImage">
+                <img  [src]="propiedad.images[2].url" alt="Plano de la propiedad" class="imagen-propiedad">
               </ng-container>
                   <ng-template #noImage>
                   <img class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Imagen alternativa">
                 </ng-template>
-            </div>            
+            </div>
 
           </ion-col>
         </ion-row>
 
-        <!-- Sección 2: Casa y Plano -->
+        <!-- Sección 2: Plantilla y Descripción -->
         <ion-row class="seccion">
           <ion-col size-md="6" size="6" class="columna">
             <h3 class="subtitulo">Plantilla</h3>
             <div class="imagen-contenedor">
-              <img [src]="propiedad.img2" alt="Imagen de la casa" class="imagen-propiedad">
+              <img *ngIf="propiedad.images?.[1]" [src]="propiedad.images[1].url" alt="Imagen de la casa" class="imagen-propiedad">
+              <img *ngIf="!propiedad.images?.[1]" class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Sin imagen">
             </div>
           </ion-col>
           <ion-col size-md="6" size="6" class="columna">
             <h3 class="subtitulo">Descripción</h3>
             <div class="descripcion">
 
-<!--Descripcion segun el tipo de venta-->
-                <p *ngIf="propiedad.transaccion === 'Cesion de derechos'">
-                  Las cesiones de derechos o normalmente conocidas como remates bancarios, 
-                  son cuando una persona adquiere un crédito hipotecario ante una institución financiera, 
-                  lo incumple o deja de pagar y entra a cartera vencida. 
-                  La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía, 
+<!--Descripcion segun la categoría-->
+                <p *ngIf="propiedad.category === 'remate'">
+                  Las cesiones de derechos o normalmente conocidas como remates bancarios,
+                  son cuando una persona adquiere un crédito hipotecario ante una institución financiera,
+                  lo incumple o deja de pagar y entra a cartera vencida.
+                  La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía,
                   recuperando por este medio el préstamo otorgado.
                 </p>
 
-                <p *ngIf="propiedad.transaccion === 'Escritura'">
-                    La escrituración es el proceso legal mediante el cual un fedatario público reconoce a determinada persona como titular 
-                    del inmueble adquirido, a través de una escritura pública que se formaliza con la inscripción en el Registro Público de 
-                    la Propiedad y el Comercio.
+                <p *ngIf="propiedad.category === 'renta'">
+                  Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario)
+                  a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario
+                  sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
                 </p>
 
-                <p *ngIf="propiedad.transaccion === 'Adjudicación'">
-                  Proceso a través del cual la autoridad judicial atribuye la propiedad del bien al mejor postor o 
-                  al acreedor ejecutante, como consecuencia y última instancia de un procedimiento de ejecución de sentencia.
-                </p> 
-                <p *ngIf="propiedad.transaccion === 'Dacion'">
-                  La dación en pago es un mecanismo legal que permite a un deudor saldar una deuda entregando un bien, 
-                  generalmente un inmueble, en lugar de realizar el pago en efectivo. Esto se utiliza comúnmente en el contexto de hipotecas, 
-                  donde el propietario entrega la propiedad al banco para cancelar la deuda pendiente.
-                </p>
-
-                <p *ngIf="propiedad.transaccion === 'Compra/Venta'">
-                  La compraventa es el contrato mediante el cual una persona (el vendedor o propietario) 
+                <p *ngIf="propiedad.category === 'compra_venta_credito' || propiedad.category === 'compra_venta_contado'">
+                  La compraventa es el contrato mediante el cual una persona (el vendedor o propietario)
                   se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
                    a cambio del pago de un precio cierto en dinero.
                 </p>
 
-                <p *ngIf="propiedad.transaccion === 'Renta'">
-                  Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario) 
-                  a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario 
-                  sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
-                </p>
-
-                <p *ngIf="propiedad.transaccion === 'Infonavit'">
-                  Compra que actualmente está financiada a través de un préstamo 
+                <p *ngIf="propiedad.businessLine === 'infonavit'">
+                  Compra que actualmente está financiada a través de un préstamo
                   hipotecario del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (INFONAVIT).
                 </p>
-
-                <!--aaaaaaaaaaaaaaa-->              
             </div>
             <h3 class="subtitulo">Notas</h3>
-              <p>{{ propiedad.descripcion }}</p>
+              <p>{{ propiedad.description }}</p>
 
 
           </ion-col>
@@ -146,37 +131,37 @@
                 </div>
                 <div class="caracteristica-texto">
                   <p class="caracteristica-titulo">Habitaciones</p>
-                  <p class="caracteristica-valor">{{ propiedad.habitaciones || 'N/A' }}</p>
+                  <p class="caracteristica-valor">{{ propiedad.bedrooms || 'N/A' }}</p>
                 </div>
               </div>
-              
+
               <div class="caracteristica-item">
                 <div class="caracteristica-icono">
                   <ion-icon name="water"></ion-icon>
                 </div>
                 <div class="caracteristica-texto">
-                  <p class="caracteristica-titulo"> Baño{{ propiedad.bat > 1 ? 's' : '' }}</p>
-                  <p class="caracteristica-valor">{{ propiedad.banos || 'N/A' }}</p>
+                  <p class="caracteristica-titulo"> Baño{{ propiedad.bathrooms > 1 ? 's' : '' }}</p>
+                  <p class="caracteristica-valor">{{ propiedad.bathrooms || 'N/A' }}</p>
                 </div>
               </div>
-              
+
               <div class="caracteristica-item">
                 <div class="caracteristica-icono">
                   <ion-icon name="business"></ion-icon>
                 </div>
                 <div class="caracteristica-texto">
                   <p class="caracteristica-titulo">Terreno</p>
-                  <p class="caracteristica-valor">{{ propiedad.terreno || 'N/A' }} m²</p>
+                  <p class="caracteristica-valor">{{ propiedad.terrainMeters || 'N/A' }} m²</p>
                 </div>
               </div>
-              
+
               <div class="caracteristica-item">
                 <div class="caracteristica-icono">
                   <ion-icon name="home"></ion-icon>
                 </div>
                 <div class="caracteristica-texto">
                   <p class="caracteristica-titulo">Construcción</p>
-                  <p class="caracteristica-valor">{{ propiedad.construccion || 'N/A' }} m²</p>
+                  <p class="caracteristica-valor">{{ propiedad.constructionMeters || 'N/A' }} m²</p>
                 </div>
               </div>
             </div>

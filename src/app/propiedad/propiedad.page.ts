@@ -3,6 +3,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { formatearPrecio } from '../utils/precio.util';
+import { cityLabel, typeLabel, categoryLabel, acquisitionStageLabel } from '../utils/propiedad-labels.util';
 
 @Component({
   selector: 'app-propiedad',
@@ -11,11 +13,19 @@ import html2canvas from 'html2canvas';
 })
 export class PropiedadPage implements OnInit {
 
+  // Precios guardados como string y a veces con comas (ver utils/precio.util.ts);
+  // se expone así para poder llamarlo desde el HTML como formatearPrecio(propiedad.price)
+  formatearPrecio = formatearPrecio;
+  cityLabel = cityLabel;
+  typeLabel = typeLabel;
+  categoryLabel = categoryLabel;
+  acquisitionStageLabel = acquisitionStageLabel;
+
   propiedad: any = {};
-  
+
   // Datos del mensaje
   formData = {
-    clave: '',   // se autocompleta con propiedad.clave al cargar la propiedad
+    clave: '',   // se autocompleta con propiedad.code al cargar la propiedad
     name: '',
     phone: '',
     email: '',
@@ -47,7 +57,7 @@ export class PropiedadPage implements OnInit {
     this.servicioBackendService.obtenerPropiedad(clave).subscribe(
       data => {
         this.propiedad = data;
-        this.formData.clave = data?.clave || clave; // autocompleta el campo del formulario
+        this.formData.clave = data?.code || clave; // autocompleta el campo del formulario
         console.log('Propiedad cargada:', this.propiedad);
       },
       error => {

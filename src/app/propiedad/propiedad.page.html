@@ -17,31 +17,25 @@
         <ion-row>
           <ion-col size="12" size-md="7">
             <div class="title-section">
-              <div class="property-badge" *ngIf="propiedad?.transaccion">
-                {{ propiedad.transaccion }}
+              <div class="property-badge" *ngIf="propiedad?.category">
+                {{ categoryLabel(propiedad.category) }}
               </div>
-              <h1 class="property-title">{{ propiedad.transaccion }}</h1>
+              <h1 class="property-title">{{ propiedad.title }}</h1>
               <p class="property-location">
                 <ion-icon name="location-outline"></ion-icon>
-                {{ propiedad.colonia }}, {{ propiedad.ciudad }}, {{ propiedad.estado }}
+                {{ propiedad.colonia }}, {{ cityLabel(propiedad.city) }}
               </p>
               <div class="property-code">
                 <ion-icon name="pricetag-outline"></ion-icon>
-                Clave: {{ propiedad.clave }}
+                Clave: {{ propiedad.code }}
               </div>
             </div>
           </ion-col>
           <ion-col size="12" size-md="5">
             <div class="price-section">
-              <div class="price-card" *ngIf="propiedad?.precioV">
+              <div class="price-card" *ngIf="propiedad?.price">
                 <span class="price-label">Precio Triomphe</span>
-                <h2 class="price-value">${{ propiedad.precioV | number }} MXN</h2>
-                <div class="price-badge" *ngIf="propiedad?.precioM">
-                  <span class="market-price">
-                    <ion-icon name="pricetag-outline"></ion-icon>
-                    Valor Mercado: ${{ propiedad.precioM | number }} MXN
-                  </span>
-                </div>
+                <h2 class="price-value">${{ formatearPrecio(propiedad.price) }} MXN</h2>
               </div>
             </div>
           </ion-col>
@@ -52,45 +46,27 @@
     <!-- Galería de imágenes -->
     <div class="gallery-section">
       <ion-grid fixed>
-        <ion-row>
-          <ion-col size="12" size-md="6">
-            <div class="image-container" *ngIf="propiedad?.img" (click)="openImage(propiedad.img)">
-              <img [src]="propiedad.img" alt="Propiedad imagen 1" class="property-img">
+        <ion-row *ngIf="propiedad?.images?.length; else sinImagenes">
+          <ion-col size="12" size-md="6" *ngFor="let imagen of propiedad.images">
+            <div class="image-container" (click)="openImage(imagen.url)">
+              <img [src]="imagen.url" alt="Foto de la propiedad" class="property-img">
               <div class="image-overlay">
                 <ion-icon name="expand-outline"></ion-icon>
                 <span>Ver imagen</span>
               </div>
             </div>
-            <div class="image-placeholder" *ngIf="!propiedad?.img">
-              <ion-icon name="image-outline"></ion-icon>
-              <p>Sin imagen</p>
-            </div>
-          </ion-col>
-          <ion-col size="12" size-md="6">
-            <div class="image-container" *ngIf="propiedad?.img2" (click)="openImage(propiedad.img2)">
-              <img [src]="propiedad.img2" alt="Propiedad imagen 2" class="property-img">
-              <div class="image-overlay">
-                <ion-icon name="expand-outline"></ion-icon>
-                <span>Ver imagen</span>
-              </div>
-            </div>
-            <div class="image-placeholder" *ngIf="!propiedad?.img2">
-              <ion-icon name="image-outline"></ion-icon>
-              <p>Sin imagen</p>
-            </div>
           </ion-col>
         </ion-row>
-        <ion-row *ngIf="propiedad?.img3">
-          <ion-col size="12" size-md="8" offset-md="2">
-            <div class="image-container plano" (click)="openImage(propiedad.img3)">
-              <img [src]="propiedad.img3" alt="Plano de la propiedad" class="property-img">
-              <div class="image-overlay">
-                <ion-icon name="expand-outline"></ion-icon>
-                <span>Ver plano</span>
+        <ng-template #sinImagenes>
+          <ion-row>
+            <ion-col size="12">
+              <div class="image-placeholder">
+                <ion-icon name="image-outline"></ion-icon>
+                <p>Sin imágenes todavía</p>
               </div>
-            </div>
-          </ion-col>
-        </ion-row>
+            </ion-col>
+          </ion-row>
+        </ng-template>
       </ion-grid>
     </div>
 
@@ -106,53 +82,36 @@
                 <ion-icon name="document-text-outline"></ion-icon>
                 Descripción
               </h3>
-              
+
               <div class="description-content">
-                <h4 class="transaction-type">{{ propiedad.transaccion }}</h4>
-                
-                <p *ngIf="propiedad.transaccion === 'Cesion de derechos'" class="description-text">
-                  Las cesiones de derechos o normalmente conocidas como remates bancarios, 
-                  son cuando una persona adquiere un crédito hipotecario ante una institución financiera, 
-                  lo incumple o deja de pagar y entra a cartera vencida. 
-                  La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía, 
+                <h4 class="transaction-type">{{ categoryLabel(propiedad.category) }}</h4>
+
+                <p *ngIf="propiedad.category === 'remate'" class="description-text">
+                  Las cesiones de derechos o normalmente conocidas como remates bancarios,
+                  son cuando una persona adquiere un crédito hipotecario ante una institución financiera,
+                  lo incumple o deja de pagar y entra a cartera vencida.
+                  La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía,
                   recuperando por este medio el préstamo otorgado.
                 </p>
 
-                <p *ngIf="propiedad.transaccion === 'Escritura'" class="description-text">
-                  La escrituración es el proceso legal mediante el cual un fedatario público reconoce a determinada persona como titular 
-                  del inmueble adquirido, a través de una escritura pública que se formaliza con la inscripción en el Registro Público de 
-                  la Propiedad y el Comercio.
+                <p *ngIf="propiedad.category === 'renta'" class="description-text">
+                  Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario)
+                  a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario
+                  sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
                 </p>
 
-                <p *ngIf="propiedad.transaccion === 'Adjudicación'" class="description-text">
-                  Proceso a través del cual la autoridad judicial atribuye la propiedad del bien al mejor postor o 
-                  al acreedor ejecutante, como consecuencia y última instancia de un procedimiento de ejecución de sentencia.
-                </p>
-
-                <p *ngIf="propiedad.transaccion === 'Dacion'" class="description-text">
-                  La dación en pago es un mecanismo legal que permite a un deudor saldar una deuda entregando un bien, 
-                  generalmente un inmueble, en lugar de realizar el pago en efectivo. Esto se utiliza comúnmente en el contexto de hipotecas, 
-                  donde el propietario entrega la propiedad al banco para cancelar la deuda pendiente.
-                </p>
-
-                <p *ngIf="propiedad.transaccion === 'Compra/Venta'" class="description-text">
-                  La compraventa es el contrato mediante el cual una persona (el vendedor o propietario) 
+                <p *ngIf="propiedad.category === 'compra_venta_credito' || propiedad.category === 'compra_venta_contado'" class="description-text">
+                  La compraventa es el contrato mediante el cual una persona (el vendedor o propietario)
                   se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
                   a cambio del pago de un precio cierto en dinero.
                 </p>
 
-                <p *ngIf="propiedad.transaccion === 'Renta'" class="description-text">
-                  Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario) 
-                  a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario 
-                  sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
-                </p>
-
-                <p *ngIf="propiedad.transaccion === 'Infonavit'" class="description-text">
-                  Compra que actualmente está financiada a través de un préstamo 
+                <p *ngIf="propiedad.businessLine === 'infonavit'" class="description-text">
+                  Compra que actualmente está financiada a través de un préstamo
                   hipotecario del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (INFONAVIT).
                 </p>
 
-                <p class="description-text" *ngIf="propiedad?.descripcion">{{ propiedad.descripcion }}</p>
+                <p class="description-text" *ngIf="propiedad?.description">{{ propiedad.description }}</p>
               </div>
             </div>
 
@@ -162,63 +121,50 @@
                 <ion-icon name="home-outline"></ion-icon>
                 Detalles de la propiedad
               </h3>
-              
+
               <div class="details-grid">
                 <div class="detail-item">
                   <span class="detail-label">Clave de la Propiedad</span>
-                  <span class="detail-value">{{ propiedad.clave }}</span>
+                  <span class="detail-value">{{ propiedad.code }}</span>
                 </div>
                 <div class="detail-item">
-                  <span class="detail-label">Tipo de Venta</span>
-                  <span class="detail-value">{{ propiedad.transaccion }}</span>
+                  <span class="detail-label">Tipo de inmueble</span>
+                  <span class="detail-value">{{ typeLabel(propiedad.type) }}</span>
                 </div>
-                <div class="detail-item" *ngIf="propiedad?.etapa">
+                <div class="detail-item" *ngIf="propiedad?.acquisitionStage && propiedad.acquisitionStage !== 'sin_proceso'">
                   <span class="detail-label">Etapa</span>
-                  <span class="detail-value">{{ propiedad.etapa }}</span>
+                  <span class="detail-value">{{ acquisitionStageLabel(propiedad.acquisitionStage) }}</span>
                 </div>
                 <div class="detail-item highlight">
                   <span class="detail-label">Precio Triomphe</span>
-                  <span class="detail-value price-highlight">${{ propiedad.precioV | number }} MXN</span>
+                  <span class="detail-value price-highlight">${{ formatearPrecio(propiedad.price) }} MXN</span>
                 </div>
-                <div class="detail-item" *ngIf="propiedad?.terreno">
+                <div class="detail-item" *ngIf="propiedad?.terrainMeters">
                   <span class="detail-label">Superficie de terreno</span>
-                  <span class="detail-value">{{ propiedad.terreno }} m²</span>
+                  <span class="detail-value">{{ propiedad.terrainMeters }} m²</span>
                 </div>
-                <div class="detail-item" *ngIf="propiedad?.construccion">
+                <div class="detail-item" *ngIf="propiedad?.constructionMeters">
                   <span class="detail-label">Construcción</span>
-                  <span class="detail-value">{{ propiedad.construccion }} m²</span>
+                  <span class="detail-value">{{ propiedad.constructionMeters }} m²</span>
                 </div>
-                <div class="detail-item" *ngIf="propiedad?.recamaras">
+                <div class="detail-item" *ngIf="propiedad?.bedrooms">
                   <span class="detail-label">Recámaras</span>
-                  <span class="detail-value">{{ propiedad.recamaras }}</span>
+                  <span class="detail-value">{{ propiedad.bedrooms }}</span>
                 </div>
-                <div class="detail-item" *ngIf="propiedad?.bat">
+                <div class="detail-item" *ngIf="propiedad?.bathrooms">
                   <span class="detail-label">Baños</span>
-                  <span class="detail-value">{{ propiedad.bat }}</span>
-                </div>
-                <div class="detail-item" *ngIf="propiedad?.plantas">
-                  <span class="detail-label">Número de plantas</span>
-                  <span class="detail-value">{{ propiedad.plantas }}</span>
+                  <span class="detail-value">{{ propiedad.bathrooms }}</span>
                 </div>
               </div>
             </div>
 
             <!-- Botones de descarga -->
             <div class="download-section">
-              <ng-container *ngIf="propiedad.ficha">
-                <a [href]="propiedad.ficha" target="_blank" rel="noopener noreferrer" class="download-link">
-                  <ion-button expand="block" class="download-btn">
-                    <ion-icon slot="start" name="cloud-download-outline"></ion-icon>
-                    <b>Descargar ficha técnica</b>
-                  </ion-button>
-                </a>
-              </ng-container>
-
-              <ion-button expand="block" class="generate-btn" (click)="Ficha(propiedad.clave)">
+              <ion-button expand="block" class="generate-btn" (click)="Ficha(propiedad.code)">
                 <ion-icon slot="start" name="document-outline"></ion-icon>
                 <b>Generar ficha técnica</b>
               </ion-button>
-              
+
               <div class="download-note">
                 <ion-icon name="information-circle-outline"></ion-icon>
                 <strong>NOTA:</strong> Se recomienda generar en pantallas grandes para una mejor calidad
@@ -241,7 +187,7 @@
                 <img src="../../assets/imagenes/Logo.png" alt="Triomphe" class="logo-img">
               </div>
 
-              <!-- Campo autocompletado con propiedad.clave (formData.clave); solo -->
+              <!-- Campo autocompletado con propiedad.code (formData.clave); solo -->
               <!-- lectura, para que el usuario vea confirmado a qué propiedad se  -->
               <!-- refiere su mensaje (mismo patrón que en catalogo.page.html)     -->
               <ion-input

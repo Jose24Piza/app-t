@@ -20,42 +20,105 @@
     <div class="form-header">
       <h1 class="form-title">
         <ion-icon name="create-outline"></ion-icon>
-        Editando propiedad <span class="clave">{{ propiedad.clave }}</span>
+        Editando propiedad <span class="clave">{{ propiedad.code }}</span>
       </h1>
       <p class="form-subtitle">Modifica los datos de la propiedad y guarda los cambios</p>
     </div>
 
     <div class="form-content">
       <ion-grid fixed>
-        <!-- Detalles de venta -->
+        <!-- Identificación -->
         <div class="section-group">
           <h3 class="section-title">
-            <ion-icon name="cash-outline"></ion-icon>
-            Detalles de venta
+            <ion-icon name="pricetag-outline"></ion-icon>
+            Identificación
           </h3>
           <ion-row>
             <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.clave" required
-                label="Clave" label-placement="floating" fill="outline" 
-                placeholder="Ej: CHCH-0424"
-                helper-text="Ingresa una clave única"
-                error-text="Se necesita ingresar clave"
+              <ion-input [(ngModel)]="propiedad.code"
+                label="Clave" label-placement="floating" fill="outline" placeholder="Ej: JRCH-0164"
                 class="custom-input">
               </ion-input>
             </ion-col>
-            <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.transaccion" required
-                label="Tipo de venta" label-placement="floating" fill="outline" 
-                placeholder="Ej: Cesión de derechos"
-                helper-text="Ingresa el tipo de venta"
-                error-text="Se necesita definir el tipo de venta"
+            <ion-col size="12" size-md="8">
+              <ion-input [(ngModel)]="propiedad.title" required
+                label="Título" label-placement="floating" fill="outline"
+                error-text="El título es obligatorio"
                 class="custom-input">
               </ion-input>
             </ion-col>
+          </ion-row>
+        </div>
+
+        <!-- Clasificación -->
+        <div class="section-group">
+          <h3 class="section-title">
+            <ion-icon name="cash-outline"></ion-icon>
+            Clasificación
+          </h3>
+          <ion-row>
             <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.etapa"
-                label="Portafolio" label-placement="floating" fill="outline" 
-                placeholder="Ej: Portafolio 1"
+              <ion-select [(ngModel)]="propiedad.city" required
+                label="Ciudad" label-placement="floating" fill="outline"
+                class="custom-select">
+                <ion-select-option value="juarez">Ciudad Juárez</ion-select-option>
+                <ion-select-option value="chihuahua">Chihuahua</ion-select-option>
+                <ion-select-option value="queretaro">Querétaro</ion-select-option>
+              </ion-select>
+            </ion-col>
+            <ion-col size="12" size-md="4">
+              <ion-select [(ngModel)]="propiedad.type" required
+                label="Tipo de inmueble" label-placement="floating" fill="outline"
+                class="custom-select">
+                <ion-select-option value="casa">Casa</ion-select-option>
+                <ion-select-option value="departamento">Departamento</ion-select-option>
+                <ion-select-option value="terreno">Terreno</ion-select-option>
+                <ion-select-option value="local">Local</ion-select-option>
+                <ion-select-option value="bodega">Bodega</ion-select-option>
+              </ion-select>
+            </ion-col>
+            <ion-col size="12" size-md="4">
+              <ion-select [(ngModel)]="propiedad.status"
+                label="Estatus" label-placement="floating" fill="outline"
+                class="custom-select">
+                <ion-select-option value="disponible">Disponible</ion-select-option>
+                <ion-select-option value="apartado">Apartado</ion-select-option>
+                <ion-select-option value="vendido">Vendido</ion-select-option>
+              </ion-select>
+            </ion-col>
+            <ion-col size="12" size-md="6">
+              <ion-select [(ngModel)]="propiedad.category"
+                label="Categoría" label-placement="floating" fill="outline"
+                class="custom-select">
+                <ion-select-option value="remate">Remate</ion-select-option>
+                <ion-select-option value="renta">Renta</ion-select-option>
+                <ion-select-option value="compra_venta_credito">Compra/Venta a crédito</ion-select-option>
+                <ion-select-option value="compra_venta_contado">Compra/Venta de contado</ion-select-option>
+              </ion-select>
+            </ion-col>
+            <ion-col size="12" size-md="6">
+              <ion-select [(ngModel)]="propiedad.businessLine"
+                label="Línea de negocio" label-placement="floating" fill="outline"
+                class="custom-select">
+                <ion-select-option value="remate">Remate bancario</ion-select-option>
+                <ion-select-option value="infonavit">Infonavit</ion-select-option>
+              </ion-select>
+            </ion-col>
+            <ion-col size="12" size-md="6">
+              <ion-select [(ngModel)]="propiedad.acquisitionStage"
+                label="Etapa del proceso" label-placement="floating" fill="outline"
+                class="custom-select">
+                <ion-select-option value="sin_proceso">Sin proceso</ion-select-option>
+                <ion-select-option value="documentacion">Documentación</ion-select-option>
+                <ion-select-option value="avaluo">Avalúo</ion-select-option>
+                <ion-select-option value="negociacion">Negociación</ion-select-option>
+                <ion-select-option value="firma">Firma</ion-select-option>
+                <ion-select-option value="entrega">Entrega</ion-select-option>
+              </ion-select>
+            </ion-col>
+            <ion-col size="12" size-md="6">
+              <ion-input [(ngModel)]="propiedad.auctionDate" type="date"
+                label="Fecha del remate" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
@@ -69,44 +132,22 @@
             Dirección
           </h3>
           <ion-row>
-            <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.estado" required
-                label="Estado" label-placement="floating" fill="outline" 
-                placeholder="Ej: Chihuahua"
-                helper-text="Ingresa el estado"
-                error-text="Se necesita definir el Estado"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
-            <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.ciudad" required
-                label="Ciudad" label-placement="floating" fill="outline" 
-                placeholder="Ej: Chihuahua"
-                helper-text="Ingresa la ciudad"
-                error-text="Se necesita definir la ciudad"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
-            <ion-col size="12" size-md="4">
+            <ion-col size="12" size-md="6">
               <ion-input [(ngModel)]="propiedad.colonia" required
-                label="Colonia" label-placement="floating" fill="outline" 
-                placeholder="Nombre de la colonia"
-                helper-text="Ingresa la colonia"
+                label="Colonia" label-placement="floating" fill="outline"
                 error-text="Se necesita ingresar Colonia"
                 class="custom-input">
               </ion-input>
             </ion-col>
             <ion-col size="12" size-md="6">
-              <ion-input [(ngModel)]="propiedad.calle"
-                label="Calle" label-placement="floating" fill="outline" 
-                placeholder="Nombre de la calle"
+              <ion-input [(ngModel)]="propiedad.fraccionamiento"
+                label="Fraccionamiento" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
-            <ion-col size="12" size-md="6">
-              <ion-input [(ngModel)]="propiedad.numeroCas"
-                label="Número" label-placement="floating" fill="outline" 
-                placeholder="Número exterior"
+            <ion-col size="12">
+              <ion-input [(ngModel)]="propiedad.address"
+                label="Calle y número" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
@@ -121,195 +162,62 @@
           </h3>
           <ion-row>
             <ion-col size="12" size-md="6">
-              <ion-input [(ngModel)]="propiedad.precioM" (ionInput)="formatoNumeroM($event)"
-                label="Precio de mercado" label-placement="floating" fill="outline" 
-                placeholder="$ 0.00"
+              <ion-input [(ngModel)]="propiedad.price" type="number"
+                label="Precio" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
             <ion-col size="12" size-md="6">
-              <ion-input [(ngModel)]="propiedad.precioV" required (ionInput)="formatoNumeroV($event)"
-                label="Precio de Venta" label-placement="floating" fill="outline" 
-                placeholder="$ 0.00"
-                helper-text="Ingresa el precio de venta"
-                error-text="Se necesita ingresar precio de venta"
-                class="custom-input precio">
-              </ion-input>
-            </ion-col>
-            <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.terreno"
-                label="Metros de terreno" label-placement="floating" fill="outline" 
-                placeholder="m²"
+              <ion-input [(ngModel)]="propiedad.squareMeters" type="number"
+                label="Metros cuadrados totales" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
             <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.construccion"
-                label="Metros de construcción" label-placement="floating" fill="outline" 
-                placeholder="m²"
+              <ion-input [(ngModel)]="propiedad.terrainMeters" type="number"
+                label="Metros de terreno" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
             <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.recamaras"
-                label="Habitaciones" label-placement="floating" fill="outline" 
-                placeholder="Número de recámaras"
+              <ion-input [(ngModel)]="propiedad.constructionMeters" type="number"
+                label="Metros de construcción" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
             <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.bat"
-                label="Baños" label-placement="floating" fill="outline" 
-                placeholder="Número de baños"
+            </ion-col>
+            <ion-col size="12" size-md="6">
+              <ion-input [(ngModel)]="propiedad.bedrooms" type="number"
+                label="Recámaras" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
-            <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.plantas"
-                label="Número de Plantas" label-placement="floating" fill="outline" 
-                placeholder="Plantas del inmueble"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
-            <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.ficha"
-                label="URL de Ficha Técnica" label-placement="floating" fill="outline" 
-                placeholder="https://..."
+            <ion-col size="12" size-md="6">
+              <ion-input [(ngModel)]="propiedad.bathrooms" type="number"
+                label="Baños" label-placement="floating" fill="outline"
                 class="custom-input">
               </ion-input>
             </ion-col>
             <ion-col size="12">
-              <ion-textarea [(ngModel)]="propiedad.descripcion"
-                label="Notas y descripción" label-placement="floating" fill="outline"
-                placeholder="Describe la propiedad, características adicionales, etc."
+              <ion-textarea [(ngModel)]="propiedad.description"
+                label="Descripción" label-placement="floating" fill="outline"
                 rows="4"
                 class="custom-textarea">
               </ion-textarea>
             </ion-col>
-          </ion-row>
-        </div>
-
-        <!-- Fotos -->
-        <div class="section-group">
-          <h3 class="section-title">
-            <ion-icon name="images-outline"></ion-icon>
-            Fotos de la propiedad
-          </h3>
-          <ion-row>
-            <!-- Foto 1 -->
-            <ion-col size="12" size-md="6">
-              <div class="image-card">
-                <div *ngIf="propiedad.img; else noImage" class="image-container">
-                  <img class="image-preview" [src]="propiedad.img" alt="Imagen 1">
-                  <div class="image-overlay">
-                    <ion-button class="image-btn delete-image" (click)="eliminarImagen1()">
-                      <ion-icon name="trash-outline"></ion-icon>
-                      <b>Borrar imagen</b>
-                    </ion-button>
-                  </div>
-                </div>
-                <ng-template #noImage>
-                  <div class="upload-box" (click)="triggerFileInput('file1')">
-                    <input type="file" #file1 (change)="CargarIMG($event)" accept="image/*" style="display: none;">
-                    <div *ngIf="!imageSrc" class="upload-placeholder">
-                      <ion-icon name="cloud-upload-outline"></ion-icon>
-                      <p>Haz clic para subir imagen principal</p>
-                      <span class="upload-hint">JPG, PNG o WEBP</span>
-                    </div>
-                    <div *ngIf="imageSrc" class="upload-preview">
-                      <img [src]="imageSrc" alt="Vista previa" />
-                      <div class="upload-overlay">
-                        <ion-icon name="eye-outline"></ion-icon>
-                        <span>Cambiar imagen</span>
-                      </div>
-                    </div>
-                  </div>
-                  <ion-button class="upload-btn" color="success" (click)="SubirIMG1()" *ngIf="imageSrc">
-                    <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
-                    <b>Subir imagen</b>
-                  </ion-button>
-                </ng-template>
-              </div>
+            <ion-col size="12">
+              <ion-textarea [(ngModel)]="propiedad.internalNotes"
+                label="Notas internas (no se muestran al público)" label-placement="floating" fill="outline"
+                rows="3"
+                class="custom-textarea">
+              </ion-textarea>
             </ion-col>
-
-            <!-- Foto 2 -->
-            <ion-col size="12" size-md="6">
-              <div class="image-card">
-                <div *ngIf="propiedad.img2; else noImage2" class="image-container">
-                  <img class="image-preview" [src]="propiedad.img2" alt="Imagen 2">
-                  <div class="image-overlay">
-                    <ion-button class="image-btn delete-image" (click)="eliminarImagen2()">
-                      <ion-icon name="trash-outline"></ion-icon>
-                      <b>Borrar imagen</b>
-                    </ion-button>
-                  </div>
-                </div>
-                <ng-template #noImage2>
-                  <div class="upload-box" (click)="triggerFileInput('file2')">
-                    <input type="file" #file2 (change)="CargarIMG2($event)" accept="image/*" style="display: none;">
-                    <div *ngIf="!imageSrc2" class="upload-placeholder">
-                      <ion-icon name="cloud-upload-outline"></ion-icon>
-                      <p>Haz clic para subir imagen secundaria</p>
-                      <span class="upload-hint">JPG, PNG o WEBP</span>
-                    </div>
-                    <div *ngIf="imageSrc2" class="upload-preview">
-                      <img [src]="imageSrc2" alt="Vista previa" />
-                      <div class="upload-overlay">
-                        <ion-icon name="eye-outline"></ion-icon>
-                        <span>Cambiar imagen</span>
-                      </div>
-                    </div>
-                  </div>
-                  <ion-button class="upload-btn" color="success" (click)="SubirIMG2()" *ngIf="imageSrc2">
-                    <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
-                    <b>Subir imagen</b>
-                  </ion-button>
-                </ng-template>
-              </div>
-            </ion-col>
-          </ion-row>
-        </div>
-
-        <!-- Plano -->
-        <div class="section-group">
-          <h3 class="section-title">
-            <ion-icon name="map-outline"></ion-icon>
-            Plano de la propiedad
-          </h3>
-          <ion-row>
-            <ion-col size="12" size-md="6" offset-md="3">
-              <div class="image-card">
-                <div *ngIf="propiedad.img3; else noImage3" class="image-container">
-                  <img class="image-preview" [src]="propiedad.img3" alt="Plano">
-                  <div class="image-overlay">
-                    <ion-button class="image-btn delete-image" (click)="eliminarImagen3()">
-                      <ion-icon name="trash-outline"></ion-icon>
-                      <b>Borrar plano</b>
-                    </ion-button>
-                  </div>
-                </div>
-                <ng-template #noImage3>
-                  <div class="upload-box" (click)="triggerFileInput('file3')">
-                    <input type="file" #file3 (change)="CargarIMG3($event)" accept="image/*" style="display: none;">
-                    <div *ngIf="!imageSrc3" class="upload-placeholder">
-                      <ion-icon name="document-outline"></ion-icon>
-                      <p>Haz clic para subir el plano</p>
-                      <span class="upload-hint">JPG, PNG o WEBP</span>
-                    </div>
-                    <div *ngIf="imageSrc3" class="upload-preview">
-                      <img [src]="imageSrc3" alt="Plano" />
-                      <div class="upload-overlay">
-                        <ion-icon name="eye-outline"></ion-icon>
-                        <span>Cambiar plano</span>
-                      </div>
-                    </div>
-                  </div>
-                  <ion-button class="upload-btn" color="success" (click)="SubirIMG3()" *ngIf="imageSrc3">
-                    <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
-                    <b>Subir plano</b>
-                  </ion-button>
-                </ng-template>
-              </div>
+            <ion-col size="12">
+              <ion-item lines="none" class="featured-toggle">
+                <ion-checkbox [(ngModel)]="propiedad.isFeatured" slot="start"></ion-checkbox>
+                <ion-label>Destacar en el sitio público</ion-label>
+              </ion-item>
             </ion-col>
           </ion-row>
         </div>
@@ -320,6 +228,46 @@
             <ion-icon slot="start" name="save-outline"></ion-icon>
             <b>Actualizar propiedad</b>
           </ion-button>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- GALERÍA DE FOTOS — ahora en su propia tabla (Cloudinary), pueden  -->
+        <!-- ser cualquier cantidad. Cada una se sube/borra al instante,      -->
+        <!-- no hace falta guardar el formulario para que surta efecto.       -->
+        <!-- ================================================================ -->
+        <div class="section-group">
+          <h3 class="section-title">
+            <ion-icon name="images-outline"></ion-icon>
+            Fotos de la propiedad
+          </h3>
+
+          <div class="gallery-grid" *ngIf="propiedad.images?.length">
+            <div class="gallery-item" *ngFor="let imagen of propiedad.images" [class.is-cover]="imagen.isCover">
+              <img [src]="imagen.url" alt="Foto de la propiedad">
+              <div class="gallery-badge" *ngIf="imagen.isCover">
+                <ion-icon name="star"></ion-icon> Portada
+              </div>
+              <div class="gallery-overlay">
+                <ion-button size="small" fill="clear" (click)="marcarPortada(imagen.id)" *ngIf="!imagen.isCover" title="Marcar como portada">
+                  <ion-icon slot="icon-only" name="star-outline"></ion-icon>
+                </ion-button>
+                <ion-button size="small" fill="clear" color="danger" (click)="eliminarImagen(imagen.id)" title="Eliminar">
+                  <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+          </div>
+
+          <p class="no-images" *ngIf="!propiedad.images?.length">Esta propiedad todavía no tiene fotos.</p>
+
+          <div class="upload-box" (click)="triggerFileInput()">
+            <input type="file" #filesInput (change)="onFilesSelected($event)" accept="image/*" multiple style="display: none;">
+            <div class="upload-placeholder">
+              <ion-icon name="cloud-upload-outline"></ion-icon>
+              <p>Haz clic para agregar fotos (puedes elegir varias a la vez)</p>
+              <span class="upload-hint">JPG, PNG o WEBP — máx. 5MB c/u</span>
+            </div>
+          </div>
         </div>
       </ion-grid>
     </div>
