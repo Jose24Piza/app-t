@@ -12,7 +12,7 @@ export class AgregarPage implements OnInit {
 
   // Datos de la nueva propiedad (esquema MySQL: title/price/city/type/category/
   // businessLine/status/squareMeters/terrainMeters/constructionMeters/bedrooms/
-  // bathrooms/address/colonia/fraccionamiento/auctionDate/acquisitionStage/
+  // bathrooms/address/colonia/auctionDate/acquisitionStage/
   // isFeatured/internalNotes/code — ver server/models/mysql/Property.js)
   Npropiedad: any = {
     status: 'disponible',
