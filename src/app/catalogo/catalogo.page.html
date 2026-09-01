@@ -7,6 +7,18 @@
       <ion-img class="logTop" src="../../assets/imagenes/Logo.png"></ion-img>
     </ion-title>
   </ion-toolbar>
+
+  <!-- Barra de búsqueda (mismo formato que la página Administrar) -->
+  <ion-toolbar class="search-toolbar">
+    <ion-searchbar
+      [(ngModel)]="busqueda"
+      (ionInput)="aplicarFiltros()"
+      debounce="300"
+      showClearButton="true"
+      placeholder="Buscar por título, colonia o clave"
+      class="custom-searchbar">
+    </ion-searchbar>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
@@ -44,9 +56,9 @@
             [(ngModel)]="ciudadSeleccionada"
             (ionChange)="onFiltroChange()"
             interface="popover"
-            placeholder="Todas las ciudades"
+            placeholder="Ciudades"
             class="filter-select">
-            <ion-select-option value="">Todas las ciudades</ion-select-option>
+            <ion-select-option value="">Ciudades</ion-select-option>
             <ion-select-option *ngFor="let ciudad of ciudadesDisponibles" [value]="ciudad.value">
               {{ ciudad.label }}
             </ion-select-option>
@@ -63,22 +75,89 @@
             placeholder="Todos los tipos"
             class="filter-select">
             <ion-select-option value="">Todos los tipos</ion-select-option>
-            <ion-select-option value="casa">Casa</ion-select-option>
-            <ion-select-option value="departamento">Departamento</ion-select-option>
-            <ion-select-option value="terreno">Terreno</ion-select-option>
-            <ion-select-option value="local">Local</ion-select-option>
-            <ion-select-option value="bodega">Bodega</ion-select-option>
+            <ion-select-option *ngFor="let tipo of tiposDisponibles" [value]="tipo.value">
+              {{ tipo.label }}
+            </ion-select-option>
           </ion-select>
         </ion-col>
 
         <ion-col size="12" size-md="4">
+          <ion-select
+            fill="outline"
+            id="categoria"
+            [(ngModel)]="categoriaSeleccionada"
+            (ionChange)="onFiltroChange()"
+            interface="popover"
+            placeholder="Todas las categorías"
+            class="filter-select">
+            <ion-select-option value="">Todas las categorías</ion-select-option>
+            <ion-select-option *ngFor="let categoria of categoriasDisponibles" [value]="categoria.value">
+              {{ categoria.label }}
+            </ion-select-option>
+          </ion-select>
+        </ion-col>
+
+        <ion-col size="6" size-md="2">
           <ion-input
             fill="outline"
-            placeholder="Buscar por título, colonia o clave"
-            [(ngModel)]="busqueda"
-            (ionInput)="aplicarFiltros()"
+            type="number"
+            inputmode="numeric"
+            placeholder="Precio mín."
+            [(ngModel)]="precioMin"
+            (ionInput)="onFiltroChange()"
             class="filter-select">
           </ion-input>
+        </ion-col>
+
+        <ion-col size="6" size-md="2">
+          <ion-input
+            fill="outline"
+            type="number"
+            inputmode="numeric"
+            placeholder="Precio máx."
+            [(ngModel)]="precioMax"
+            (ionInput)="onFiltroChange()"
+            class="filter-select">
+          </ion-input>
+        </ion-col>
+
+        <ion-col size="6" size-md="4">
+          <ion-select
+            fill="outline"
+            id="recamaras"
+            [(ngModel)]="recamarasMin"
+            (ionChange)="onFiltroChange()"
+            interface="popover"
+            placeholder="Recámaras"
+            class="filter-select">
+            <ion-select-option [value]="null">Cualquier cantidad</ion-select-option>
+            <ion-select-option *ngFor="let n of recamarasDisponibles" [value]="n">
+              {{ n }}+ recámaras
+            </ion-select-option>
+          </ion-select>
+        </ion-col>
+
+        <ion-col size="6" size-md="4">
+          <ion-select
+            fill="outline"
+            id="banos"
+            [(ngModel)]="banosMin"
+            (ionChange)="onFiltroChange()"
+            interface="popover"
+            placeholder="Baños"
+            class="filter-select">
+            <ion-select-option [value]="null">Cualquier cantidad</ion-select-option>
+            <ion-select-option *ngFor="let n of banosDisponibles" [value]="n">
+              {{ n }}+ baños
+            </ion-select-option>
+          </ion-select>
+        </ion-col>
+
+        <ion-col size="12" size-md="4" class="filter-clear-col">
+          <ion-button fill="outline" expand="block" class="clear-filters-btn" (click)="limpiarFiltros()">
+            <ion-icon slot="start" name="refresh-outline"></ion-icon>
+            Limpiar filtros
+          </ion-button>
         </ion-col>
       </ion-row>
     </ion-grid>

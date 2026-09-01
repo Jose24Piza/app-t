@@ -30,6 +30,13 @@ private getHeaders() {
     return this.http.get<any[]>(this.apiUrl, { params });
   }
 
+  // Igual que obtenerPropiedades, pero enviando el token: el backend (ver
+  // attachUserIfPresent) reconoce al staff logueado y deja de forzar
+  // status="disponible", así "administrar" puede ver también apartadas/vendidas.
+  obtenerPropiedadesAdmin(params?: { [key: string]: string }): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl, { params, headers: this.getHeaders() });
+  }
+
   obtenerPropiedad(clave: string): Observable<any> {
     return this.http.get(`${this.apiUrl}/${clave}`);
   }

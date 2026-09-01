@@ -62,6 +62,17 @@ export const CIUDADES_DISPONIBLES = [
   { value: 'queretaro', label: 'Querétaro' },
 ];
 
+// Listas fijas para los selects de filtros (catálogo/administrar), a partir de
+// los mismos mapas de arriba — así no se duplican los valores de los ENUM.
+export const TIPOS_DISPONIBLES = Object.entries(TYPE_LABELS).map(([value, label]) => ({ value, label }));
+export const CATEGORIAS_DISPONIBLES = Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label }));
+export const ESTATUS_DISPONIBLES = Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label }));
+
+// Umbrales típicos de recámaras/baños para el filtro "N o más" (patrón común en
+// portales inmobiliarios: Zillow, Inmuebles24, Vivanuncios).
+export const RECAMARAS_DISPONIBLES = [1, 2, 3, 4];
+export const BANOS_DISPONIBLES = [1, 2, 3];
+
 // Devuelve la imagen de portada de una propiedad (o la primera si ninguna está
 // marcada como portada), o null si no tiene fotos. `images` viene del include de
 // Sequelize (ver propertyController.js), ordenado por "order".

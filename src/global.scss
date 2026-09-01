@@ -60,3 +60,66 @@ ion-toolbar{//Barra de cabecera
       margin: 4px;
     }
   }
+
+// ============================================================
+// Overlays de ion-select (dropdowns) en tema oscuro
+// ============================================================
+// Los ion-select de la app (catálogo/administrar con interface="popover",
+// agregar/editar con el interface "alert" por defecto) montan su lista de
+// opciones FUERA del árbol de cada página (como <ion-popover>/<ion-alert> al
+// nivel raíz), así que no heredan los colores oscuros definidos en cada
+// *.page.scss — usan el tema claro por defecto de Ionic y las opciones se ven
+// con letras negras sobre blanco. Se corrige aquí, global, para las dos
+// interfaces usadas en todo el sitio.
+
+// interface="popover" (catálogo, administrar) — "select-popover" es la clase
+// que Ionic le agrega automáticamente al <ion-popover> generado.
+.select-popover {
+  --background: #1a1f28;
+  --backdrop-opacity: 0.5 !important;
+
+  ion-list {
+    background: transparent;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  ion-item {
+    --background: transparent;
+    --background-hover: rgba(236, 180, 96, 0.12);
+    --background-activated: rgba(236, 180, 96, 0.18);
+    --color: #ffffff;
+    --border-color: rgba(236, 180, 96, 0.15);
+  }
+
+  ion-radio {
+    --color: rgba(255, 255, 255, 0.5);
+    --color-checked: #ecb460;
+  }
+
+  .item-radio-checked {
+    --background: rgba(236, 180, 96, 0.15);
+    --color: #ecb460;
+    font-weight: 600;
+  }
+}
+
+// Todos los <ion-select> del sitio usan interface="popover" (arriba); el
+// único ion-alert que queda es de mensaje/botones simples (ej. "Confirmar
+// eliminación" en administrar), así que este tema solo necesita cubrir eso.
+ion-alert {
+  --background: #1a1f28;
+  --backdrop-opacity: 0.6;
+
+  .alert-title, .alert-sub-title {
+    color: #ecb460 !important;
+  }
+
+  .alert-message {
+    color: #000000 !important;
+  }
+
+  .alert-button {
+    color: #ecb460 !important;
+  }
+}

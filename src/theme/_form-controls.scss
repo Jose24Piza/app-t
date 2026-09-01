@@ -39,6 +39,16 @@
   }
 }
 
+// El valor mostrado en un ion-select cerrado (ej. "Todas las ciudades" / la
+// opción por defecto) se pinta con --color, igual que el texto escrito en un
+// input — pero a diferencia de un input, en un select casi siempre es una
+// opción "sin elegir nada en particular", así que se ve mejor en el mismo
+// gris que usan las etiquetas/placeholders del resto del formulario en vez
+// de blanco puro.
+ion-select.custom-select {
+  --color: rgba(255, 255, 255, 0.6);
+}
+
 @mixin app-form-submit-btn($bg: #ecb460, $bg-hover: #D2A057, $color: #0D1014) {
   margin-top: 10px;
   --border-radius: 12px;

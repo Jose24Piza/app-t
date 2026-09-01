@@ -63,37 +63,83 @@ ion-header[collapse="condense"] {
     }
   }
 }
+ion-select{
+  color: rgba(255, 255, 255, 0.5);
+}
+
+// Searchbar (mismo estilo que administrar.page.scss)
+.search-toolbar {
+  --background: rgba(13, 16, 20, 0.95);
+  --border-color: rgba(236, 180, 96, 0.1);
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+  padding: 0 10px;
+}
+
+.custom-searchbar {
+  --background: rgba(33, 41, 52, 0.6);
+  --border-radius: 12px;
+  --box-shadow: none;
+  --color: #ffffff;
+  --placeholder-color: rgba(255, 255, 255, 0.5);
+  --icon-color: #ecb460;
+  --clear-button-color: #ecb460;
+  --cancel-button-color: #ecb460;
+  padding: 0;
+
+  // ion-searchbar renderiza el input dentro de su Shadow DOM y no expone
+  // ::part(), así que hace falta ::ng-deep para poder darle borde/foco.
+  ::ng-deep .searchbar-input {
+    border: 1px solid rgba(236, 180, 96, 0.2);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  // Ionic agrega esta clase al host (<ion-searchbar>) cuando el input tiene foco
+  &.searchbar-has-focus ::ng-deep .searchbar-input {
+    border-color: #ecb460;
+    box-shadow: 0 0 15px rgba(236, 180, 96, 0.1);
+  }
+}
 
 // FAB Button
+// NOTA: dentro de una custom property (--xxx) Sass NO evalúa variables/funciones
+// salvo que se interpolen con #{} (mismo caso que _form-controls.scss). Sin esto,
+// "--background: $color-accent-light" queda como texto literal inválido, el
+// navegador lo ignora y el botón cae al color gris por defecto de Ionic — por
+// eso se perdía contra el fondo.
 .fab-filter {
-  --background: $color-accent-light;
-  --background-activated: #D2A057;
+  --background: #{$color-accent-light};
+  --background-activated: #{$color-accent};
   --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  
+
   ion-icon {
     color: #212934;
     font-size: 1.5rem;
   }
 }
 
-// Panel de filtros
+// Panel de filtros — ya no es un overlay "position: fixed" desde el borde
+// superior (tapaba el header y la barra de búsqueda); ahora vive en el flujo
+// normal del contenido, justo debajo del header, y se despliega empujando la
+// cuadrícula de propiedades hacia abajo en vez de cubrir la pantalla.
 .filter-panel {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
   background: rgba(33, 41, 52, 0.98);
   backdrop-filter: blur(15px);
-  z-index: 1000;
-  padding: 20px;
-  transform: translateY(-100%);
-  transition: transform 0.3s ease;
-  border-bottom: 1px solid rgba($color-accent-light, 0.2);
-  
+  padding: 0 20px;
+  transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease;
+  border-bottom: 0px solid transparent;
+
   &.filter-visible {
-    transform: translateY(0);
+    max-height: 900px;
+    opacity: 1;
+    padding: 20px;
+    border-bottom: 1px solid rgba($color-accent-light, 0.2);
   }
-  
+
   .filter-header {
     display: flex;
     justify-content: space-between;
@@ -101,7 +147,7 @@ ion-header[collapse="condense"] {
     margin-bottom: 20px;
     padding-bottom: 10px;
     border-bottom: 1px solid rgba($color-accent-light, 0.2);
-    
+
     h3 {
       color: $color-accent-light;
       font-size: 1.2rem;
@@ -109,29 +155,45 @@ ion-header[collapse="condense"] {
       display: flex;
       align-items: center;
       gap: 8px;
-      
+
       ion-icon {
         font-size: 1.3rem;
       }
     }
-    
+
     .close-filter {
-      --color: $color-text;
+      --color: #{$color-text};
       --padding-start: 0;
       --padding-end: 0;
       margin: 0;
       height: 32px;
     }
   }
-  
+
   .filter-select {
     margin-bottom: 15px;
     --background: rgba(13, 16, 20, 0.8);
-    --border-color: rgba($color-accent-light, 0.3);
+    --border-color: #{rgba($color-accent-light, 0.3)};
     --border-radius: 10px;
-    --color: $color-text;
-    --placeholder-color: rgba($color-text, 0.6);
-    --highlight-color-focused: $color-accent-light;
+    // Gris (no blanco puro), igual que las etiquetas/placeholders del resto
+    // del formulario — el valor mostrado por defecto ("Todas las ciudades",
+    // etc.) funciona como un placeholder, no como un valor elegido a propósito.
+    --color: #{rgba($color-text, 0.6)};
+    --placeholder-color: #{rgba($color-text, 0.6)};
+    --highlight-color-focused: #{$color-accent-light};
+  }
+
+  .filter-clear-col {
+    display: flex;
+    align-items: center;
+  }
+
+  .clear-filters-btn {
+    margin-bottom: 15px;
+    --border-color: #{$color-accent-light};
+    --color: #{$color-accent-light};
+    --border-radius: 10px;
+    font-weight: 600;
   }
 }
 

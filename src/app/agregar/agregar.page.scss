@@ -199,7 +199,9 @@ ion-header[collapse="condense"] {
     }
   }
 }
-
+ion-select{
+  color: rgba(255, 255, 255, 0.5);
+}
 // Custom Inputs (mismo formato compartido que en contacto.page.scss,
 // ver src/theme/_form-controls.scss)
 .custom-input, .custom-select {

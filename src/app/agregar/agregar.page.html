@@ -65,6 +65,7 @@
             <ion-col size="12" size-md="4">
               <ion-select [(ngModel)]="Npropiedad.city" required
                 label="Ciudad" label-placement="floating" fill="outline"
+                interface="popover"
                 error-text="Se necesita escoger ciudad"
                 class="custom-select">
                 <ion-select-option value="juarez">Ciudad Juárez</ion-select-option>
@@ -75,6 +76,7 @@
             <ion-col size="12" size-md="4">
               <ion-select [(ngModel)]="Npropiedad.type" required
                 label="Tipo de inmueble" label-placement="floating" fill="outline"
+                interface="popover"
                 error-text="Se necesita escoger el tipo"
                 class="custom-select">
                 <ion-select-option value="casa">Casa</ion-select-option>
@@ -87,6 +89,7 @@
             <ion-col size="12" size-md="4">
               <ion-select [(ngModel)]="Npropiedad.status"
                 label="Estatus" label-placement="floating" fill="outline"
+                interface="popover"
                 class="custom-select">
                 <ion-select-option value="disponible">Disponible</ion-select-option>
                 <ion-select-option value="apartado">Apartado</ion-select-option>
@@ -96,6 +99,7 @@
             <ion-col size="12" size-md="6">
               <ion-select [(ngModel)]="Npropiedad.category"
                 label="Categoría" label-placement="floating" fill="outline"
+                interface="popover"
                 class="custom-select">
                 <ion-select-option value="remate">Remate</ion-select-option>
                 <ion-select-option value="renta">Renta</ion-select-option>
@@ -106,6 +110,7 @@
             <ion-col size="12" size-md="6">
               <ion-select [(ngModel)]="Npropiedad.businessLine"
                 label="Línea de negocio" label-placement="floating" fill="outline"
+                interface="popover"
                 class="custom-select">
                 <ion-select-option value="remate">Remate bancario</ion-select-option>
                 <ion-select-option value="infonavit">Infonavit</ion-select-option>
@@ -114,6 +119,7 @@
             <ion-col size="12" size-md="6">
               <ion-select [(ngModel)]="Npropiedad.acquisitionStage"
                 label="Etapa del proceso" label-placement="floating" fill="outline"
+                interface="popover"
                 class="custom-select">
                 <ion-select-option value="sin_proceso">Sin proceso</ion-select-option>
                 <ion-select-option value="documentacion">Documentación</ion-select-option>

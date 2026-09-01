@@ -1,8 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
-import { formatearPrecio } from '../utils/precio.util';
-import { CIUDADES_DISPONIBLES, cityLabel, typeLabel, categoryLabel, imagenPortada } from '../utils/propiedad-labels.util';
+import { formatearPrecio, limpiarPrecio } from '../utils/precio.util';
+import {
+  CIUDADES_DISPONIBLES, TIPOS_DISPONIBLES, CATEGORIAS_DISPONIBLES,
+  RECAMARAS_DISPONIBLES, BANOS_DISPONIBLES,
+  cityLabel, typeLabel, categoryLabel, imagenPortada,
+} from '../utils/propiedad-labels.util';
 
 @Component({
   selector: 'app-catalogo',
@@ -17,16 +21,27 @@ export class CatalogoPage implements OnInit {
   categoryLabel = categoryLabel;
   imagenPortada = imagenPortada;
   ciudadesDisponibles = CIUDADES_DISPONIBLES;
+  tiposDisponibles = TIPOS_DISPONIBLES;
+  categoriasDisponibles = CATEGORIAS_DISPONIBLES;
+  recamarasDisponibles = RECAMARAS_DISPONIBLES;
+  banosDisponibles = BANOS_DISPONIBLES;
 
   showSelects: boolean = false;
 
-  propiedadesTodas: any[] = []; // último resultado del backend, sin filtrar por búsqueda local
-  propiedades: any[] = [];      // lo que se muestra (propiedadesTodas + búsqueda por texto)
+  propiedadesTodas: any[] = []; // resultado completo del backend, sin filtrar
+  propiedades: any[] = [];      // lo que se muestra, tras aplicar todos los filtros
 
   // Filtros — ya no hay catálogo dinámico de estados/ciudades (ver Property.city,
   // un ENUM fijo); "ciudad" reemplaza a los antiguos filtros de estado+ciudad+colonia.
+  // Todos se aplican en cliente sobre propiedadesTodas (aplicarFiltros), igual que
+  // la búsqueda por texto — así un solo método combina todos los criterios.
   ciudadSeleccionada: string = '';
   tipoSeleccionado: string = '';
+  categoriaSeleccionada: string = '';
+  precioMin: number | null = null;
+  precioMax: number | null = null;
+  recamarasMin: number | null = null;
+  banosMin: number | null = null;
   busqueda: string = '';
 
   // ===== Modal "Contactar" (mismo formato que el formulario de Contacto) =====
@@ -136,39 +151,49 @@ export class CatalogoPage implements OnInit {
     );
   }
 
-  // Los filtros de ciudad/tipo se aplican server-side (recargan la lista);
-  // la búsqueda por texto se aplica local sobre lo que ya llegó.
+  // Todos los filtros (ciudad, tipo, categoría, precio, recámaras, baños, texto)
+  // se combinan aquí en un solo paso sobre propiedadesTodas, ya cargada una vez.
   onFiltroChange() {
-    this.obtenerPropiedadesFiltradas();
-  }
-
-  obtenerPropiedadesFiltradas() {
-    const params: any = {};
-    if (this.ciudadSeleccionada) params.city = this.ciudadSeleccionada;
-    if (this.tipoSeleccionado) params.type = this.tipoSeleccionado;
-
-    this.servicioBackendService.obtenerPropiedades(params).subscribe(
-      data => {
-        this.propiedadesTodas = data;
-        this.aplicarFiltros();
-      },
-      error => {
-        console.error('Error al obtener las propiedades:', error);
-      }
-    );
+    this.aplicarFiltros();
   }
 
   aplicarFiltros() {
     const termino = this.busqueda.trim().toLowerCase();
-    if (!termino) {
-      this.propiedades = this.propiedadesTodas;
-      return;
-    }
-    this.propiedades = this.propiedadesTodas.filter(p =>
-      (p.title && p.title.toLowerCase().includes(termino)) ||
-      (p.colonia && p.colonia.toLowerCase().includes(termino)) ||
-      (p.code && p.code.toLowerCase().includes(termino))
-    );
+
+    this.propiedades = this.propiedadesTodas.filter(p => {
+      if (this.ciudadSeleccionada && p.city !== this.ciudadSeleccionada) return false;
+      if (this.tipoSeleccionado && p.type !== this.tipoSeleccionado) return false;
+      if (this.categoriaSeleccionada && p.category !== this.categoriaSeleccionada) return false;
+
+      const precio = Number(limpiarPrecio(p.price));
+      if (this.precioMin != null && (!isFinite(precio) || precio < this.precioMin)) return false;
+      if (this.precioMax != null && (!isFinite(precio) || precio > this.precioMax)) return false;
+
+      if (this.recamarasMin != null && Number(p.bedrooms || 0) < this.recamarasMin) return false;
+      if (this.banosMin != null && Number(p.bathrooms || 0) < this.banosMin) return false;
+
+      if (termino) {
+        const coincide =
+          (p.title && p.title.toLowerCase().includes(termino)) ||
+          (p.colonia && p.colonia.toLowerCase().includes(termino)) ||
+          (p.code && p.code.toLowerCase().includes(termino));
+        if (!coincide) return false;
+      }
+
+      return true;
+    });
+  }
+
+  limpiarFiltros() {
+    this.ciudadSeleccionada = '';
+    this.tipoSeleccionado = '';
+    this.categoriaSeleccionada = '';
+    this.precioMin = null;
+    this.precioMax = null;
+    this.recamarasMin = null;
+    this.banosMin = null;
+    this.busqueda = '';
+    this.aplicarFiltros();
   }
 
   generarWhatsAppUrl(clave: string): string {

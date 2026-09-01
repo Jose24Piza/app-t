@@ -3,8 +3,12 @@ import { Router } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
 import { AuthService } from '../auth.service';
 import { AlertController, ToastController } from '@ionic/angular';
-import { formatearPrecio } from '../utils/precio.util';
-import { cityLabel, imagenPortada } from '../utils/propiedad-labels.util';
+import { formatearPrecio, limpiarPrecio } from '../utils/precio.util';
+import {
+  CIUDADES_DISPONIBLES, TIPOS_DISPONIBLES, CATEGORIAS_DISPONIBLES, ESTATUS_DISPONIBLES,
+  RECAMARAS_DISPONIBLES, BANOS_DISPONIBLES,
+  cityLabel, imagenPortada,
+} from '../utils/propiedad-labels.util';
 
 @Component({
   selector: 'app-administrar',
@@ -18,8 +22,28 @@ export class AdministrarPage implements OnInit {
   formatearPrecio = formatearPrecio;
   cityLabel = cityLabel;
   imagenPortada = imagenPortada;
+  ciudadesDisponibles = CIUDADES_DISPONIBLES;
+  tiposDisponibles = TIPOS_DISPONIBLES;
+  categoriasDisponibles = CATEGORIAS_DISPONIBLES;
+  estatusDisponibles = ESTATUS_DISPONIBLES;
+  recamarasDisponibles = RECAMARAS_DISPONIBLES;
+  banosDisponibles = BANOS_DISPONIBLES;
+
+  showFilters: boolean = false;
 
   bscador: string = '';
+  // Filtros adicionales — se combinan con la búsqueda de texto en aplicarFiltros().
+  // El estatus solo tiene efecto real si obtenerPropiedades() trae todas las
+  // propiedades (staff logueado); un visitante público nunca llega a esta página.
+  ciudadSeleccionada: string = '';
+  tipoSeleccionado: string = '';
+  categoriaSeleccionada: string = '';
+  estatusSeleccionado: string = '';
+  precioMin: number | null = null;
+  precioMax: number | null = null;
+  recamarasMin: number | null = null;
+  banosMin: number | null = null;
+
   propiedadesTodas: any[] = []; // último resultado del backend, sin filtrar
   propiedades: any[] = [];
   isLoading: boolean = false;
@@ -53,12 +77,15 @@ export class AdministrarPage implements OnInit {
     this.router.navigateByUrl('/agregar');
   }
 
+  // Usa la variante autenticada del servicio: con el token, el backend deja de
+  // forzar status="disponible" y devuelve también apartadas/vendidas (ver
+  // attachUserIfPresent en el backend y obtenerPropiedadesAdmin en el servicio).
   obtenerPropiedades() {
     this.isLoading = true;
-    this.servicioBackendService.obtenerPropiedades().subscribe(
+    this.servicioBackendService.obtenerPropiedadesAdmin().subscribe(
       data => {
         this.propiedadesTodas = data;
-        this.propiedades = data;
+        this.aplicarFiltros();
         console.log('Propiedades cargadas:', this.propiedades.length);
         this.isLoading = false;
       },
@@ -70,18 +97,58 @@ export class AdministrarPage implements OnInit {
     );
   }
 
+  toggleFiltros() {
+    this.showFilters = !this.showFilters;
+  }
+
   buscarPropiedades() {
+    this.aplicarFiltros();
+  }
+
+  onFiltroChange() {
+    this.aplicarFiltros();
+  }
+
+  aplicarFiltros() {
     const termino = this.bscador.toLowerCase().trim();
-    if (termino === '') {
-      this.propiedades = this.propiedadesTodas;
-      return;
-    }
-    this.propiedades = this.propiedadesTodas.filter(propiedad =>
-      (propiedad.title && propiedad.title.toLowerCase().includes(termino)) ||
-      (propiedad.colonia && propiedad.colonia.toLowerCase().includes(termino)) ||
-      (propiedad.code && propiedad.code.toLowerCase().includes(termino)) ||
-      cityLabel(propiedad.city).toLowerCase().includes(termino)
-    );
+
+    this.propiedades = this.propiedadesTodas.filter(propiedad => {
+      if (this.ciudadSeleccionada && propiedad.city !== this.ciudadSeleccionada) return false;
+      if (this.tipoSeleccionado && propiedad.type !== this.tipoSeleccionado) return false;
+      if (this.categoriaSeleccionada && propiedad.category !== this.categoriaSeleccionada) return false;
+      if (this.estatusSeleccionado && propiedad.status !== this.estatusSeleccionado) return false;
+
+      const precio = Number(limpiarPrecio(propiedad.price));
+      if (this.precioMin != null && (!isFinite(precio) || precio < this.precioMin)) return false;
+      if (this.precioMax != null && (!isFinite(precio) || precio > this.precioMax)) return false;
+
+      if (this.recamarasMin != null && Number(propiedad.bedrooms || 0) < this.recamarasMin) return false;
+      if (this.banosMin != null && Number(propiedad.bathrooms || 0) < this.banosMin) return false;
+
+      if (termino) {
+        const coincide =
+          (propiedad.title && propiedad.title.toLowerCase().includes(termino)) ||
+          (propiedad.colonia && propiedad.colonia.toLowerCase().includes(termino)) ||
+          (propiedad.code && propiedad.code.toLowerCase().includes(termino)) ||
+          cityLabel(propiedad.city).toLowerCase().includes(termino);
+        if (!coincide) return false;
+      }
+
+      return true;
+    });
+  }
+
+  limpiarFiltros() {
+    this.ciudadSeleccionada = '';
+    this.tipoSeleccionado = '';
+    this.categoriaSeleccionada = '';
+    this.estatusSeleccionado = '';
+    this.precioMin = null;
+    this.precioMax = null;
+    this.recamarasMin = null;
+    this.banosMin = null;
+    this.bscador = '';
+    this.aplicarFiltros();
   }
 
   async eliminarPropiedad(clave: string) {
