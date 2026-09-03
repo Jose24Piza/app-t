@@ -24,6 +24,13 @@ export class FichaTecnicaPage implements OnInit {
   clave: string | null = '';
   isLoading: boolean = false;
 
+  // La ficha técnica solo muestra hasta 3 fotos, en el orden en que vienen
+  // de la galería (propiedad.images, ya ordenadas por "order" desde el
+  // backend). El layout (1, 2 o 3 columnas) se decide según cuántas haya.
+  get fotosFicha(): any[] {
+    return (this.propiedad?.images || []).slice(0, 3);
+  }
+
   constructor(        
     private router: Router,
     private servicioBackendService: ServicioBackendService,

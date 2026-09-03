@@ -50,77 +50,111 @@
           </ion-col>
         </ion-row>
 
-        <!-- Sección 1: Casa y Plano — antes usaban los campos fijos img/img3; ahora -->
-        <!-- las fotos son una galería de tamaño variable (propiedad.images), así    -->
-        <!-- que se muestran la 1ra y 2da foto disponibles en esos mismos lugares.   -->
-        <ion-row class="seccion">
-          <ion-col size-md="6" size="6" class="columna">
-            <h3 class="subtitulo">Casa</h3>
-            <div class="imagen-contenedor" >
-              <img *ngIf="propiedad.images?.[0]" [src]="propiedad.images[0].url" alt="Imagen de la propiedad" class="imagen-propiedad">
-              <img *ngIf="!propiedad.images?.[0]" class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Sin imagen">
-            </div>
-          </ion-col>
-          <ion-col size-md="6" size="6" class="columna">
-            <h3 class="subtitulo">Plano</h3>
-            <div class="imagen-contenedor">
-              <ng-container *ngIf="propiedad.images?.[2]; else noImage">
-                <img  [src]="propiedad.images[2].url" alt="Plano de la propiedad" class="imagen-propiedad">
-              </ng-container>
-                  <ng-template #noImage>
-                  <img class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Imagen alternativa">
-                </ng-template>
-            </div>
+        <!-- Galería + Descripción — el layout se adapta a cuántas fotos tenga -->
+        <!-- la propiedad (hasta 3, ver fotosFicha en el .ts). La "Descripción  -->
+        <!-- y Notas" es un solo bloque reutilizado (ng-template) en los 4     -->
+        <!-- casos, para no duplicar esa lógica y evitar que se desincronice.  -->
+        <ion-row class="seccion galeria-descripcion" [ngSwitch]="fotosFicha.length">
 
-          </ion-col>
+          <!-- Sin fotos: placeholder a ancho completo -->
+          <ng-container *ngSwitchCase="0">
+            <ion-col size="12" class="columna">
+              <div class="imagen-contenedor imagen-contenedor--grande">
+                <img class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Sin fotos disponibles">
+              </div>
+            </ion-col>
+            <ion-col size="12" class="columna">
+              <ng-container *ngTemplateOutlet="descripcionNotas"></ng-container>
+            </ion-col>
+          </ng-container>
+
+          <!-- Caso 1: 1 foto a ancho completo, descripción debajo -->
+          <ng-container *ngSwitchCase="1">
+            <ion-col size="12" class="columna">
+              <div class="imagen-contenedor imagen-contenedor--grande">
+                <img [src]="fotosFicha[0].url" alt="Foto de la propiedad" class="imagen-propiedad">
+              </div>
+            </ion-col>
+            <ion-col size="12" class="columna">
+              <ng-container *ngTemplateOutlet="descripcionNotas"></ng-container>
+            </ion-col>
+          </ng-container>
+
+          <!-- Caso 2: 2 fotos lado a lado, descripción debajo -->
+          <ng-container *ngSwitchCase="2">
+            <ion-col size="6" class="columna">
+              <div class="imagen-contenedor">
+                <img [src]="fotosFicha[0].url" alt="Foto 1 de la propiedad" class="imagen-propiedad">
+              </div>
+            </ion-col>
+            <ion-col size="6" class="columna">
+              <div class="imagen-contenedor">
+                <img [src]="fotosFicha[1].url" alt="Foto 2 de la propiedad" class="imagen-propiedad">
+              </div>
+            </ion-col>
+            <ion-col size="12" class="columna">
+              <ng-container *ngTemplateOutlet="descripcionNotas"></ng-container>
+            </ion-col>
+          </ng-container>
+
+          <!-- Caso 3: fotos 1 y 2 arriba; foto 3 y descripción comparten fila -->
+          <ng-container *ngSwitchCase="3">
+            <ion-col size="6" class="columna">
+              <div class="imagen-contenedor">
+                <img [src]="fotosFicha[0].url" alt="Foto 1 de la propiedad" class="imagen-propiedad">
+              </div>
+            </ion-col>
+            <ion-col size="6" class="columna">
+              <div class="imagen-contenedor">
+                <img [src]="fotosFicha[1].url" alt="Foto 2 de la propiedad" class="imagen-propiedad">
+              </div>
+            </ion-col>
+            <ion-col size="6" class="columna">
+              <div class="imagen-contenedor">
+                <img [src]="fotosFicha[2].url" alt="Foto 3 de la propiedad" class="imagen-propiedad">
+              </div>
+            </ion-col>
+            <ion-col size="6" class="columna">
+              <ng-container *ngTemplateOutlet="descripcionNotas"></ng-container>
+            </ion-col>
+          </ng-container>
         </ion-row>
 
-        <!-- Sección 2: Plantilla y Descripción -->
-        <ion-row class="seccion">
-          <ion-col size-md="6" size="6" class="columna">
-            <h3 class="subtitulo">Plantilla</h3>
-            <div class="imagen-contenedor">
-              <img *ngIf="propiedad.images?.[1]" [src]="propiedad.images[1].url" alt="Imagen de la casa" class="imagen-propiedad">
-              <img *ngIf="!propiedad.images?.[1]" class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Sin imagen">
-            </div>
-          </ion-col>
-          <ion-col size-md="6" size="6" class="columna">
-            <h3 class="subtitulo">Descripción</h3>
-            <div class="descripcion">
+        <!-- Bloque "Descripción y Notas" — una sola definición, reutilizada -->
+        <!-- arriba en los 4 casos vía *ngTemplateOutlet. -->
+        <ng-template #descripcionNotas>
+          <h3 class="subtitulo">Descripción</h3>
+          <div class="descripcion">
+            <!-- Descripción según la categoría -->
+            <p *ngIf="propiedad.category === 'remate'">
+              Las cesiones de derechos o normalmente conocidas como remates bancarios,
+              son cuando una persona adquiere un crédito hipotecario ante una institución financiera,
+              lo incumple o deja de pagar y entra a cartera vencida.
+              La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía,
+              recuperando por este medio el préstamo otorgado.
+            </p>
 
-<!--Descripcion segun la categoría-->
-                <p *ngIf="propiedad.category === 'remate'">
-                  Las cesiones de derechos o normalmente conocidas como remates bancarios,
-                  son cuando una persona adquiere un crédito hipotecario ante una institución financiera,
-                  lo incumple o deja de pagar y entra a cartera vencida.
-                  La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía,
-                  recuperando por este medio el préstamo otorgado.
-                </p>
+            <p *ngIf="propiedad.category === 'renta'">
+              Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario)
+              a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario
+              sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
+            </p>
 
-                <p *ngIf="propiedad.category === 'renta'">
-                  Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario)
-                  a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario
-                  sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
-                </p>
+            <p *ngIf="propiedad.category === 'compra_venta_credito' || propiedad.category === 'compra_venta_contado'">
+              La compraventa es el contrato mediante el cual una persona (el vendedor o propietario)
+              se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
+              a cambio del pago de un precio cierto en dinero.
+            </p>
 
-                <p *ngIf="propiedad.category === 'compra_venta_credito' || propiedad.category === 'compra_venta_contado'">
-                  La compraventa es el contrato mediante el cual una persona (el vendedor o propietario)
-                  se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
-                   a cambio del pago de un precio cierto en dinero.
-                </p>
+            <p *ngIf="propiedad.businessLine === 'infonavit'">
+              Compra que actualmente está financiada a través de un préstamo
+              hipotecario del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (INFONAVIT).
+            </p>
+          </div>
+          <h3 class="subtitulo">Notas</h3>
+          <p>{{ propiedad.description || 'Sin notas adicionales.' }}</p>
+        </ng-template>
 
-                <p *ngIf="propiedad.businessLine === 'infonavit'">
-                  Compra que actualmente está financiada a través de un préstamo
-                  hipotecario del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (INFONAVIT).
-                </p>
-            </div>
-            <h3 class="subtitulo">Notas</h3>
-              <p>{{ propiedad.description }}</p>
-
-
-          </ion-col>
-        </ion-row>
- 
         <!-- Sección de características principales -->
         <ion-row class="seccion">
           <ion-col size="12">
@@ -140,7 +174,7 @@
                   <ion-icon name="water"></ion-icon>
                 </div>
                 <div class="caracteristica-texto">
-                  <p class="caracteristica-titulo"> Baño{{ propiedad.bathrooms > 1 ? 's' : '' }}</p>
+                  <p class="caracteristica-titulo">Baño{{ propiedad.bathrooms > 1 ? 's' : '' }}</p>
                   <p class="caracteristica-valor">{{ propiedad.bathrooms || 'N/A' }}</p>
                 </div>
               </div>

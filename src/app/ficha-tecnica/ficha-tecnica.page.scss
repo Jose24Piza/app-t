@@ -75,18 +75,41 @@
   align-items: center;
   margin-bottom: 1px !important;
   min-height: 200px; /* Altura mínima aumentada */
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
 
+  // Caso 1 foto (o sin fotos): una sola imagen a todo el ancho, se ve mejor
+  // más alta que cuando comparte fila con otra foto.
+  &.imagen-contenedor--grande {
+    min-height: 260px;
+
+    .imagen-propiedad {
+      max-height: 480px !important;
+    }
+  }
 }
 
 /* IMÁGENES MÁS GRANDES */
 .imagen-propiedad {
   max-width: 100%;
+  width: 100%;
   height: auto;
   max-height: 380px !important; /* Aumentar altura máxima */
   min-height: 180px; /* Altura mínima */
-  border-radius: 2px;
+  border-radius: 8px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-  object-fit: cover; /* Mejor ajuste de la imagen */
+  // "contain" (no "cover"): la imagen completa siempre se ve entera, sin
+  // recortar contenido — si no llena la caja, se deja el espacio sobrante
+  // con el fondo gris de .imagen-contenedor en vez de recortar la foto.
+  object-fit: contain;
+}
+
+// Fila galería + descripción: un poco más de aire entre secciones que el
+// resto de la ficha, para separar visualmente fotos de texto.
+.galeria-descripcion {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
 }
 
 .descripcion {
@@ -247,7 +270,7 @@ ion-content {
 .caracteristicas-container {
   background-color: #24283A;
   border-radius: 8px;
-  padding: 8px !important; /* Un poco más de padding para iconos grandes */
+  padding: 14px !important; /* Más padding para acompañar iconos/texto grandes */
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -264,26 +287,26 @@ ion-content {
 }
 
 .caracteristica-icono {
-  margin-bottom: 6px !important; /* Un poco más de espacio para iconos grandes */
+  margin-bottom: 8px !important; /* Un poco más de espacio para iconos grandes */
 }
 
 /* ICONOS MÁS GRANDES */
 .caracteristica-icono ion-icon {
-  font-size: 28px !important; /* Aumentar significativamente el tamaño */
+  font-size: 42px !important; /* Aumentar significativamente el tamaño */
   color: white;
-  min-width: 20px; /* Ancho mínimo */
-  min-height: 20px; /* Alto mínimo */
+  min-width: 30px; /* Ancho mínimo */
+  min-height: 30px; /* Alto mínimo */
 }
 
 .caracteristica-texto {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .caracteristica-titulo {
   margin: 0;
-  font-size: 10px; /* Texto ligeramente más grande */
+  font-size: 13px;
   opacity: 0.8;
   color: white;
   text-transform: uppercase;
@@ -292,7 +315,7 @@ ion-content {
 
 .caracteristica-valor {
   margin: 0;
-  font-size: 13px; /* Texto ligeramente más grande */
+  font-size: 19px;
   font-weight: 600;
   color: white;
 }
@@ -315,26 +338,41 @@ ion-content {
 /* Responsive para pantallas pequeñas - ICONOS MÁS GRANDES TAMBIÉN */
 @media (max-width: 768px) {
   .caracteristicas-container {
-    padding: 8px !important;
+    padding: 10px !important;
     margin: 5px 0 !important;
   }
-  
- 
-  
+
+  .caracteristica-icono ion-icon {
+    font-size: 34px !important;
+  }
+
   .caracteristica-titulo {
-    font-size: 10px;
+    font-size: 11px;
   }
-  
+
   .caracteristica-valor {
-    font-size: 13px;
+    font-size: 16px;
   }
-  
+
   .Precios1 ion-icon {
     font-size: 24px !important; /* Icono ubicación en móviles */
   }
   
   .logo {
     max-width: 95px !important; /* Logos en móviles */
+  }
+}
+
+/* Pantallas muy angostas: 4 datos en una sola fila ya no caben con las   */
+/* fuentes/iconos más grandes — se acomodan en cuadrícula de 2x2.        */
+@media (max-width: 480px) {
+  .caracteristicas-container {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+
+  .caracteristica-item {
+    flex: 0 0 50%;
   }
 }
 
