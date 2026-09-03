@@ -82,36 +82,48 @@ export class FichaTecnicaPage implements OnInit {
 
       // Restaurar elementos ocultos
       this.showElements();
-      
+
       const imgWidth = 210; // Ancho de la página A4 en mm
-      const pageHeight =450; // Alto de la página A4 en mm
       const imgHeight = canvas.height * imgWidth / canvas.width;
-      
-      let heightLeft = imgHeight;
-      let position = 0;
-      
+
       // Convertir la imagen a base64
       const contentDataURL = canvas.toDataURL('image/png', 1.0);
-      
-      // Crear el PDF con jsPDF
-      const pdf = new jsPDF('p', 'mm', 'a4');
-      
-      // Añadir la primera página
-      pdf.addImage(contentDataURL, 'PNG', 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
-      
-      // Añadir páginas adicionales si el contenido es muy largo
-      while (heightLeft >= 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
+      const nombreArchivo = `Ficha_Tecnica_${this.clave}.pdf`;
+
+      // Desde computadora (pantalla ancha) todo debe caber en una sola hoja,
+      // sin importar qué tan largo salga el contenido: se genera una página
+      // de tamaño personalizado (ancho A4, alto = el del contenido) en vez
+      // de la A4 estándar. En celular/pantallas chicas no importa que queden
+      // 2 hojas, así que ahí se deja el corte automático de siempre.
+      if (window.innerWidth >= 768) {
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: [imgWidth, imgHeight],
+        });
+        pdf.addImage(contentDataURL, 'PNG', 0, 0, imgWidth, imgHeight);
+        pdf.save(nombreArchivo);
+      } else {
+        const pageHeight = 450; // Alto de "página" usado para cortar el contenido largo
+        let heightLeft = imgHeight;
+        let position = 0;
+
+        const pdf = new jsPDF('p', 'mm', 'a4');
+
+        // Añadir la primera página
         pdf.addImage(contentDataURL, 'PNG', 0, position, imgWidth, imgHeight);
         heightLeft -= pageHeight;
+
+        // Añadir páginas adicionales si el contenido es muy largo
+        while (heightLeft >= 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+          pdf.addImage(contentDataURL, 'PNG', 0, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+
+        pdf.save(nombreArchivo);
       }
-      
-      const nombreArchivo = `Ficha_Tecnica_${this.clave}.pdf`;
-      
-      // Guardar el PDF
-      pdf.save(nombreArchivo);
       
     } catch (error) {
       console.error('Error al generar el PDF:', error);
