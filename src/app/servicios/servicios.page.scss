@@ -266,7 +266,7 @@ ion-row {
 .ventajas-full {
   .especializacion-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     column-gap: 40px;
     row-gap: 28px;
     width: 100%;
@@ -331,6 +331,9 @@ ion-row {
   ion-content {
     --background: #{$color-primary};
   }
+  ion-select{
+  color: rgba(255, 255, 255, 0.5);
+  }
 
   // Tamaño tipo tarjeta centrada en pantallas grandes; pantalla completa en móvil
   @media (min-width: 769px) {
@@ -374,7 +377,7 @@ ion-row {
 
 // Formulario (mismo formato compartido que en contacto.page.scss)
 .contact-form {
-  ion-input, ion-textarea {
+  ion-input, ion-textarea, ion-select {
     @include app-form-field;
   }
 

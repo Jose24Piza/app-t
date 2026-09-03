@@ -35,8 +35,8 @@
             </h6>
             <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
             <ion-button class="solicitar-btn" fill="outline"
-              (click)="abrirFormulario('Corretaje, compra y venta de propiedades')">
-              Solicitar información
+              (click)="abrirFormulario('vender', 'Te ayudamos a vender tu propiedad')">
+              Te ayudamos a vender tu propiedad
               <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
             </ion-button>
           </div>
@@ -56,8 +56,8 @@
             </h6>
             <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
             <ion-button class="solicitar-btn" fill="outline"
-              (click)="abrirFormulario('Intermediación en compra de cesiones de derechos')">
-              Solicitar información
+              (click)="abrirFormulario('comprar', 'Solicitar información sobre propiedades en nuestro inventario')">
+              Solicitar información sobre propiedades
               <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
             </ion-button>
           </div>
@@ -76,7 +76,7 @@
             </h6>
             <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
             <ion-button class="solicitar-btn" fill="outline"
-              (click)="abrirFormulario('Asesorías (inmobiliario, contable, legal, notarial y financieras)')">
+              (click)="abrirFormulario('asesoria', 'Asesorías (inmobiliario, contable, legal, notarial y financieras)')">
               Solicitar información
               <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
             </ion-button>
@@ -93,16 +93,10 @@
             <!-- 3 sub-temas en columnas (mismos títulos/textos, solo agrupados en grid) -->
             <div class="especializacion-grid">
               <div class="especializacion-item">
-                <h4>Especializadas en:</h4>
+                <h4>Especializadas en: </h4>
                 <h6>
-                  Resolución de su crédito hipotecario (cancelación, traspaso, reestructura).
+                  Resolución de su crédito hipotecario (Cancelación , traspaso o reestructura).
                 </h6>
-                <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
-                <ion-button class="solicitar-btn" fill="outline"
-                  (click)="abrirFormulario('Resolución de crédito hipotecario / Legal / Notarial')">
-                  Solicitar información
-                  <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
-                </ion-button>
               </div>
 
               <div class="especializacion-item">
@@ -120,15 +114,11 @@
                   mejor asesoramiento para cada caso particular.
                 </h6>
               </div>
-              <div class="especializacion-item">
-                <h4>Immobiliario y fianciera:</h4>
-
-              </div>
             </div>
 
             <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
             <ion-button class="solicitar-btn" fill="outline"
-              (click)="abrirFormulario('Resolución de crédito hipotecario / Legal / Notarial')">
+              (click)="abrirFormulario('credito', 'Te ayudamos a resolver tu crédito hipotecario')">
               Solicitar información
               <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
             </ion-button>
@@ -173,6 +163,7 @@
           </div>
 
           <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
+            <!-- Nombre y teléfono son comunes a los 4 formularios -->
             <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
               [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
               error-text="Favor ingresar un nombre de contacto">
@@ -183,14 +174,122 @@
               error-text="Favor ingresar un número para contactarlo">
             </ion-input>
 
-            <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
-              [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
-            </ion-input>
+            <!-- ============ Botón 1: Corretaje, compra y venta (vender) ============ -->
+            <ng-container *ngIf="tipoFormulario === 'vender'">
+              <ion-input required label="Ciudad en la que se ubica" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.ciudadPropiedad" name="ciudadPropiedadVender" placeholder="Ej: Chihuahua, Juárez, Querétaro"
+                error-text="Favor ingresar la ciudad de la propiedad">
+              </ion-input>
 
-            <ion-textarea label="Cuéntanos qué necesitas" label-placement="floating" fill="outline"
-              [(ngModel)]="formData.message" name="message" rows="4"
-              placeholder="Describe brevemente lo que buscas...">
-            </ion-textarea>
+              <ion-input label="Dirección de la propiedad" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.direccion" name="direccion" placeholder="Calle, número, colonia, ciudad">
+              </ion-input>
+
+              <ion-select required label="¿Cuenta con escrituras liberadas?" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.escrituras" name="escrituras"
+                error-text="Favor indicar el estado de las escrituras">
+                <ion-select-option value="Sí">Sí</ion-select-option>
+                <ion-select-option value="No">No</ion-select-option>
+                <ion-select-option value="En proceso">En proceso</ion-select-option>
+              </ion-select>
+
+              <ion-input label="¿Cuánto busca obtener por la propiedad?" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.monto" name="monto" placeholder="Ej: $1,500,000 MXN">
+              </ion-input>
+
+              <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
+                [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
+              </ion-input>
+
+              <ion-textarea label="Cuéntanos tu situación" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.message" name="message" rows="4"
+                placeholder="Describe tu situación...">
+              </ion-textarea>
+            </ng-container>
+
+            <!-- ============ Botón 2: Intermediación en cesiones (comprar) ============ -->
+            <ng-container *ngIf="tipoFormulario === 'comprar'">
+              <ion-input required label="Ciudad donde busca propiedad" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.ciudad" name="ciudad" placeholder="Ej: Chihuahua, Juárez, Querétaro"
+                error-text="Favor ingresar la ciudad donde busca">
+              </ion-input>
+
+              <ion-select required label="Contado o crédito" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.formaPago" name="formaPago"
+                error-text="Favor indicar la forma de pago">
+                <ion-select-option value="Contado">Contado</ion-select-option>
+                <ion-select-option value="Crédito">Crédito</ion-select-option>
+              </ion-select>
+
+              <ion-input required label="Presupuesto" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.presupuesto" name="presupuesto" placeholder="Ej: $1,000,000 MXN"
+                error-text="Favor ingresar su presupuesto">
+              </ion-input>
+
+              <ion-input label="Tipo de propiedad" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.tipoPropiedad" name="tipoPropiedad" placeholder="Ej: Casa, Departamento, Terreno">
+              </ion-input>
+
+              <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
+                [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
+              </ion-input>
+
+              <ion-textarea label="Comentario" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.message" name="message" rows="4"
+                placeholder="Describe lo que buscas en una propiedad...">
+              </ion-textarea>
+            </ng-container>
+
+            <!-- ============ Botón 3: Asesorías ============ -->
+            <ng-container *ngIf="tipoFormulario === 'asesoria'">
+              <ion-select required label="Tipo de asesoría" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.tipoAsesoria" name="tipoAsesoria"
+                error-text="Favor seleccionar el tipo de asesoría">
+                <ion-select-option value="Legal">Legal</ion-select-option>
+                <ion-select-option value="Financiera">Financiera</ion-select-option>
+                <ion-select-option value="Inmobiliaria">Inmobiliaria</ion-select-option>
+                <ion-select-option value="Notarial">Notarial</ion-select-option>
+              </ion-select>
+
+              <ion-textarea required label="¿En qué necesitas ayuda?" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.ayuda" name="ayuda" rows="4"
+                placeholder="Cuéntanos qué necesitas..."
+                error-text="Favor describir en qué necesitas ayuda">
+              </ion-textarea>
+            </ng-container>
+
+            <!-- ============ Botón 4: Especializados en crédito hipotecario ============ -->
+            <ng-container *ngIf="tipoFormulario === 'credito'">
+              <ion-input required label="Ciudad donde se ubica la propiedad" label-placement="floating" fill="outline"
+                [(ngModel)]="formData.ciudadPropiedad" name="ciudadPropiedad" placeholder="Ej: Chihuahua, Juárez, Querétaro"
+                error-text="Favor ingresar la ciudad de la propiedad">
+              </ion-input>
+
+              <ion-select required label="¿Qué proceso busca realizar?" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.proceso" name="proceso"
+                error-text="Favor seleccionar el proceso que busca realizar">
+                <ion-select-option value="Cancelación de crédito">Cancelación de crédito</ion-select-option>
+                <ion-select-option value="Traspaso">Traspaso</ion-select-option>
+                <ion-select-option value="Reestructura">Reestructura</ion-select-option>
+              </ion-select>
+
+              <ion-input required label="Fecha del último pago" label-placement="floating" fill="outline" type="date"
+                [(ngModel)]="formData.fechaUltimoPago" name="fechaUltimoPago"
+                error-text="Favor ingresar la fecha del último pago">
+              </ion-input>
+
+              <ion-select label="¿Es usted el propietario?" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.esPropietario" name="esPropietario">
+                <ion-select-option value="Sí">Sí</ion-select-option>
+                <ion-select-option value="No">No</ion-select-option>
+              </ion-select>
+
+              <ion-select label="¿Existe otro copropietario?" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.copropietario" name="copropietario">
+                <ion-select-option value="Sí">Sí</ion-select-option>
+                <ion-select-option value="No">No</ion-select-option>
+              </ion-select>
+            </ng-container>
 
             <ion-button expand="full" class="submit-btn" type="submit">
               <b>Enviar mensaje</b>
