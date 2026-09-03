@@ -193,16 +193,25 @@ ion-col {
     display: inline-block;
     margin-bottom: 20px;
     
+    // Insignia circular — mismo diseño que .i-peque en conocenos.page.scss y
+    // servicios.page.scss (icono chico dentro de un círculo con degradado y
+    // borde dorado), para que las 3 pantallas se vean consistentes.
     .i-paso {
-      width: 100px;
-      height: 100px;
+      width: 78px;
+      height: 78px;
+      box-sizing: content-box;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba($color-accent-light, 0.18), rgba($color-accent-light, 0.04));
+      border: 1px solid rgba($color-accent-light, 0.3);
+      border-radius: 50%;
       filter: brightness(0) invert(1);
       transition: all 0.3s ease;
       cursor: pointer;
-      
+
       @media (max-width: 768px) {
-        width: 80px;
-        height: 80px;
+        width: 66px;
+        height: 66px;
+        padding: 20px;
       }
     }
     
@@ -268,30 +277,25 @@ ion-col {
     }
   }
   
+  // Botón "invertido": relleno dorado sólido con texto oscuro (en vez de
+  // borde dorado sobre fondo transparente), mismo patrón que .edit-btn /
+  // .add-fab en otras páginas.
   .link-agenda {
-    color: $color-accent-light;
+    display: inline-block;
+    color: $color-text-dark;
+    background: $color-accent-light;
     text-decoration: none;
     cursor: pointer;
+    font-weight: 600;
+    padding: 10px 22px;
+    border: 1px solid $color-accent-light;
+    border-radius: 10px;
     transition: all 0.3s ease;
-    position: relative;
-    
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: $color-accent-light;
-      transition: width 0.3s ease;
-    }
-    
+
     &:hover {
-      color: $color-accent;
-      
-      &::after {
-        width: 100%;
-      }
+      background: $color-accent;
+      border-color: $color-accent;
+      color: $color-text-dark;
     }
   }
 }

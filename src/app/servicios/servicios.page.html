@@ -31,7 +31,7 @@
             <h4>Corretaje, Compra y venta de Propiedades:</h4>
             <h6>
               Asesoramos y facilitamos todo el proceso de compra y venta de inmuebles,
-              garantizando transacciones seguras y beneficiosas.
+              garantizando transacciones seguras y beneficiosas de crédito o Contado.
             </h6>
             <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
             <ion-button class="solicitar-btn" fill="outline"
@@ -72,7 +72,7 @@
             <hr class="ventajas-hr">
             <h4>Asesorías en:</h4>
             <h6>
-              Inmobiliario, Contable, legal, notarial y financieras.
+              Inmobiliario, Inversiones, Contable, legal, Notarial y Financieras.
             </h6>
             <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
             <ion-button class="solicitar-btn" fill="outline"
@@ -87,16 +87,45 @@
         <!-- SERVICIO 4 (ancho completo): Especializados en crédito hipotecario, legal y notarial -->
         <!-- ============================================================ -->
         <ion-col size="12">
-          <div class="ventajas">
+          <div class="ventajas ventajas-full">
             <img class="i-peque" src="../../assets/imagenes/Proceso/7--2.png" alt="Asesoría">
             <hr class="ventajas-hr">
-            <h4>Especializados en:</h4>
-            <h6>
-              Resolución de su crédito hipotecario (cancelación, traspaso, reestructura).
-              <br><br>
-              Legal: Ofrecemos servicios legales especializados para la protección de sus intereses y la resolución de cualquier conflicto inmobiliario.
-              <br><br>
-              Notarial: Trabajamos con diversas notarías a nivel nacional, por lo que garantizamos el mejor asesoramiento para cada caso particular.             </h6>
+            <!-- 3 sub-temas en columnas (mismos títulos/textos, solo agrupados en grid) -->
+            <div class="especializacion-grid">
+              <div class="especializacion-item">
+                <h4>Especializadas en:</h4>
+                <h6>
+                  Resolución de su crédito hipotecario (cancelación, traspaso, reestructura).
+                </h6>
+                <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
+                <ion-button class="solicitar-btn" fill="outline"
+                  (click)="abrirFormulario('Resolución de crédito hipotecario / Legal / Notarial')">
+                  Solicitar información
+                  <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+                </ion-button>
+              </div>
+
+              <div class="especializacion-item">
+                <h4>Legal:</h4>
+                <h6>
+                  Ofrecemos servicios legales especializados para la protección de sus intereses
+                  y la resolución de cualquier conflicto inmobiliario.
+                </h6>
+              </div>
+
+              <div class="especializacion-item">
+                <h4>Notarial:</h4>
+                <h6>
+                  Trabajamos con diversas notarías a nivel nacional, por lo que garantizamos el
+                  mejor asesoramiento para cada caso particular.
+                </h6>
+              </div>
+              <div class="especializacion-item">
+                <h4>Immobiliario y fianciera:</h4>
+
+              </div>
+            </div>
+
             <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
             <ion-button class="solicitar-btn" fill="outline"
               (click)="abrirFormulario('Resolución de crédito hipotecario / Legal / Notarial')">

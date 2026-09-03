@@ -24,7 +24,7 @@
           <div class="form-header">
             <h2 class="form-title">
               <ion-icon name="chatbubbles-outline"></ion-icon>
-              Contáctanos
+              Contácto:
             </h2>
             <p class="form-description">
               Si estás interesado en recibir mayor información sobre cómo adquirir un inmueble de remate bancario hipotecario, 
@@ -32,234 +32,32 @@
             </p>
           </div>
 
-          <!-- Segmentos de opciones -->
-          <ion-segment class="custom-segment" (ionChange)="onSegmentChange($event)" value="traspaso">
-            <ion-segment-button value="traspaso">
-              <ion-icon name="swap-horizontal-outline"></ion-icon>
-              <ion-label>Traspaso</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="no-pago">
-              <ion-icon name="alert-circle-outline"></ion-icon>
-              <ion-label>Ya no puedo pagar</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="regulacion">
-              <ion-icon name="document-text-outline"></ion-icon>
-              <ion-label>Regularización</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="vender">
-              <ion-icon name="cash-outline"></ion-icon>
-              <ion-label>Vender</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="comprar">
-              <ion-icon name="home-outline"></ion-icon>
-              <ion-label>Comprar</ion-label>
-            </ion-segment-button>
-          </ion-segment>
+          <!-- Formulario básico -->
+          <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
+            <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
+              [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
+              error-text="Favor ingresar un nombre de contacto">
+            </ion-input>
 
-          <!-- Formulario Traspaso -->
-          <div *ngIf="selectedSegment === 'traspaso'">
-            <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
-              <ion-input required label="Nombre completo" label-placement="floating" fill="outline" 
-                [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
-                error-text="Favor ingresar un nombre de contacto">
-              </ion-input>
+            <ion-input required label="Teléfono" label-placement="floating" fill="outline" type="tel"
+              [(ngModel)]="formData.phone" name="phone" placeholder="Ej: 5551234567"
+              error-text="Favor ingresar un número para contactarlo">
+            </ion-input>
 
-              <ion-input required label="Teléfono" label-placement="floating" fill="outline" type="tel"
-                [(ngModel)]="formData.phone" name="phone" placeholder="Ej: 5551234567"
-                error-text="Favor ingresar un número para contactarlo">
-              </ion-input>
+            <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
+              [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
+            </ion-input>
 
-              <ion-input required label="Dirección de la propiedad" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.direccion" name="direccion" placeholder="Calle, número, colonia, ciudad"
-                error-text="Favor ingresar dirección de la propiedad">
-              </ion-input>
+            <ion-textarea label="Cuéntanos en qué podemos ayudarte" label-placement="floating" fill="outline"
+              [(ngModel)]="formData.message" name="message" rows="4"
+              placeholder="Describe tu situación o lo que necesitas...">
+            </ion-textarea>
 
-              <ion-input required label="¿Cuánto tiempo tiene de deuda?" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.tiempo" name="tiempo" placeholder="Ej: 6 meses, 2 años"
-                error-text="Favor ingresar el tiempo que lleva con deuda">
-              </ion-input>
-
-              <ion-input required label="¿Cuánto debe aproximadamente?" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.monto" name="monto" placeholder="Ej: $500,000 MXN"
-                error-text="Favor ingresar el monto que se debe">
-              </ion-input>
-
-              <ion-input required label="¿En qué año adquirió la propiedad?" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.years" name="years" placeholder="Ej: 2018"
-                error-text="Favor ingresar el año en el que adquirió la propiedad">
-              </ion-input>
-
-              <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
-                [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
-              </ion-input>
-
-              <ion-textarea label="Comentanos tu situación" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.message" name="message" rows="4"
-                placeholder="Describe tu situación para poder ayudarte mejor...">
-              </ion-textarea>
-
-              <ion-button expand="full" class="submit-btn" type="submit">
-                <b>Enviar mensaje</b>
-                <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
-              </ion-button>
-            </form>
-          </div>
-
-          <!-- Formulario Ya no puedo pagar -->
-          <div *ngIf="selectedSegment === 'no-pago'">
-            <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
-              <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
-                error-text="Favor ingresar un nombre de contacto">
-              </ion-input>
-
-              <ion-input required label="Teléfono" label-placement="floating" fill="outline" type="tel"
-                [(ngModel)]="formData.phone" name="phone" placeholder="Ej: 5551234567"
-                error-text="Favor ingresar un número para contactarlo">
-              </ion-input>
-
-              <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
-                [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
-              </ion-input>
-
-              <ion-textarea label="Comentanos tu situación" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.message" name="message" rows="4"
-                placeholder="Describe tu situación financiera actual...">
-              </ion-textarea>
-
-              <ion-button expand="full" class="submit-btn" type="submit">
-                <b>Enviar mensaje</b>
-                <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
-              </ion-button>
-            </form>
-          </div>
-
-          <!-- Formulario Regularización -->
-          <div *ngIf="selectedSegment === 'regulacion'">
-            <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
-              <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
-                error-text="Favor ingresar un nombre de contacto">
-              </ion-input>
-
-              <ion-input required label="Teléfono" label-placement="floating" fill="outline" type="tel"
-                [(ngModel)]="formData.phone" name="phone" placeholder="Ej: 5551234567"
-                error-text="Favor ingresar un número para contactarlo">
-              </ion-input>
-
-              <ion-input required label="Dirección de la propiedad" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.direccion" name="direccion" placeholder="Calle, número, colonia, ciudad"
-                error-text="Favor ingresar dirección de la propiedad">
-              </ion-input>
-
-              <ion-input required label="¿Cuánto tiempo lleva habitándola?" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.tiempo" name="tiempo" placeholder="Ej: 3 años, 5 meses"
-                error-text="Favor ingresar el tiempo que lleva habitando la propiedad">
-              </ion-input>
-
-              <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
-                [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
-              </ion-input>
-
-              <ion-textarea label="¿Cómo adquirió la propiedad y qué ha hecho para regularizar?" 
-                label-placement="floating" fill="outline" [(ngModel)]="formData.message" name="message" rows="4"
-                placeholder="Describe tu situación...">
-              </ion-textarea>
-
-              <ion-button expand="full" class="submit-btn" type="submit">
-                <b>Enviar mensaje</b>
-                <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
-              </ion-button>
-            </form>
-          </div>
-
-          <!-- Formulario Vender -->
-          <div *ngIf="selectedSegment === 'vender'">
-            <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
-              <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
-                error-text="Favor ingresar un nombre de contacto">
-              </ion-input>
-
-              <ion-input required label="Teléfono" label-placement="floating" fill="outline" type="tel"
-                [(ngModel)]="formData.phone" name="phone" placeholder="Ej: 5551234567"
-                error-text="Favor ingresar un número para contactarlo">
-              </ion-input>
-
-              <ion-input required label="Dirección de la propiedad" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.direccion" name="direccion" placeholder="Calle, número, colonia, ciudad"
-                error-text="Favor ingresar dirección de la propiedad">
-              </ion-input>
-
-              <ion-input required label="¿Cuenta con escrituras liberadas?" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.escrituras" name="escrituras" placeholder="Sí / No / En proceso"
-                error-text="Favor indicar el estado de las escrituras">
-              </ion-input>
-
-              <ion-input required label="¿Cuánto busca obtener por la propiedad?" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.monto" name="monto" placeholder="Ej: $1,500,000 MXN"
-                error-text="Favor ingresar el monto esperado">
-              </ion-input>
-
-              <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
-                [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
-              </ion-input>
-
-              <ion-textarea label="Comentanos tu situación" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.message" name="message" rows="4"
-                placeholder="Describe detalles adicionales de la propiedad...">
-              </ion-textarea>
-
-              <ion-button expand="full" class="submit-btn" type="submit">
-                <b>Enviar mensaje</b>
-                <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
-              </ion-button>
-            </form>
-          </div>
-
-          <!-- Formulario Comprar -->
-          <div *ngIf="selectedSegment === 'comprar'">
-            <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
-              <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
-                error-text="Favor ingresar un nombre de contacto">
-              </ion-input>
-
-              <ion-input required label="Teléfono" label-placement="floating" fill="outline" type="tel"
-                [(ngModel)]="formData.phone" name="phone" placeholder="Ej: 5551234567"
-                error-text="Favor ingresar un número para contactarlo">
-              </ion-input>
-
-              <ion-input required label="Ciudad donde busca propiedad" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.ciudad" name="ciudad" placeholder="Ej: Chihuahua, Juárez, Querétaro"
-                error-text="Favor ingresar la ciudad donde busca">
-              </ion-input>
-
-              <ion-input required label="Presupuesto aproximado" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.presupuesto" name="presupuesto" placeholder="Ej: $1,000,000 MXN"
-                error-text="Favor ingresar su presupuesto">
-              </ion-input>
-
-              <ion-input required label="Tipo de propiedad" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.tipoPropiedad" name="tipoPropiedad" placeholder="Ej: Casa, Departamento, Terreno"
-                error-text="Favor ingresar el tipo de propiedad">
-              </ion-input>
-
-              <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
-                [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
-              </ion-input>
-
-              <ion-textarea label="Comentanos tus necesidades" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.message" name="message" rows="4"
-                placeholder="Describe lo que buscas en una propiedad...">
-              </ion-textarea>
-
-              <ion-button expand="full" class="submit-btn" type="submit">
-                <b>Enviar mensaje</b>
-                <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
-              </ion-button>
-            </form>
-          </div>
+            <ion-button expand="full" class="submit-btn" type="submit">
+              <b>Enviar mensaje</b>
+              <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
+            </ion-button>
+          </form>
         </div>
       </ion-col>
 

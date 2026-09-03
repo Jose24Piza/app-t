@@ -231,33 +231,110 @@ ion-content {
   }
 }
 
+// Propiedades destacadas (Property.isFeatured) — cuadrícula propia, antes
+// del carrusel de ejemplo.
+.destacadas-wrapper {
+  margin: 60px auto 0;
+  padding: 0 20px;
+  max-width: 1200px;
+}
+
+// Título en forma de caja (no texto suelto) para que siempre se vea, con
+// fondo y borde propios en vez de depender solo del color del texto.
+.destacadas-titulo-box {
+  display: table; // se ajusta al contenido y queda centrado con margin auto
+  margin: 0 auto 30px;
+  background: rgba(236, 180, 96, 0.1);
+  border: 1px solid rgba($color-accent-light, 0.4);
+  border-radius: 10px;
+  padding: 12px 32px;
+
+  span {
+    color: $color-accent-light;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    @media (max-width: 768px) {
+      font-size: 1.2rem;
+    }
+  }
+}
+
+.destacadas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.destacada-card {
+  background: rgba(33, 41, 52, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba($color-accent-light, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($color-accent-light, 0.4);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .destacada-img {
+    position: relative;
+    height: 190px;
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(13, 16, 20, 0.6);
+
+    .destacada-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: $color-accent-light;
+      color: $color-text-dark;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .destacada-info {
+    padding: 16px 18px;
+
+    h3 {
+      color: $color-text;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+
+    .destacada-ciudad {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.85rem;
+      margin: 0 0 10px;
+    }
+
+    .destacada-precio {
+      display: block;
+      color: $color-accent-light;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+  }
+}
+
 // Carrusel
 .carousel-wrapper {
   margin: 60px auto;
   padding: 0 20px;
-  
-  .section-title {
-    text-align: center;
-    margin-bottom: 40px;
-    
-    h2 {
-      color: $color-text;
-      font-size: 2rem;
-      margin-bottom: 15px;
-      
-      @media (max-width: 768px) {
-        font-size: 1.5rem;
-      }
-    }
-    
-    .title-border {
-      width: 60px;
-      height: 3px;
-      background: $color-accent-light;
-      margin: 0 auto;
-      border-radius: 2px;
-    }
-  }
 }
 
 .carousel-container {
@@ -290,7 +367,7 @@ ion-content {
   }
 }
 
-.hero-section, .button-container, .stats-section, .carousel-wrapper {
+.hero-section, .button-container, .stats-section, .destacadas-wrapper, .carousel-wrapper {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
@@ -300,6 +377,10 @@ ion-content {
 
 .stats-section {
   animation-delay: 0.4s;
+}
+
+.destacadas-wrapper {
+  animation-delay: 0.5s;
 }
 
 .carousel-wrapper {
@@ -332,6 +413,7 @@ swiper-slide {
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   
   .slide-overlay {
     background: linear-gradient(135deg, rgba(13, 16, 20, 0.85), rgba(33, 41, 52, 0.8));

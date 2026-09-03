@@ -87,7 +87,7 @@ ion-col {
 // ============================================
 .presentacion {
   position: relative;
-  padding: 40px 20px;
+  padding: 10px 10px;
   margin-top: 20px;
   animation: fadeInUp 0.8s ease-out;
 
@@ -135,10 +135,9 @@ ion-col {
 
   .texto {
     color: rgba(255, 255, 255, 0.88);
-    font-size: 1.15rem;
+    font-size: 1.35rem;
     font-weight: 400;
     line-height: 1.85;
-    text-align: justify;
     margin-top: 0;
     padding: 22px 26px;
     background: rgba(33, 41, 52, 0.45);
@@ -187,7 +186,7 @@ ion-col {
   background: linear-gradient(160deg, rgba(33, 41, 52, 0.85) 0%, rgba(17, 20, 26, 0.85) 100%);
   backdrop-filter: blur(10px);
   border-radius: 18px;
-  padding: 26px 22px;
+  padding: 10px 10px;
   margin: 15px 0;
   text-align: center;
   transition: all 0.35s ease;
@@ -228,10 +227,10 @@ ion-col {
 
   // Insignia circular para el icono, en vez del icono suelto
   .i-peque {
-    width: 42px;
-    height: 42px;
+    width: 70px;
+    height: 70px;
     box-sizing: content-box;
-    padding: 20px;
+    padding: 24px;
     margin: 0 auto 22px;
     background: linear-gradient(135deg, rgba($color-accent-light, 0.18), rgba($color-accent-light, 0.04));
     border: 1px solid rgba($color-accent-light, 0.3);
@@ -240,9 +239,9 @@ ion-col {
     transition: transform 0.3s ease, background 0.3s ease;
 
     @include responsive(mobile) {
-      width: 36px;
-      height: 36px;
-      padding: 16px;
+      width: 65px;
+      height: 65px;
+      padding: 20px;
       margin-bottom: 18px;
     }
   }
@@ -297,7 +296,7 @@ ion-col {
 
   .ventajas-text {
     color: rgba(255, 255, 255, 0.75);
-    font-size: 1rem;
+    font-size: 1.25rem;
     line-height: 1.65;
     text-align: center;
     margin-top: 4px;
@@ -382,10 +381,10 @@ ion-col {
     }
 
     .i-peque {
-      width: 40px;
-      height: 40px;
+      width: 70px;
+      height: 70px;
       box-sizing: content-box;
-      padding: 18px;
+      padding: 22px;
       margin-bottom: 20px;
       background: linear-gradient(135deg, rgba($color-accent-light, 0.18), rgba($color-accent-light, 0.04));
       border: 1px solid rgba($color-accent-light, 0.3);
@@ -394,9 +393,9 @@ ion-col {
       transition: transform 0.3s ease;
 
       @include responsive(mobile) {
-        width: 34px;
-        height: 34px;
-        padding: 15px;
+        width: 42px;
+        height: 42px;
+        padding: 18px;
       }
     }
 

@@ -166,9 +166,9 @@ ion-row {
   .i-peque,
   .servicios-icon {
     box-sizing: content-box;
-    width: 42px;
-    height: 42px;
-    padding: 20px;
+    width: 70px;
+    height: 70px;
+    padding: 24px;
     margin: 0 auto 22px;
     background: linear-gradient(135deg, rgba($color-accent-light, 0.18), rgba($color-accent-light, 0.04));
     border: 1px solid rgba($color-accent-light, 0.3);
@@ -176,9 +176,9 @@ ion-row {
     transition: transform 0.3s ease, background 0.3s ease;
 
     @media (max-width: 768px) {
-      width: 36px;
-      height: 36px;
-      padding: 16px;
+      width: 65px;
+      height: 65px;
+      padding: 20px;
       margin-bottom: 18px;
     }
   }
@@ -194,13 +194,13 @@ ion-row {
   }
 
   .servicios-icon {
-    font-size: 42px;
-    line-height: 42px;
+    font-size: 56px;
+    line-height: 56px;
     color: #fff;
 
     @media (max-width: 768px) {
-      font-size: 36px;
-      line-height: 36px;
+      font-size: 46px;
+      line-height: 46px;
     }
   }
 
@@ -219,13 +219,12 @@ ion-row {
 
   h6 {
     color: rgba(255, 255, 255, 0.75);
-    font-size: 1rem;
+    font-size: 1.15rem;
     line-height: 1.65;
     margin-top: 4px;
-    text-align: center;
 
     @media (max-width: 768px) {
-      font-size: 0.95rem;
+      font-size: 1.05rem;
     }
   }
 
@@ -252,15 +251,63 @@ ion-row {
 
 // Estilo especial para la última tarjeta (que ocupa toda la fila):
 // mismo layout centrado (icono arriba, título debajo) que las otras tres,
-// solo un poco más ancha por dentro para el párrafo largo.
-// Nota: antes era "ion-col[size='12'] { &.ventajas {...} }", que compilaba a
-// "ion-col[size='12'].ventajas" — un selector que nunca podía coincidir, porque
-// .ventajas es un <div> DENTRO del ion-col, no el propio ion-col. Nunca se aplicaba.
-ion-col[size="12"] {
-  .ventajas {
+// pero con el texto notablemente más grande y usando casi todo el ancho de
+// la tarjeta, para que no se vea vacía a los lados como con las otras 3.
+// Nota: antes se intentaba seleccionar con "ion-col[size='12'] .ventajas h6",
+// pero TODOS los ion-col tienen el atributo HTML size="12" (size-md="4" es
+// aparte, solo aplica desde pantallas medianas) — ese selector hacía match
+// con las 4 tarjetas, no solo con esta. Por eso ahora usa una clase propia
+// (.ventajas-full) puesta directamente en el HTML de esta tarjeta.
+// Tarjeta "Especializados en" — el <div class="ventajas"> de este item es un
+// flex-column centrado (definido arriba, compartido con las otras 3 tarjetas);
+// esta regla hace que el grid de 3 sub-temas ocupe todo su ancho en vez de
+// encogerse al contenido (que es lo que haría un hijo normal de un flex
+// container con align-items: center).
+.ventajas-full {
+  .especializacion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 40px;
+    row-gap: 28px;
+    width: 100%;
+    margin: 6px 0 10px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      row-gap: 30px;
+    }
+  }
+
+  .especializacion-item {
+    position: relative;
+    text-align: left;
+
+    // Divisor vertical entre columnas (solo en escritorio, no tras la última)
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: -20px;
+      width: 1px;
+      background: rgba($color-accent-light, 0.18);
+
+      @media (max-width: 900px) {
+        display: none;
+      }
+    }
+
+    h4 {
+      text-align: left;
+    }
+
+    // Un poco más chico que el 1.4rem general de esta tarjeta: en 3 columnas
+    // angostas se lee mejor, pero sigue siendo más grande que las otras 3
+    // tarjetas de servicios (1.15rem).
     h6 {
-      max-width: 700px;
-      text-align: justify;
+      text-align: left;
+      font-size: 1.2rem;
+      max-width: none;
     }
   }
 }
@@ -351,7 +398,7 @@ ion-col[size="12"] {
   }
 
   .ventajas {
-    padding: 25px 20px;
+    padding: 5px 5px;
 
     h4 {
       font-size: 1.55rem;  /* Tamaño intermedio para tablet */
@@ -370,15 +417,15 @@ ion-col[size="12"] {
   }
 
   .ventajas {
-    padding: 20px 15px;
+    padding: 10px 10px;
     margin: 10px 0;
 
     h4 {
-      font-size: 1.45rem;
+      font-size: 1.65rem;
     }
 
     h6 {
-      font-size: 1.05rem;
+      font-size: 1.35rem;
     }
   }
 }

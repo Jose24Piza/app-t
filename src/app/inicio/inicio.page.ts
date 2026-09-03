@@ -1,6 +1,9 @@
-import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
-import { Router } from '@angular/router'; 
+import { Component, OnInit, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Title } from '@angular/platform-browser';
+import { ServicioBackendService } from '../servicio-backend.service';
+import { formatearPrecio } from '../utils/precio.util';
+import { cityLabel, imagenPortada } from '../utils/propiedad-labels.util';
 
 // ✅ Importar Swiper
 import Swiper from 'swiper';
@@ -12,15 +15,24 @@ register();
   templateUrl: './inicio.page.html',
   styleUrls: ['./inicio.page.scss'],
 })
-export class InicioPage implements AfterViewInit {
+export class InicioPage implements OnInit, AfterViewInit {
   @ViewChild('swiper') swiperRef!: ElementRef;
   swiper!: Swiper;
+
+  formatearPrecio = formatearPrecio;
+  cityLabel = cityLabel;
+  imagenPortada = imagenPortada;
 
   currentSlideIndex: number = 0;
   showProductos: boolean = false;
   showServicios: boolean = false;
 
-  // ✅ Datos del carrusel
+  // Propiedades marcadas como "Destacar en el sitio público" (Property.isFeatured),
+  // se muestran en su propia cuadrícula debajo de los botones de navegación,
+  // antes del carrusel de ejemplo (que se deja tal cual, con sus datos de prueba).
+  propiedadesDestacadas: any[] = [];
+
+  // ✅ Datos de ejemplo del carrusel (sección aparte, sin tocar)
   slidesData = [
     {
       image: 'https://picsum.photos/1200/500?random=1',
@@ -75,14 +87,37 @@ export class InicioPage implements AfterViewInit {
     },
   };
 
-  constructor(private router: Router, private titleService: Title) { }
+  constructor(
+    private router: Router,
+    private titleService: Title,
+    private servicioBackendService: ServicioBackendService,
+  ) { }
 
   ngOnInit() {
     this.titleService.setTitle('Triomphe Bienes Raices');
+    this.obtenerPropiedadesDestacadas();
   }
 
   ngAfterViewInit() {
-    this.swiper = this.swiperRef.nativeElement.swiper;
+    this.swiper = this.swiperRef?.nativeElement?.swiper;
+  }
+
+  obtenerPropiedadesDestacadas() {
+    // Lectura pública (sin token): el backend ya filtra status="disponible"
+    // para visitantes no logueados. isFeatured se filtra aquí porque el
+    // backend no expone ese parámetro de consulta.
+    this.servicioBackendService.obtenerPropiedades().subscribe(
+      data => {
+        this.propiedadesDestacadas = (data || []).filter(p => !!p.isFeatured);
+      },
+      error => {
+        console.error('Error al obtener las propiedades destacadas:', error);
+      }
+    );
+  }
+
+  verPropiedad(clave: string) {
+    this.router.navigate(['/propiedad', clave]);
   }
 
   // ✅ Métodos de navegación

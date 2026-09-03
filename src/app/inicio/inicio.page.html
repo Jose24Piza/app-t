@@ -72,46 +72,41 @@
     </div>
   </div>
 
-  <!-- Sección de estadísticas -->
-  <div class="stats-section">
-    <ion-grid fixed>
-      <ion-row>
-        <ion-col size="12" size-md="4">
-          <div class="stat-card">
-            <div class="stat-number">150+</div>
-            <div class="stat-label">Propiedades</div>
-          </div>
-        </ion-col>
-        <ion-col size="12" size-md="4">
-          <div class="stat-card">
-            <div class="stat-number">Mexico</div>
-            <div class="stat-label">Inventario en</div>
-          </div>
-        </ion-col>
-        <ion-col size="12" size-md="4">
-          <div class="stat-card">
-            <div class="stat-number">28+</div>
-            <div class="stat-label">Años de experiencia</div>
-          </div>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  </div>
-
-  <!-- ✅ Carrusel con Swiper -->
-  <div class="carousel-wrapper">
-    <div class="section-title">
-      <h2>Propuestas destacadas</h2>
-      <div class="title-border"></div>
+  <!-- Propiedades destacadas (Property.isFeatured, "Destacar en el sitio
+       público" en agregar/editar) — sección propia, va ANTES del carrusel de
+       ejemplo. Si no hay ninguna marcada, la sección no se muestra. -->
+  <div class="destacadas-wrapper" *ngIf="propiedadesDestacadas.length">
+    <div class="destacadas-titulo-box">
+      <span>Propiedades destacadas</span>
     </div>
 
+    <div class="destacadas-grid">
+      <div class="destacada-card" *ngFor="let propiedad of propiedadesDestacadas"
+        (click)="verPropiedad(propiedad.code)">
+        <div class="destacada-img"
+          [style.backgroundImage]="'url(' + (imagenPortada(propiedad.images) || 'assets/imagenes/Logo.png') + ')'">
+          <span class="destacada-badge">Destacada</span>
+        </div>
+        <div class="destacada-info">
+          <h3>{{ propiedad.title }}</h3>
+          <p class="destacada-ciudad">{{ cityLabel(propiedad.city) }}</p>
+          <span class="destacada-precio">${{ formatearPrecio(propiedad.price) }} MXN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Carrusel con Swiper (sección de ejemplo, sin cambios). Ya no lleva su
+       propio título — quedaba duplicado justo debajo del de "Propiedades
+       destacadas" de arriba. -->
+  <div class="carousel-wrapper">
     <div class="carousel-container">
-      <swiper-container 
-        #swiper 
-        (swiper)="slideChanged()" 
+      <swiper-container
+        #swiper
+        (swiper)="slideChanged()"
         [config]="swiperConfig"
         init="true">
-        
+
         <swiper-slide *ngFor="let slide of slidesData; let i = index">
           <div class="slide-card" [style.backgroundImage]="'url(' + slide.image + ')'">
             <div class="slide-overlay">
@@ -128,9 +123,9 @@
 
       <!-- Indicadores personalizados -->
       <div class="custom-indicators">
-        <span 
-          *ngFor="let slide of slidesData; let i = index" 
-          class="indicator-dot" 
+        <span
+          *ngFor="let slide of slidesData; let i = index"
+          class="indicator-dot"
           [class.active]="i === currentSlideIndex"
           (click)="goToSlide(i)">
         </span>

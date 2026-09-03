@@ -4,14 +4,9 @@
 
 // Variables de color
 $color-primary: #0D1014;
-$color-secondary: #212934;
 $color-accent: #D2A057;
 $color-accent-light: #ecb460;
 $color-text: #fff;
-$color-text-dark: #212934;
-$color-success: #25D366;
-$color-info: #2196F3;
-$color-warning: #FF9800;
 
 ion-content {
   --background: none;
@@ -43,7 +38,7 @@ ion-content {
 
 ion-toolbar {
   --background: rgba(13, 16, 20, 0.95);
-  --border-color: $color-accent-light;
+  --border-color: #fff;
   --border-width: 0 0 1px 0;
   --border-style: solid;
 }
@@ -66,13 +61,13 @@ ion-header[collapse="condense"] {
 ion-select{
   color: rgba(255, 255, 255, 0.5);
 }
-
 // Searchbar (mismo estilo que administrar.page.scss)
 .search-toolbar {
   --background: rgba(13, 16, 20, 0.95);
-  --border-color: rgba(236, 180, 96, 0.1);
-  --border-width: 0 0 1px 0;
-  --border-style: solid;
+  // Sin línea/borde debajo de esta toolbar — --border-width: 0 la anula de
+  // forma garantizada, sin depender de --border-style/--border-color.
+  --border-width: 0;
+  --border-style: none;
   padding: 0 10px;
 }
 
@@ -607,19 +602,5 @@ ion-select{
         }
       }
     }
-  }
-}
-
-// Loading state (opcional)
-.loading-state {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 300px;
-  
-  ion-spinner {
-    width: 50px;
-    height: 50px;
-    color: $color-accent-light;
   }
 }

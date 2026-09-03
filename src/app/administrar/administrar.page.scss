@@ -1,13 +1,8 @@
-// Variables de color - CORREGIDAS
+// Variables de color
 $color-primary: #0D1014;
-$color-secondary: #212934;
 $color-accent: #D2A057;
 $color-accent-light: #ecb460;
 $color-text: #ffffff;
-$color-success: #28a745;
-$color-danger: #dc3545;
-$color-warning: #ffc107;
-$color-info: #17a2b8;
 
 ion-content {
   --background: none;
@@ -29,7 +24,7 @@ ion-content {
 // Header
 .header-toolbar {
   --background: rgba(13, 16, 20, 0.95);
-  --border-color: #ffffff;
+  --border-color: #{$color-accent-light};
   --border-width: 0 0 1px 0;
   --border-style: solid;
   
@@ -58,6 +53,9 @@ ion-content {
 // Searchbar
 .search-toolbar {
   --background: rgba(13, 16, 20, 0.95);
+  // Sin línea/borde debajo de esta toolbar — --border-width: 0 la anula de
+  // forma garantizada, sin depender solo de --border-style.
+  --border-width: 0;
   --border-style: none;
   padding: 0 10px;
 }
@@ -103,7 +101,9 @@ ion-content {
     font-size: 1.5rem;
   }
 }
-
+ion-select{
+  color: rgba(255, 255, 255, 0.5);
+}
 // Panel de filtros — ya no es un overlay "position: fixed" desde el borde
 // superior (tapaba el header y la barra de búsqueda); ahora vive en el flujo
 // normal del contenido, justo debajo del header, y se despliega empujando la

@@ -112,44 +112,6 @@ ion-header[collapse="condense"] {
   }
 }
 
-// Custom Segment
-.custom-segment {
-  background: rgba(13, 16, 20, 0.5);
-  border-radius: 12px;
-  padding: 5px;
-  margin-bottom: 30px;
-  
-  ion-segment-button {
-    --color: #fff;
-    --color-checked: #ecb460;
-    --indicator-color: #ecb460;
-    --indicator-height: 3px;
-    --border-radius: 8px;
-    min-height: 50px;
-    
-    ion-icon {
-      font-size: 1.2rem;
-      margin-right: 8px;
-    }
-    
-    ion-label {
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-    
-    @media (max-width: 768px) {
-      ion-icon {
-        font-size: 1rem;
-        margin-right: 4px;
-      }
-      
-      ion-label {
-        font-size: 0.7rem;
-      }
-    }
-  }
-}
-
 // Contact Form (formato compartido, ver src/theme/_form-controls.scss)
 .contact-form {
   ion-input, ion-textarea {
@@ -375,12 +337,3 @@ ion-header[collapse="condense"] {
   }
 }
 
-@media (min-width: 769px) and (max-width: 1023px) {
-  .custom-segment {
-    ion-segment-button {
-      ion-label {
-        font-size: 0.75rem;
-      }
-    }
-  }
-}
