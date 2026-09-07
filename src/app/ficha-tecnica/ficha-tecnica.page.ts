@@ -67,7 +67,25 @@ export class FichaTecnicaPage implements OnInit {
       await new Promise(resolve => setTimeout(resolve, 100));
       
       const data = this.content.nativeElement;
-      
+
+      // El cálculo de abajo asume que el ancho capturado (canvas.width)
+      // corresponde a 210mm (imgWidth). En celular, .pdf-container mide
+      // solo ~344px real (el ancho de la pantalla) en vez de los ~794px que
+      // ocupa en PC (794px ≈ 210mm a 96dpi) — con ese ancho más chico la
+      // misma fórmula "estira" el alto resultante de forma desproporcionada
+      // (185.mm en vez de ~297mm), por eso salían 2 hojas. Se soluciona
+      // forzando el ancho real del contenedor a los 794px de escritorio
+      // antes de capturar, sin importar el dispositivo — no basta con
+      // "width" porque .pdf-container es hijo de un flex (.content-wrapper)
+      // que lo encoge de vuelta; hace falta también flex-shrink: 0.
+      const anchoOriginal = data.style.width;
+      const maxAnchoOriginal = data.style.maxWidth;
+      const flexShrinkOriginal = data.style.flexShrink;
+      data.style.width = '794px';
+      data.style.maxWidth = '794px';
+      data.style.flexShrink = '0';
+      await new Promise(resolve => setTimeout(resolve, 50));
+
       // Configuración optimizada de html2canvas
       const canvas = await html2canvas(data, {
         scale: 3, // Escala equilibrada entre calidad y rendimiento
@@ -80,50 +98,31 @@ export class FichaTecnicaPage implements OnInit {
         }
       });
 
-      // Restaurar elementos ocultos
+      // Restaurar el ancho forzado y los elementos ocultos
+      data.style.width = anchoOriginal;
+      data.style.maxWidth = maxAnchoOriginal;
+      data.style.flexShrink = flexShrinkOriginal;
       this.showElements();
 
-      const imgWidth = 210; // Ancho de la página A4 en mm
+      const imgWidth = 210; // Ancho de la página A4 en mm (= los 794px forzados arriba)
       const imgHeight = canvas.height * imgWidth / canvas.width;
 
       // Convertir la imagen a base64
       const contentDataURL = canvas.toDataURL('image/png', 1.0);
       const nombreArchivo = `Ficha_Tecnica_${this.clave}.pdf`;
 
-      // Desde computadora (pantalla ancha) todo debe caber en una sola hoja,
-      // sin importar qué tan largo salga el contenido: se genera una página
-      // de tamaño personalizado (ancho A4, alto = el del contenido) en vez
-      // de la A4 estándar. En celular/pantallas chicas no importa que queden
-      // 2 hojas, así que ahí se deja el corte automático de siempre.
-      if (window.innerWidth >= 768) {
-        const pdf = new jsPDF({
-          orientation: 'portrait',
-          unit: 'mm',
-          format: [imgWidth, imgHeight],
-        });
-        pdf.addImage(contentDataURL, 'PNG', 0, 0, imgWidth, imgHeight);
-        pdf.save(nombreArchivo);
-      } else {
-        const pageHeight = 450; // Alto de "página" usado para cortar el contenido largo
-        let heightLeft = imgHeight;
-        let position = 0;
-
-        const pdf = new jsPDF('p', 'mm', 'a4');
-
-        // Añadir la primera página
-        pdf.addImage(contentDataURL, 'PNG', 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
-
-        // Añadir páginas adicionales si el contenido es muy largo
-        while (heightLeft >= 0) {
-          position = heightLeft - imgHeight;
-          pdf.addPage();
-          pdf.addImage(contentDataURL, 'PNG', 0, position, imgWidth, imgHeight);
-          heightLeft -= pageHeight;
-        }
-
-        pdf.save(nombreArchivo);
-      }
+      // Todo el contenido debe caber en una sola hoja, sin importar qué tan
+      // largo salga ni desde qué dispositivo se descargue (computadora o
+      // celular): se genera una página de tamaño personalizado (ancho A4,
+      // alto = el del contenido) en vez de la A4 estándar con corte por
+      // páginas.
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: [imgWidth, imgHeight],
+      });
+      pdf.addImage(contentDataURL, 'PNG', 0, 0, imgWidth, imgHeight);
+      pdf.save(nombreArchivo);
       
     } catch (error) {
       console.error('Error al generar el PDF:', error);
