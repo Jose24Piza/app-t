@@ -74,7 +74,7 @@
             interface="popover"
             placeholder="Todos los tipos"
             class="filter-select">
-            <ion-select-option value="">Todos los tipos</ion-select-option>
+            <ion-select-option value="">Tipo de Propiedad</ion-select-option>
             <ion-select-option *ngFor="let tipo of tiposDisponibles" [value]="tipo.value">
               {{ tipo.label }}
             </ion-select-option>
@@ -90,7 +90,7 @@
             interface="popover"
             placeholder="Todas las categorías"
             class="filter-select">
-            <ion-select-option value="">Todas las categorías</ion-select-option>
+            <ion-select-option value="">Tipo de compra</ion-select-option>
             <ion-select-option *ngFor="let categoria of categoriasDisponibles" [value]="categoria.value">
               {{ categoria.label }}
             </ion-select-option>
@@ -121,7 +121,7 @@
           </ion-input>
         </ion-col>
 
-        <ion-col size="4" size-md="4">
+        <ion-col size="12" size-md="4">
           <ion-select
             fill="outline"
             id="recamaras"
@@ -130,14 +130,14 @@
             interface="popover"
             placeholder="Recámaras"
             class="filter-select">
-            <ion-select-option [value]="null">Cualquier cantidad</ion-select-option>
+            <ion-select-option [value]="null">Numero de recamaras</ion-select-option>
             <ion-select-option *ngFor="let n of recamarasDisponibles" [value]="n">
               {{ n }}+ recámaras
             </ion-select-option>
           </ion-select>
         </ion-col>
 
-        <ion-col size="8" size-md="4">
+        <ion-col size="12" size-md="4">
           <ion-select
             fill="outline"
             id="banos"
@@ -146,7 +146,7 @@
             interface="popover"
             placeholder="Baños"
             class="filter-select">
-            <ion-select-option [value]="null">Cualquier cantidad</ion-select-option>
+            <ion-select-option [value]="null">Numero de baños</ion-select-option>
             <ion-select-option *ngFor="let n of banosDisponibles" [value]="n">
               {{ n }}+ baños
             </ion-select-option>
