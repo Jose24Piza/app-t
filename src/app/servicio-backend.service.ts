@@ -77,4 +77,13 @@ private getHeaders() {
   reordenarImagenes(clave: string, imageIds: number[]): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/${clave}/images/reorder`, { imageIds }, { headers: this.getHeaders() });
   }
+
+  // ============================================================
+  // LEADS — guarda los contactos del sitio en la tabla "leads" compartida
+  // con el CRM (otro proyecto conectado a la misma base de datos). Pública,
+  // igual que el envío por WhatsApp que ya existía.
+  // ============================================================
+  crearLead(datos: any): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}/api/leads`, datos);
+  }
 }

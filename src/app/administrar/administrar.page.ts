@@ -38,6 +38,7 @@ export class AdministrarPage implements OnInit {
   ciudadSeleccionada: string = '';
   tipoSeleccionado: string = '';
   categoriaSeleccionada: string = '';
+  businessLineSeleccionada: string = 'remate'; // "Remates" es el default del segmento de arriba
   estatusSeleccionado: string = '';
   precioMin: number | null = null;
   precioMax: number | null = null;
@@ -116,6 +117,7 @@ export class AdministrarPage implements OnInit {
       if (this.ciudadSeleccionada && propiedad.city !== this.ciudadSeleccionada) return false;
       if (this.tipoSeleccionado && propiedad.type !== this.tipoSeleccionado) return false;
       if (this.categoriaSeleccionada && propiedad.category !== this.categoriaSeleccionada) return false;
+      if (this.businessLineSeleccionada && propiedad.businessLine !== this.businessLineSeleccionada) return false;
       if (this.estatusSeleccionado && propiedad.status !== this.estatusSeleccionado) return false;
 
       const precio = Number(limpiarPrecio(propiedad.price));
@@ -142,6 +144,7 @@ export class AdministrarPage implements OnInit {
     this.ciudadSeleccionada = '';
     this.tipoSeleccionado = '';
     this.categoriaSeleccionada = '';
+    this.businessLineSeleccionada = '';
     this.estatusSeleccionado = '';
     this.precioMin = null;
     this.precioMax = null;

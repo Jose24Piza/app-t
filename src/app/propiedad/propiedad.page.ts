@@ -1,10 +1,12 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ToastController } from '@ionic/angular';
 import { ServicioBackendService } from '../servicio-backend.service';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { formatearPrecio } from '../utils/precio.util';
 import { cityLabel, typeLabel, categoryLabel, acquisitionStageLabel } from '../utils/propiedad-labels.util';
+import { abrirWhatsApp } from '../utils/whatsapp.util';
 
 @Component({
   selector: 'app-propiedad',
@@ -31,8 +33,8 @@ export class PropiedadPage implements OnInit {
     email: '',
     message: ''
   };
-  
-  private readonly phoneNumber = '526144779231'; // Reemplaza con el número de WhatsApp real
+
+  guardando: boolean = false;
 
   // ✅ Variables para el modal de imágenes
   showImageModal: boolean = false;
@@ -43,7 +45,8 @@ export class PropiedadPage implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private servicioBackendService: ServicioBackendService
+    private servicioBackendService: ServicioBackendService,
+    private toastController: ToastController,
   ) { }
 
   ngOnInit() {
@@ -107,32 +110,55 @@ export class PropiedadPage implements OnInit {
     });
   }
 
-  sendWhatsAppMessage() {
-    // Obtener los valores del formulario
+  // Botón "Enviar mensaje": guarda el contacto en la BD (tabla "leads",
+  // compartida con el CRM).
+  enviarMensaje() {
     const { clave, name, phone, email, message } = this.formData;
 
-    // Validar campos requeridos
     if (!name || !phone) {
-      // Puedes mostrar un toast o alerta aquí
       console.warn('Nombre y teléfono son requeridos');
       return;
     }
 
-    // Crear el mensaje en el formato adecuado para WhatsApp
-    const whatsappMessage = `*Nuevo contacto desde la app*\n\n` +
-                           `*Clave de la propiedad:* ${clave || 'No especificada'}\n` +
-                           `*Nombre:* ${name}\n` +
-                           `*Teléfono:* ${phone}\n` +
-                           `*Email:* ${email || 'No especificado'}\n` +
-                           `*Mensaje:* ${message || 'Sin mensaje adicional'}`;
+    this.guardando = true;
+    this.servicioBackendService.crearLead({
+      name,
+      phone,
+      email,
+      message: `Propiedad ${clave || 'no especificada'}.\n${message || ''}`,
+      type: 'informacion',
+    }).subscribe(
+      () => {
+        this.guardando = false;
+        this.presentToast('Mensaje enviado, en breve te contactaremos.', 'success');
+      },
+      (error) => {
+        this.guardando = false;
+        console.error('Error al guardar el contacto en la base de datos:', error);
+        this.presentToast('No se pudo enviar el mensaje. Intenta de nuevo.', 'danger');
+      }
+    );
+  }
 
-    // Codificar el mensaje para URL
-    const encodedMessage = encodeURIComponent(whatsappMessage);
+  async presentToast(message: string, color: string = 'primary') {
+    const toast = await this.toastController.create({
+      message,
+      duration: 3000,
+      color,
+      position: 'bottom',
+      buttons: [{ text: 'Cerrar', role: 'cancel' }],
+    });
+    toast.present();
+  }
 
-    // Crear la URL de WhatsApp
-    const whatsappURL = `https://wa.me/${this.phoneNumber}?text=${encodedMessage}`;
-
-    // Abrir WhatsApp en una nueva ventana
-    window.open(whatsappURL, '_blank');
+  // Botón flotante de WhatsApp — contacto rápido, independiente del
+  // formulario. Ya conocemos la propiedad que se está viendo, así que el
+  // mensaje la menciona directamente.
+  contactarPorWhatsApp() {
+    const clave = this.propiedad?.code;
+    const mensaje = clave
+      ? `Hola, me gustaría obtener información sobre la propiedad ${clave}.`
+      : 'Hola, me gustaría obtener más información.';
+    abrirWhatsApp(mensaje);
   }
 }

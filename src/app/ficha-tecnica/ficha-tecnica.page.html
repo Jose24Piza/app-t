@@ -140,15 +140,14 @@
               sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
             </p>
 
-            <p *ngIf="propiedad.category === 'compra_venta_credito' || propiedad.category === 'compra_venta_contado'">
+            <p *ngIf="propiedad.category === 'compra_venta'">
               La compraventa es el contrato mediante el cual una persona (el vendedor o propietario)
               se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
               a cambio del pago de un precio cierto en dinero.
             </p>
 
-            <p *ngIf="propiedad.businessLine === 'infonavit'">
-              Compra que actualmente está financiada a través de un préstamo
-              hipotecario del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (INFONAVIT).
+            <p *ngIf="propiedad.businessLine === 'credito'">
+              Esta propiedad se puede adquirir mediante crédito hipotecario.
             </p>
           </div>
           <h3 class="subtitulo">Notas</h3>

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ToastController } from '@ionic/angular';
 import { ServicioBackendService } from '../servicio-backend.service';
 import { formatearPrecio, limpiarPrecio } from '../utils/precio.util';
 import {
@@ -38,6 +39,7 @@ export class CatalogoPage implements OnInit {
   ciudadSeleccionada: string = '';
   tipoSeleccionado: string = '';
   categoriaSeleccionada: string = '';
+  businessLineSeleccionada: string = 'remate'; // "Remates" es el default del segmento de arriba
   precioMin: number | null = null;
   precioMax: number | null = null;
   recamarasMin: number | null = null;
@@ -56,9 +58,12 @@ export class CatalogoPage implements OnInit {
     message: ''
   };
 
+  guardando: boolean = false;
+
   constructor(
     private router: Router,
     private servicioBackendService: ServicioBackendService,
+    private toastController: ToastController,
   ) { }
 
   ngOnInit() {
@@ -103,40 +108,45 @@ export class CatalogoPage implements OnInit {
     return true;
   }
 
-  buildWhatsAppMessage(): string {
-    let message = `*Nuevo contacto de Triomphe - Catálogo*\n\n`;
-    message += `*Clave de la propiedad:* ${this.formData.clave}\n`;
-
-    if (this.propiedadSeleccionada) {
-      message += `*Ubicación:* ${this.propiedadSeleccionada.colonia}, ${cityLabel(this.propiedadSeleccionada.city)}\n`;
-    }
-
-    message += `*Nombre:* ${this.formData.name}\n`;
-    message += `*Teléfono:* ${this.formData.phone}\n`;
-
-    if (this.formData.email) {
-      message += `*Correo:* ${this.formData.email}\n`;
-    }
-
-    if (this.formData.message) {
-      message += `\n*Mensaje:*\n${this.formData.message}\n`;
-    }
-
-    message += `\n---\nEnviado desde el catálogo de la página web de Triomphe`;
-
-    return message;
-  }
-
-  sendWhatsAppMessage() {
+  // Botón "Enviar mensaje": guarda el contacto en la BD (tabla "leads",
+  // compartida con el CRM).
+  enviarMensaje() {
     if (!this.validateForm()) return;
 
-    const message = this.buildWhatsAppMessage();
-    const encodedMessage = encodeURIComponent(message);
-    const phoneNumber = '521234567890'; // Reemplazar con número real
+    const detalle = this.propiedadSeleccionada
+      ? `Propiedad ${this.formData.clave} — ${this.propiedadSeleccionada.colonia || ''}, ${cityLabel(this.propiedadSeleccionada.city)}.\n${this.formData.message || ''}`
+      : this.formData.message;
 
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+    this.guardando = true;
+    this.servicioBackendService.crearLead({
+      name: this.formData.name,
+      phone: this.formData.phone,
+      email: this.formData.email,
+      message: detalle,
+      type: 'informacion',
+    }).subscribe(
+      () => {
+        this.guardando = false;
+        this.presentToast('Mensaje enviado, en breve te contactaremos.', 'success');
+        this.cerrarFormulario();
+      },
+      (error) => {
+        this.guardando = false;
+        console.error('Error al guardar el contacto en la base de datos:', error);
+        this.presentToast('No se pudo enviar el mensaje. Intenta de nuevo.', 'danger');
+      }
+    );
+  }
 
-    this.cerrarFormulario();
+  async presentToast(message: string, color: string = 'primary') {
+    const toast = await this.toastController.create({
+      message,
+      duration: 3000,
+      color,
+      position: 'bottom',
+      buttons: [{ text: 'Cerrar', role: 'cancel' }],
+    });
+    toast.present();
   }
 
   obtenerPropiedades() {
@@ -164,6 +174,7 @@ export class CatalogoPage implements OnInit {
       if (this.ciudadSeleccionada && p.city !== this.ciudadSeleccionada) return false;
       if (this.tipoSeleccionado && p.type !== this.tipoSeleccionado) return false;
       if (this.categoriaSeleccionada && p.category !== this.categoriaSeleccionada) return false;
+      if (this.businessLineSeleccionada && p.businessLine !== this.businessLineSeleccionada) return false;
 
       const precio = Number(limpiarPrecio(p.price));
       if (this.precioMin != null && (!isFinite(precio) || precio < this.precioMin)) return false;
@@ -188,6 +199,7 @@ export class CatalogoPage implements OnInit {
     this.ciudadSeleccionada = '';
     this.tipoSeleccionado = '';
     this.categoriaSeleccionada = '';
+    this.businessLineSeleccionada = '';
     this.precioMin = null;
     this.precioMax = null;
     this.recamarasMin = null;

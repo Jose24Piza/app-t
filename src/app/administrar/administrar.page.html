@@ -18,14 +18,38 @@
 
   <!-- Barra de búsqueda -->
   <ion-toolbar class="search-toolbar">
-    <ion-searchbar 
-      [(ngModel)]="bscador" 
-      (ionInput)="buscarPropiedades()" 
-      debounce="300" 
+    <ion-searchbar
+      [(ngModel)]="bscador"
+      (ionInput)="buscarPropiedades()"
+      debounce="300"
       showClearButton="true"
       placeholder="Buscar por título, ciudad, colonia o clave"
       class="custom-searchbar">
     </ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Filtro rápido por línea de negocio (Property.businessLine) -->
+  <ion-toolbar class="segment-toolbar">
+    <ion-segment [(ngModel)]="businessLineSeleccionada" (ionChange)="onFiltroChange()" scrollable class="custom-segment">
+      <ion-segment-button value="">
+        <ion-label>Todas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="remate">
+        <ion-label>Remates</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="credito">
+        <ion-label>Crédito</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="renta">
+        <ion-label>Renta</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="contado">
+        <ion-label>Contado</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="inversion">
+        <ion-label>Inversiones</ion-label>
+      </ion-segment-button>
+    </ion-segment>
   </ion-toolbar>
 </ion-header>
 
@@ -93,9 +117,9 @@
             [(ngModel)]="categoriaSeleccionada"
             (ionChange)="onFiltroChange()"
             interface="popover"
-            placeholder="Todas las categorías"
+            placeholder="Categoría"
             class="filter-select">
-            <ion-select-option value="">Tipo de compra</ion-select-option>
+            <ion-select-option value="">Categoría</ion-select-option>
             <ion-select-option *ngFor="let categoria of categoriasDisponibles" [value]="categoria.value">
               {{ categoria.label }}
             </ion-select-option>

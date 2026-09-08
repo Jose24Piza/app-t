@@ -100,15 +100,14 @@
                   sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
                 </p>
 
-                <p *ngIf="propiedad.category === 'compra_venta_credito' || propiedad.category === 'compra_venta_contado'" class="description-text">
+                <p *ngIf="propiedad.category === 'compra_venta'" class="description-text">
                   La compraventa es el contrato mediante el cual una persona (el vendedor o propietario)
                   se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
                   a cambio del pago de un precio cierto en dinero.
                 </p>
 
-                <p *ngIf="propiedad.businessLine === 'infonavit'" class="description-text">
-                  Compra que actualmente está financiada a través de un préstamo
-                  hipotecario del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (INFONAVIT).
+                <p *ngIf="propiedad.businessLine === 'credito'" class="description-text">
+                  Esta propiedad se puede adquirir mediante crédito hipotecario.
                 </p>
 
                 <p class="description-text" *ngIf="propiedad?.description">{{ propiedad.description }}</p>
@@ -182,7 +181,7 @@
             </h2>
             <p class="form-subtitle">¿Te interesa esta propiedad? Déjanos tus datos y te contactaremos</p>
 
-            <form (ngSubmit)="sendWhatsAppMessage()">
+            <form (ngSubmit)="enviarMensaje()">
               <div class="form-logo">
                 <img src="../../assets/imagenes/Logo.png" alt="Triomphe" class="logo-img">
               </div>
@@ -247,9 +246,9 @@
                 class="custom-textarea"
               ></ion-textarea>
 
-              <ion-button expand="block" class="submit-btn" type="submit">
+              <ion-button expand="block" class="submit-btn" type="submit" [disabled]="guardando">
                 <b>Enviar mensaje</b>
-                <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
+                <ion-icon slot="end" name="send-outline"></ion-icon>
               </ion-button>
 
               <p class="form-footer">Te responderemos a la brevedad posible</p>
@@ -269,4 +268,11 @@
       <img [src]="selectedImage" alt="Imagen ampliada" class="modal-image">
     </div>
   </div>
+
+  <!-- Botón flotante de WhatsApp — contacto rápido, independiente del formulario -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="whatsapp-fab">
+    <ion-fab-button (click)="contactarPorWhatsApp()">
+      <ion-icon name="logo-whatsapp"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

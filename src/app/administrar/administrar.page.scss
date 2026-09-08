@@ -85,6 +85,29 @@ ion-content {
   }
 }
 
+// Filtro rápido por categoría (debajo de la barra de búsqueda)
+.segment-toolbar {
+  --background: rgba(13, 16, 20, 0.95);
+  --border-width: 0;
+  padding: 0 10px 10px;
+}
+
+.custom-segment {
+  --background: rgba(33, 41, 52, 0.6);
+  border-radius: 10px;
+
+  ion-segment-button {
+    --color: rgba(255, 255, 255, 0.6);
+    --color-checked: #{$color-primary};
+    --indicator-color: #{$color-accent-light};
+    min-height: 38px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}
+
 // FAB de filtros
 // NOTA: dentro de una custom property (--xxx) Sass NO evalúa variables/funciones
 // salvo que se interpolen con #{} (mismo caso que _form-controls.scss). Sin esto,

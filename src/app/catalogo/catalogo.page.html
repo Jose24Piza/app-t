@@ -19,6 +19,30 @@
       class="custom-searchbar">
     </ion-searchbar>
   </ion-toolbar>
+
+  <!-- Filtro rápido por línea de negocio (Property.businessLine) -->
+  <ion-toolbar class="segment-toolbar">
+    <ion-segment [(ngModel)]="businessLineSeleccionada" (ionChange)="onFiltroChange()" scrollable class="custom-segment">
+      <ion-segment-button value="">
+        <ion-label>Todas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="remate">
+        <ion-label>Remates</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="credito">
+        <ion-label>Crédito</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="renta">
+        <ion-label>Renta</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="contado">
+        <ion-label>Contado</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="inversion">
+        <ion-label>Inversiones</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
@@ -88,9 +112,9 @@
             [(ngModel)]="categoriaSeleccionada"
             (ionChange)="onFiltroChange()"
             interface="popover"
-            placeholder="Todas las categorías"
+            placeholder="Categoría"
             class="filter-select">
-            <ion-select-option value="">Tipo de compra</ion-select-option>
+            <ion-select-option value="">Categoría</ion-select-option>
             <ion-select-option *ngFor="let categoria of categoriasDisponibles" [value]="categoria.value">
               {{ categoria.label }}
             </ion-select-option>
@@ -284,7 +308,8 @@
             </p>
           </div>
 
-          <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
+          <!-- "Enviar mensaje" guarda el contacto en la BD (ver enviarMensaje()). -->
+          <form (ngSubmit)="enviarMensaje()" class="contact-form">
             <!-- Campo autocompletado con propiedad.code; solo lectura para que -->
             <!-- el usuario vea confirmado a qué propiedad se refiere su mensaje -->
             <ion-input readonly label="Clave de la propiedad" label-placement="floating" fill="outline"
@@ -310,9 +335,9 @@
               placeholder="Cuéntanos qué más necesitas saber...">
             </ion-textarea>
 
-            <ion-button expand="full" class="submit-btn" type="submit">
+            <ion-button expand="full" class="submit-btn" type="submit" [disabled]="guardando">
               <b>Enviar mensaje</b>
-              <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
+              <ion-icon slot="end" name="send-outline"></ion-icon>
             </ion-button>
           </form>
         </div>

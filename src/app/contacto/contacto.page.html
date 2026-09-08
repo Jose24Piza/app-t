@@ -32,8 +32,11 @@
             </p>
           </div>
 
-          <!-- Formulario básico -->
-          <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
+          <!-- Este formulario solo guarda el contacto en la base de datos -->
+          <!-- (tabla "leads", compartida con el CRM) — ya no abre WhatsApp. -->
+          <!-- Para eso está el botón flotante de la página. Ver           -->
+          <!-- enviarFormulario() en contacto.page.ts.                     -->
+          <form (ngSubmit)="enviarFormulario()" class="contact-form">
             <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
               [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
               error-text="Favor ingresar un nombre de contacto">
@@ -48,14 +51,64 @@
               [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
             </ion-input>
 
-            <ion-textarea label="Cuéntanos en qué podemos ayudarte" label-placement="floating" fill="outline"
+            <ion-select label="Solicitar información de una propiedad" label-placement="floating" fill="outline"
+              interface="popover" [(ngModel)]="formData.type" name="type">
+              <ion-select-option *ngFor="let tipo of tiposConsulta" [value]="tipo.value">
+                {{ tipo.label }}
+              </ion-select-option>
+            </ion-select>
+
+            <!-- Solo aparece cuando el tipo de consulta es sobre una propiedad -->
+            <ng-container *ngIf="mostrarCamposPropiedad">
+              <ion-select label="Tipo de propiedad" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.desiredType" name="desiredType">
+                <ion-select-option *ngFor="let tipo of tiposDisponibles" [value]="tipo.value">
+                  {{ tipo.label }}
+                </ion-select-option>
+              </ion-select>
+
+              <ion-select label="Ciudad de interés" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.searchCity" name="searchCity">
+                <ion-select-option *ngFor="let ciudad of ciudadesDisponibles" [value]="ciudad.value">
+                  {{ ciudad.label }}
+                </ion-select-option>
+              </ion-select>
+
+              <p class="payment-label">¿Cómo planeas pagar? <span class="required-mark">*</span></p>
+              <div class="payment-options">
+                <button type="button" class="payment-option"
+                  [class.selected]="formData.paymentMethod === 'credito_hipotecario'"
+                  (click)="formData.paymentMethod = 'credito_hipotecario'">
+                  <ion-icon name="business-outline"></ion-icon>
+                  <span>Crédito</span>
+                </button>
+                <button type="button" class="payment-option"
+                  [class.selected]="formData.paymentMethod === 'contado'"
+                  (click)="formData.paymentMethod = 'contado'">
+                  <ion-icon name="cash-outline"></ion-icon>
+                  <span>Contado</span>
+                </button>
+              </div>
+
+              <ion-select required label="Presupuesto aproximado" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.budgetAmount" name="budgetAmount"
+                error-text="Favor seleccionar un presupuesto aproximado">
+                <ion-select-option [value]="400000">Menos de $500,000</ion-select-option>
+                <ion-select-option [value]="750000">$500,000 - $1,000,000</ion-select-option>
+                <ion-select-option [value]="1500000">$1,000,000 - $2,000,000</ion-select-option>
+                <ion-select-option [value]="3500000">$2,000,000 - $5,000,000</ion-select-option>
+                <ion-select-option [value]="6000000">Más de $5,000,000</ion-select-option>
+              </ion-select>
+            </ng-container>
+
+            <ion-textarea label="Tu mensaje" label-placement="floating" fill="outline"
               [(ngModel)]="formData.message" name="message" rows="4"
               placeholder="Describe tu situación o lo que necesitas...">
             </ion-textarea>
 
-            <ion-button expand="full" class="submit-btn" type="submit">
+            <ion-button expand="full" class="submit-btn" type="submit" [disabled]="guardando">
               <b>Enviar mensaje</b>
-              <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
+              <ion-icon slot="end" name="send-outline"></ion-icon>
             </ion-button>
           </form>
         </div>
@@ -214,4 +267,11 @@
       </ion-col>
     </ion-row>
   </ion-grid>
+
+  <!-- Botón flotante de WhatsApp — contacto rápido, independiente del formulario -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="whatsapp-fab">
+    <ion-fab-button (click)="contactarPorWhatsApp()">
+      <ion-icon name="logo-whatsapp"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

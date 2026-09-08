@@ -17,16 +17,21 @@ const TYPE_LABELS: Record<string, string> = {
   bodega: 'Bodega',
 };
 
+// Coincide con el ENUM real de la tabla "properties" en producción
+// (confirmado en phpMyAdmin) — antes estos mapas tenían valores que nunca
+// existieron en las columnas reales.
 const CATEGORY_LABELS: Record<string, string> = {
   remate: 'Remate',
   renta: 'Renta',
-  compra_venta_credito: 'Compra/Venta a crédito',
-  compra_venta_contado: 'Compra/Venta de contado',
+  compra_venta: 'Compra/Venta',
 };
 
 const BUSINESS_LINE_LABELS: Record<string, string> = {
-  remate: 'Remate bancario',
-  infonavit: 'Infonavit',
+  remate: 'Remate',
+  credito: 'Crédito',
+  renta: 'Renta',
+  contado: 'Contado',
+  inversion: 'Inversión',
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -66,6 +71,7 @@ export const CIUDADES_DISPONIBLES = [
 // los mismos mapas de arriba — así no se duplican los valores de los ENUM.
 export const TIPOS_DISPONIBLES = Object.entries(TYPE_LABELS).map(([value, label]) => ({ value, label }));
 export const CATEGORIAS_DISPONIBLES = Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label }));
+export const BUSINESS_LINES_DISPONIBLES = Object.entries(BUSINESS_LINE_LABELS).map(([value, label]) => ({ value, label }));
 export const ESTATUS_DISPONIBLES = Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label }));
 
 // Umbrales típicos de recámaras/baños para el filtro "N o más" (patrón común en

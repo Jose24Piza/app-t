@@ -97,6 +97,29 @@ ion-select{
   }
 }
 
+// Filtro rápido por categoría (debajo de la barra de búsqueda)
+.segment-toolbar {
+  --background: rgba(13, 16, 20, 0.95);
+  --border-width: 0;
+  padding: 0 10px 10px;
+}
+
+.custom-segment {
+  --background: rgba(33, 41, 52, 0.6);
+  border-radius: 10px;
+
+  ion-segment-button {
+    --color: rgba(255, 255, 255, 0.6);
+    --color-checked: #{$color-primary};
+    --indicator-color: #{$color-accent-light};
+    min-height: 38px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}
+
 // FAB Button
 // NOTA: dentro de una custom property (--xxx) Sass NO evalúa variables/funciones
 // salvo que se interpolen con #{} (mismo caso que _form-controls.scss). Sin esto,
@@ -514,7 +537,8 @@ ion-select{
   }
 }
 
-// Formulario (inputs + botón de envío por WhatsApp)
+// Formulario — "Enviar mensaje" (guarda en la BD) y "Contactar por WhatsApp"
+// (solo abre la conversación) son dos botones/acciones independientes.
 .contact-form {
   ion-input, ion-textarea {
     @include app-form-field;
@@ -527,7 +551,7 @@ ion-select{
   }
 
   .submit-btn {
-    @include app-form-submit-btn($bg: #25D366, $bg-hover: #128C7E, $color: #fff);
+    @include app-form-submit-btn($bg: $color-accent-light, $bg-hover: $color-accent, $color: $color-primary);
 
     ion-icon {
       font-size: 1.3rem;

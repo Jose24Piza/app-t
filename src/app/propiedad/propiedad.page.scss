@@ -507,17 +507,21 @@ ion-content {
   }
 
   .submit-btn {
-    @include app-form-submit-btn($bg: #25D366, $bg-hover: #128C7E, $color: #fff);
+    @include app-form-submit-btn($bg: $color-accent-light, $bg-hover: $color-accent, $color: $color-primary);
 
     b {
-      color: #ffffff;
+      color: $color-primary;
     }
 
     ion-icon {
       font-size: 1.3rem;
     }
+
+    &[disabled] {
+      opacity: 0.6;
+    }
   }
-  
+
   .form-footer {
     text-align: center;
     color: rgba($color-text, 0.5);

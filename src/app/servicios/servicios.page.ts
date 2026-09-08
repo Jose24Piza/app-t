@@ -1,9 +1,23 @@
 import { Component, OnInit } from '@angular/core';
+import { ToastController } from '@ionic/angular';
+import { ServicioBackendService } from '../servicio-backend.service';
+import { limpiarPrecio } from '../utils/precio.util';
+import { CIUDADES_DISPONIBLES, TIPOS_DISPONIBLES, cityLabel, typeLabel } from '../utils/propiedad-labels.util';
+import { abrirWhatsApp } from '../utils/whatsapp.util';
 
 // Cada una de las 4 tarjetas de servicio abre un formulario distinto (mismo
 // modal, campos diferentes según "tipoFormulario"). Los campos obligatorios
 // (marcados con * en el diseño) se validan en validateForm() según el tipo.
 type TipoFormulario = 'vender' | 'comprar' | 'asesoria' | 'credito';
+
+// A qué valor del ENUM "type" de la tabla leads corresponde cada formulario
+// (mismos valores confirmados con el CRM que ya usa esa tabla).
+const TIPO_LEAD_POR_FORMULARIO: Record<TipoFormulario, string> = {
+  vender: 'vender_propiedad',
+  comprar: 'comprar_propiedad',
+  asesoria: 'asesoria_financiera',
+  credito: 'otro', // resolución de crédito hipotecario no tiene un valor propio en el enum
+};
 
 @Component({
   selector: 'app-servicios',
@@ -11,6 +25,13 @@ type TipoFormulario = 'vender' | 'comprar' | 'asesoria' | 'credito';
   styleUrls: ['./servicios.page.scss'],
 })
 export class ServiciosPage implements OnInit {
+
+  // Mismas listas fijas que usan catálogo/administrar/agregar — así "Ciudad en
+  // la que se ubica"/"Ciudad donde busca propiedad"/"Tipo de propiedad" quedan
+  // como selects controlados y se pueden guardar en columnas ENUM reales de la
+  // tabla "leads" (searchCity/desiredType) en vez de texto libre.
+  ciudadesDisponibles = CIUDADES_DISPONIBLES;
+  tiposDisponibles = TIPOS_DISPONIBLES;
 
   // ===== Modal de "solicitar información" (mismo formato que el formulario de Contacto) =====
   isModalOpen: boolean = false;
@@ -43,7 +64,12 @@ export class ServiciosPage implements OnInit {
     copropietario: ''
   };
 
-  constructor() { }
+  guardando: boolean = false;
+
+  constructor(
+    private servicioBackendService: ServicioBackendService,
+    private toastController: ToastController,
+  ) { }
 
   ngOnInit() {
   }
@@ -138,65 +164,123 @@ export class ServiciosPage implements OnInit {
     return true;
   }
 
-  buildWhatsAppMessage(): string {
-    let message = `*Nuevo contacto de Triomphe - Servicio: ${this.servicioSeleccionado}*\n\n`;
-    message += `*Nombre:* ${this.formData.name}\n`;
-    message += `*Teléfono:* ${this.formData.phone}\n`;
-
+  // Detalle específico del tipo de formulario — se usa tanto en el mensaje de
+  // WhatsApp como en el campo "message" que se guarda en la base de datos.
+  private buildDetalle(): string {
     switch (this.tipoFormulario) {
       case 'vender':
-        message += `*Ciudad en la que se ubica:* ${this.formData.ciudadPropiedad}\n`;
-        if (this.formData.direccion) message += `*Dirección de la propiedad:* ${this.formData.direccion}\n`;
-        message += `*¿Cuenta con escrituras liberadas?:* ${this.formData.escrituras}\n`;
-        if (this.formData.monto) message += `*¿Cuánto busca obtener por la propiedad?:* ${this.formData.monto}\n`;
-        break;
+        return [
+          `Ciudad en la que se ubica: ${cityLabel(this.formData.ciudadPropiedad)}`,
+          this.formData.direccion && `Dirección de la propiedad: ${this.formData.direccion}`,
+          `¿Cuenta con escrituras liberadas?: ${this.formData.escrituras}`,
+          this.formData.monto && `¿Cuánto busca obtener por la propiedad?: ${this.formData.monto}`,
+        ].filter(Boolean).join('\n');
 
       case 'comprar':
-        message += `*Ciudad donde busca propiedad:* ${this.formData.ciudad}\n`;
-        message += `*Contado o crédito:* ${this.formData.formaPago}\n`;
-        message += `*Presupuesto:* ${this.formData.presupuesto}\n`;
-        if (this.formData.tipoPropiedad) message += `*Tipo de propiedad:* ${this.formData.tipoPropiedad}\n`;
-        break;
+        return [
+          `Ciudad donde busca propiedad: ${cityLabel(this.formData.ciudad)}`,
+          `Contado o crédito: ${this.formData.formaPago}`,
+          `Presupuesto: ${this.formData.presupuesto}`,
+          this.formData.tipoPropiedad && `Tipo de propiedad: ${typeLabel(this.formData.tipoPropiedad)}`,
+        ].filter(Boolean).join('\n');
 
       case 'asesoria':
-        message += `*Tipo de asesoría:* ${this.formData.tipoAsesoria}\n`;
-        message += `*¿En qué necesita ayuda?:* ${this.formData.ayuda}\n`;
-        break;
+        return [
+          `Tipo de asesoría: ${this.formData.tipoAsesoria}`,
+          `¿En qué necesita ayuda?: ${this.formData.ayuda}`,
+        ].join('\n');
 
       case 'credito':
-        message += `*Ciudad donde se ubica la propiedad:* ${this.formData.ciudadPropiedad}\n`;
-        message += `*Proceso que busca realizar:* ${this.formData.proceso}\n`;
-        message += `*Fecha del último pago:* ${this.formData.fechaUltimoPago}\n`;
-        if (this.formData.esPropietario) message += `*¿Es usted el propietario?:* ${this.formData.esPropietario}\n`;
-        if (this.formData.copropietario) message += `*¿Existe otro copropietario?:* ${this.formData.copropietario}\n`;
-        break;
+        return [
+          `Ciudad donde se ubica la propiedad: ${cityLabel(this.formData.ciudadPropiedad)}`,
+          `Proceso que busca realizar: ${this.formData.proceso}`,
+          `Fecha del último pago: ${this.formData.fechaUltimoPago}`,
+          this.formData.esPropietario && `¿Es usted el propietario?: ${this.formData.esPropietario}`,
+          this.formData.copropietario && `¿Existe otro copropietario?: ${this.formData.copropietario}`,
+        ].filter(Boolean).join('\n');
     }
-
-    if (this.formData.email) {
-      message += `*Correo:* ${this.formData.email}\n`;
-    }
-
-    if (this.formData.message) {
-      message += `\n*Mensaje:*\n${this.formData.message}\n`;
-    }
-
-    message += `\n---\nEnviado desde la página web de Triomphe`;
-
-    return message;
   }
 
-  sendWhatsAppMessage() {
+  // Arma el payload para la BD (tabla "leads", compartida con el CRM). Solo
+  // se mandan columnas ENUM (paymentMethod/searchCity/desiredType/businessLine)
+  // cuando el campo del formulario es un select controlado cuyos valores ya
+  // coinciden con ese ENUM — el resto de los campos (texto libre, selects sin
+  // columna equivalente) van solo en "message" en vez de arriesgarse a mandar
+  // un valor inválido.
+  private buildLeadPayload(): any {
+    const payload: any = {
+      name: this.formData.name,
+      phone: this.formData.phone,
+      email: this.formData.email,
+      message: `${this.servicioSeleccionado}\n${this.buildDetalle()}${this.formData.message ? '\n\n' + this.formData.message : ''}`,
+      type: TIPO_LEAD_POR_FORMULARIO[this.tipoFormulario],
+    };
+
+    if (this.tipoFormulario === 'vender') {
+      payload.searchCity = this.formData.ciudadPropiedad;
+      if (this.formData.monto) {
+        const monto = Number(limpiarPrecio(this.formData.monto));
+        if (monto > 0) payload.budgetAmount = monto;
+      }
+    }
+
+    if (this.tipoFormulario === 'comprar') {
+      payload.searchCity = this.formData.ciudad;
+      payload.paymentMethod = this.formData.formaPago === 'Crédito' ? 'credito_hipotecario' : 'contado';
+      // Intermediación en cesiones de derechos = remates bancarios (ver
+      // descripción de esta tarjeta de servicio en servicios.page.html).
+      payload.businessLine = 'remate';
+      if (this.formData.tipoPropiedad) payload.desiredType = this.formData.tipoPropiedad;
+      const presupuesto = Number(limpiarPrecio(this.formData.presupuesto));
+      if (presupuesto > 0) payload.budgetAmount = presupuesto;
+    }
+
+    if (this.tipoFormulario === 'credito') {
+      payload.searchCity = this.formData.ciudadPropiedad;
+      // Resolución de crédito hipotecario (cancelación/traspaso/reestructura).
+      payload.businessLine = 'credito';
+    }
+
+    return payload;
+  }
+
+  // Único botón del formulario: guarda el contacto en la BD (tabla "leads").
+  // Ya no abre WhatsApp — solo se almacena para que el equipo lo contacte.
+  enviarSolicitud() {
     if (!this.validateForm()) {
       console.log('Por favor complete todos los campos requeridos');
       return;
     }
 
-    const message = this.buildWhatsAppMessage();
-    const encodedMessage = encodeURIComponent(message);
-    const phoneNumber = '521234567890'; // Reemplazar con número real
+    this.guardando = true;
+    this.servicioBackendService.crearLead(this.buildLeadPayload()).subscribe(
+      () => {
+        this.guardando = false;
+        this.presentToast('Solicitud enviada, en breve te contactaremos.', 'success');
+        this.cerrarFormulario();
+      },
+      (error) => {
+        this.guardando = false;
+        console.error('Error al guardar el contacto en la base de datos:', error);
+        this.presentToast('No se pudo enviar la solicitud. Intenta de nuevo.', 'danger');
+      }
+    );
+  }
 
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+  async presentToast(message: string, color: string = 'primary') {
+    const toast = await this.toastController.create({
+      message,
+      duration: 3000,
+      color,
+      position: 'bottom',
+      buttons: [{ text: 'Cerrar', role: 'cancel' }],
+    });
+    toast.present();
+  }
 
-    this.cerrarFormulario();
+  // Botón flotante de WhatsApp — contacto rápido, independiente de los 4
+  // formularios de "Solicitar información" de arriba.
+  contactarPorWhatsApp() {
+    abrirWhatsApp('Hola, me gustaría obtener información sobre sus servicios.');
   }
 }

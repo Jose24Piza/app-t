@@ -123,3 +123,19 @@ ion-alert {
     color: #ecb460 !important;
   }
 }
+
+// ============================================================
+// Botón flotante de WhatsApp (servicios/propiedad/contacto)
+// ============================================================
+// Contacto rápido, independiente de cualquier formulario — mismo estilo en
+// las 3 páginas que lo usan, así que va aquí en vez de repetirse en cada
+// *.page.scss. Ver src/app/utils/whatsapp.util.ts para el número/mensaje.
+.whatsapp-fab {
+  ion-fab-button {
+    --background: #25D366;
+    --background-hover: #128C7E;
+    --background-activated: #128C7E;
+    --color: #ffffff;
+    --box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  }
+}

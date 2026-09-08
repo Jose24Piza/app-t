@@ -129,12 +129,12 @@
   </ion-card>
 
   <!-- ================================================================== -->
-  <!-- MODAL "SOLICITAR INFORMACIÓN" — mismo formato que el formulario    -->
-  <!-- de la página Contáctanos (contacto.page.html: ion-input outline    -->
-  <!-- con label flotante + ion-textarea + botón de WhatsApp).            -->
-  <!-- Un solo modal compartido por los 4 botones de arriba; el título y  -->
-  <!-- el mensaje de WhatsApp usan "servicioSeleccionado" para saber       -->
-  <!-- desde qué tarjeta se abrió.                                        -->
+  <!-- MODAL "SOLICITAR INFORMACIÓN" — mismo formato visual que el         -->
+  <!-- formulario de la página Contáctanos (contacto.page.html: ion-input  -->
+  <!-- outline con label flotante + ion-textarea). Solo guarda el contacto -->
+  <!-- en la BD (tabla "leads") — no abre WhatsApp.                        -->
+  <!-- Un solo modal compartido por los 4 botones de arriba; el título usa -->
+  <!-- "servicioSeleccionado" para saber desde qué tarjeta se abrió.       -->
   <!-- ================================================================== -->
   <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarFormulario()" class="solicitud-modal">
     <ng-template>
@@ -162,7 +162,7 @@
             </p>
           </div>
 
-          <form (ngSubmit)="sendWhatsAppMessage()" class="contact-form">
+          <form (ngSubmit)="enviarSolicitud()" class="contact-form">
             <!-- Nombre y teléfono son comunes a los 4 formularios -->
             <ion-input required label="Nombre completo" label-placement="floating" fill="outline"
               [(ngModel)]="formData.name" name="name" placeholder="Ej: Juan Pérez"
@@ -176,10 +176,11 @@
 
             <!-- ============ Botón 1: Corretaje, compra y venta (vender) ============ -->
             <ng-container *ngIf="tipoFormulario === 'vender'">
-              <ion-input required label="Ciudad en la que se ubica" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.ciudadPropiedad" name="ciudadPropiedadVender" placeholder="Ej: Chihuahua, Juárez, Querétaro"
+              <ion-select required label="Ciudad en la que se ubica" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.ciudadPropiedad" name="ciudadPropiedadVender"
                 error-text="Favor ingresar la ciudad de la propiedad">
-              </ion-input>
+                <ion-select-option *ngFor="let ciudad of ciudadesDisponibles" [value]="ciudad.value">{{ ciudad.label }}</ion-select-option>
+              </ion-select>
 
               <ion-input label="Dirección de la propiedad" label-placement="floating" fill="outline"
                 [(ngModel)]="formData.direccion" name="direccion" placeholder="Calle, número, colonia, ciudad">
@@ -209,10 +210,11 @@
 
             <!-- ============ Botón 2: Intermediación en cesiones (comprar) ============ -->
             <ng-container *ngIf="tipoFormulario === 'comprar'">
-              <ion-input required label="Ciudad donde busca propiedad" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.ciudad" name="ciudad" placeholder="Ej: Chihuahua, Juárez, Querétaro"
+              <ion-select required label="Ciudad donde busca propiedad" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.ciudad" name="ciudad"
                 error-text="Favor ingresar la ciudad donde busca">
-              </ion-input>
+                <ion-select-option *ngFor="let ciudad of ciudadesDisponibles" [value]="ciudad.value">{{ ciudad.label }}</ion-select-option>
+              </ion-select>
 
               <ion-select required label="Contado o crédito" label-placement="floating" fill="outline"
                 interface="popover" [(ngModel)]="formData.formaPago" name="formaPago"
@@ -226,9 +228,10 @@
                 error-text="Favor ingresar su presupuesto">
               </ion-input>
 
-              <ion-input label="Tipo de propiedad" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.tipoPropiedad" name="tipoPropiedad" placeholder="Ej: Casa, Departamento, Terreno">
-              </ion-input>
+              <ion-select label="Tipo de propiedad" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.tipoPropiedad" name="tipoPropiedad">
+                <ion-select-option *ngFor="let tipo of tiposDisponibles" [value]="tipo.value">{{ tipo.label }}</ion-select-option>
+              </ion-select>
 
               <ion-input label="Correo electrónico" label-placement="floating" fill="outline" type="email"
                 [(ngModel)]="formData.email" name="email" placeholder="ejemplo@correo.com">
@@ -260,10 +263,11 @@
 
             <!-- ============ Botón 4: Especializados en crédito hipotecario ============ -->
             <ng-container *ngIf="tipoFormulario === 'credito'">
-              <ion-input required label="Ciudad donde se ubica la propiedad" label-placement="floating" fill="outline"
-                [(ngModel)]="formData.ciudadPropiedad" name="ciudadPropiedad" placeholder="Ej: Chihuahua, Juárez, Querétaro"
+              <ion-select required label="Ciudad donde se ubica la propiedad" label-placement="floating" fill="outline"
+                interface="popover" [(ngModel)]="formData.ciudadPropiedad" name="ciudadPropiedad"
                 error-text="Favor ingresar la ciudad de la propiedad">
-              </ion-input>
+                <ion-select-option *ngFor="let ciudad of ciudadesDisponibles" [value]="ciudad.value">{{ ciudad.label }}</ion-select-option>
+              </ion-select>
 
               <ion-select required label="¿Qué proceso busca realizar?" label-placement="floating" fill="outline"
                 interface="popover" [(ngModel)]="formData.proceso" name="proceso"
@@ -291,13 +295,20 @@
               </ion-select>
             </ng-container>
 
-            <ion-button expand="full" class="submit-btn" type="submit">
+            <ion-button expand="full" class="submit-btn" type="submit" [disabled]="guardando">
               <b>Enviar mensaje</b>
-              <ion-icon slot="end" name="logo-whatsapp"></ion-icon>
+              <ion-icon slot="end" name="send-outline"></ion-icon>
             </ion-button>
           </form>
         </div>
       </ion-content>
     </ng-template>
   </ion-modal>
+
+  <!-- Botón flotante de WhatsApp — contacto rápido, independiente de los formularios -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="whatsapp-fab">
+    <ion-fab-button (click)="contactarPorWhatsApp()">
+      <ion-icon name="logo-whatsapp"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
