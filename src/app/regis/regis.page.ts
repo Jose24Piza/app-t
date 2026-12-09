@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { AuthService } from '../auth.service';
+import { ROLES_DISPONIBLES } from '../utils/roles.util';
 @Component({
   selector: 'app-regis',
   templateUrl: './regis.page.html',
@@ -12,10 +13,27 @@ export class RegisPage implements OnInit {
   email: string = "";
   password: string = "";
   confirmPassword: string = "";
+  role: string = "";
+  rolesDisponibles = ROLES_DISPONIBLES;
+  // Solo para asesores: coordinador que lo supervisa (opcional)
+  supervisorId: number | null = null;
+  coordinadores: { id: number, name: string }[] = [];
 
   constructor(private authService: AuthService, private router: Router) {}
 
+  // En cada entrada, para incluir coordinadores recién registrados
+  ionViewWillEnter() {
+    this.authService.getCoordinadores().subscribe({
+      next: (lista) => this.coordinadores = lista,
+      error: () => this.coordinadores = []
+    });
+  }
+
   register() {
+    if (!this.role) {
+      alert('Selecciona el rol del usuario');
+      return;
+    }
     if (this.password !== this.confirmPassword) {
       alert('Las contraseñas no coinciden');
       return;
@@ -28,7 +46,9 @@ export class RegisPage implements OnInit {
     const user = {
       name: this.name,
       email: this.email,
-      password: this.password
+      password: this.password,
+      role: this.role,
+      supervisorId: this.role === 'asesor_ventas' ? this.supervisorId : null
     };
 
     this.authService.register(user).subscribe({

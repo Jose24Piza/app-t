@@ -1,387 +1,290 @@
-/* Estilos generales para el contenido */
-.content-wrapper {
-  display: flex;
-  justify-content: center;
-  padding: 16px;
-}
+// Ficha técnica: hoja tamaño carta (816 x 1056 px) según el diseño de referencia.
+// Dentro de .hoja se usan medidas fijas y background-image (html2canvas no
+// soporta object-fit).
+$marino: #0E1E3A;
+$dorado: #C9A227;
+$linea: #D9DCE3;
 
-.pdf-container {
-  width: 100%;
-  max-width: 210mm; /* Ancho estándar A4 */
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Márgenes para impresión */
-.printable-content {
-  position: relative;
-  min-height: 297mm; /* Alto estándar A4 */
-}
-
-.print-margin-top {
-  height: 2mm; /* Margen superior para impresión */
-}
-
-.print-margin-bottom {
-  height: 2mm; /* Margen inferior para impresión */
-}
-
-.print-content {
-  padding: 0 5mm; /* Márgenes izquierdo y derecho */
-  min-height: calc(297mm - 20mm); /* Alto total menos márgenes */
-}
-
-/* Estilos del título principal */
-.titulo-principal {
-  background-color: #24283A;
-  color: var(--ion-color-primary-contrast);
-  text-align: center;
-  padding: 12px;
-  border-radius: 6px;
-  margin: 8px 0 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.titulo-principal h1 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-/* Secciones con menos espaciado */
-.seccion {
-  margin: 2px 0 !important;
-}
-
-.columna {
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-}
-
-.subtitulo {
-  font-family: 'Lovelace';
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 8px !important;
-  font-size: 1.2rem;
-  color: #24283A;
-}
-
-/* CONTENEDORES DE IMAGEN MÁS GRANDES */
-.imagen-contenedor {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 1px !important;
-  min-height: 200px; /* Altura mínima aumentada */
-  background-color: #f5f5f5;
-  border-radius: 8px;
-  overflow: hidden;
-
-  // Caso 1 foto (o sin fotos): una sola imagen a todo el ancho, se ve mejor
-  // más alta que cuando comparte fila con otra foto.
-  &.imagen-contenedor--grande {
-    min-height: 260px;
-
-    .imagen-propiedad {
-      max-height: 480px !important;
-    }
-  }
-}
-
-/* IMÁGENES MÁS GRANDES */
-.imagen-propiedad {
-  max-width: 100%;
-  width: 100%;
-  height: auto;
-  max-height: 380px !important; /* Aumentar altura máxima */
-  min-height: 180px; /* Altura mínima */
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-  // "contain" (no "cover"): la imagen completa siempre se ve entera, sin
-  // recortar contenido — si no llena la caja, se deja el espacio sobrante
-  // con el fondo gris de .imagen-contenedor en vez de recortar la foto.
-  object-fit: contain;
-}
-
-// Fila galería + descripción: un poco más de aire entre secciones que el
-// resto de la ficha, para separar visualmente fotos de texto.
-.galeria-descripcion {
-  margin-top: 10px !important;
-  margin-bottom: 10px !important;
-}
-
-.descripcion {
-  padding: 10px;
-  background-color: #f9f9f9;
-  border-radius: 6px;
-  border-left: 3px solid #24283A;
-  margin-bottom: 8px !important;
-}
-
-.descripcion p {
-  margin: 0;
-  line-height: 1.4;
-  text-align: justify;
-  font-size: 0.9rem;
-}
-
-/* Estilos para impresión - IMÁGENES MÁS GRANDES TAMBIÉN */
-@media print {
-  @page {
-    margin: 15mm;
-    size: A4;
-  }
-  
-  .no-print {
-    display: none !important;
-  }
-  
-  .printable-content {
-    box-shadow: none;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .print-margin-top,
-  .print-margin-bottom {
-    display: none;
-  }
-  
-  .print-content {
-    padding: 0;
-    margin: 0;
-  }
-  
-  body {
-    background: white !important;
-  }
-  
-  .titulo-principal {
-    background-color: #24283A !important;
-    color: white !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    margin: 5px 0 !important;
-    padding: 8px !important;
-  }
-  
-  .seccion {
-    margin: 5px 0 !important;
-  }
-  
-  .imagen-contenedor {
-    min-height: 180px; /* Altura mínima en impresión */
-  }
-  
-  .imagen-propiedad {
-    box-shadow: none;
-    border: 1px solid #ddd;
-    max-height: 220px !important; /* Más grande en impresión */
-    min-height: 160px;
-  }
-  
-  .descripcion {
-    background-color: transparent !important;
-    border-left: 3px solid #24283A !important;
-    padding: 8px !important;
-    margin-bottom: 5px !important;
-  }
-}
-
-/* Spinner de carga */
-.loading-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  color: white;
-}
-
-.loading-overlay ion-spinner {
-  transform: scale(1.5);
-  margin-bottom: 15px;
-}
-
-/* Asegurar que el contenido sea visible en pantalla */
 ion-content {
-  --background: #f5f5f5;
+  --background: #0D1014;
 }
 
-.cuadro {
-  border-radius: 8px;
+.visor {
+  padding: 12px 0 32px;
+}
+
+.aviso {
+  text-align: center;
+  color: #fff;
+}
+
+// ---------- Controles ----------
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 816px;
+  margin: 0 auto 12px;
+  padding: 0 12px;
+  color: #fff;
+}
+
+.plano-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.controles-titulo {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.controles-nota {
+  width: 100%;
+  margin: 0;
+  color: rgba(#fff, 0.6);
+  font-size: var(--fs-small);
+}
+
+.miniatura {
+  width: 44px;
+  height: 44px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #212934 center / cover no-repeat;
+  cursor: pointer;
+
+  &.activa {
+    border-color: #ecb460;
+  }
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #ecb460;
+  border-radius: 10px;
+  background: transparent;
+  color: #ecb460;
+  font-family: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+
+  &.principal {
+    background: #ecb460;
+    color: #0D1014;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+// ---------- Hoja ----------
+.marco {
+  margin: 0 auto;
   overflow: hidden;
 }
 
-.Precios2, .Precios1, .direc {
-  font-family: 'Lovelace';
-  font-weight: bold;
-  text-align: center;
-  font-size: clamp(14px, 5vw, 18px);
-  margin: 3px 0 !important;
+.escala {
+  width: 816px;
+  transform-origin: top left;
 }
 
-.Precios1 {
-  font-size: clamp(20px, 6vw, 32px);
-}
-.direc{
-  font-size: clamp(18px, 6vw, 24px);
-}
-.linea {
-  margin: 1px auto !important;
-  border-top: 2px solid black;
-  width: 100%;
-}
-
-/* Responsive para móviles - IMÁGENES MÁS GRANDES TAMBIÉN */
-@media (max-width: 768px) {
-  .seccion {
-    margin: 5px 0 !important;
-  }
-  
-  .columna {
-    padding: 5px;
-  }
-  
-  .subtitulo {
-    font-size: 1.1rem;
-    margin-bottom: 5px !important;
-  }
-  
-  .imagen-contenedor {
-    min-height: 160px; /* Altura mínima en móviles */
-  }
-  
-  .imagen-propiedad {
-    max-height: 200px !important; /* Más grande en móviles */
-    min-height: 140px;
-  }
-}
-
-/* CARACTERÍSTICAS - ICONOS MÁS GRANDES */
-.caracteristicas-container {
-  background-color: #24283A;
-  border-radius: 8px;
-  padding: 14px !important; /* Más padding para acompañar iconos/texto grandes */
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin: 8px 0 !important;
-}
-
-.caracteristica-item {
+.hoja {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  color: white;
+  width: 816px;
+  height: 1056px;
+  padding: 40px 40px 0;
+  overflow: hidden;
+  background: #fff;
+  color: #1A1F2B;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
 }
 
-.caracteristica-icono {
-  margin-bottom: 8px !important; /* Un poco más de espacio para iconos grandes */
-}
-
-/* ICONOS MÁS GRANDES */
-.caracteristica-icono ion-icon {
-  font-size: 42px !important; /* Aumentar significativamente el tamaño */
-  color: white;
-  min-width: 30px; /* Ancho mínimo */
-  min-height: 30px; /* Alto mínimo */
-}
-
-.caracteristica-texto {
+.encabezado {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 16px;
 }
 
-.caracteristica-titulo {
-  margin: 0;
-  font-size: 13px;
-  opacity: 0.8;
-  color: white;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-
-.caracteristica-valor {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 600;
-  color: white;
-}
-
-/* ICONO DE UBICACIÓN MÁS GRANDE */
-.Precios1 ion-icon {
-  font-size: 28px !important; /* Icono de ubicación más grande */
-  vertical-align: middle;
-  margin-right: 8px;
-}
-
-/* LOGOS MÁS GRANDES */
 .logo {
-  max-width: 115px !important; /* Aumentar tamaño de logos */
-  height: auto;
-  margin: 0 auto;
-  display: block;
+  flex-shrink: 0;
+  width: 121px;
+  height: 66px;
 }
 
-/* Responsive para pantallas pequeñas - ICONOS MÁS GRANDES TAMBIÉN */
-@media (max-width: 768px) {
-  .caracteristicas-container {
-    padding: 10px !important;
-    margin: 5px 0 !important;
-  }
+.identificacion {
+  flex: 1;
+  min-width: 0;
+}
 
-  .caracteristica-icono ion-icon {
-    font-size: 34px !important;
-  }
+.titulo {
+  color: $marino;
+  font-family: Montserrat, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+}
 
-  .caracteristica-titulo {
-    font-size: 11px;
-  }
+.direccion {
+  margin-top: 3px;
+  color: #3A4152;
+  font-size: 13px;
+}
 
-  .caracteristica-valor {
-    font-size: 16px;
-  }
+.clave {
+  margin-top: 3px;
+  color: #5A6172;
+  font-size: 11px;
+}
 
-  .Precios1 ion-icon {
-    font-size: 24px !important; /* Icono ubicación en móviles */
-  }
-  
-  .logo {
-    max-width: 95px !important; /* Logos en móviles */
+.precio {
+  flex-shrink: 0;
+  max-width: 220px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: $dorado;
+  color: $marino;
+  text-align: center;
+}
+
+.precio-monto {
+  font-family: Montserrat, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.precio-nota {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.precio-venta {
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 1px solid $marino;
+  font-size: 10px;
+}
+
+.fotos {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  height: 300px;
+  margin-top: 12px;
+
+  &.altas {
+    height: 610px;
   }
 }
 
-/* Pantallas muy angostas: 4 datos en una sola fila ya no caben con las   */
-/* fuentes/iconos más grandes — se acomodan en cuadrícula de 2x2.        */
-@media (max-width: 480px) {
-  .caracteristicas-container {
-    flex-wrap: wrap;
-    row-gap: 14px;
+.foto {
+  border-radius: 6px;
+  background: #F3F4F6 center / contain no-repeat;
+
+  &.principal {
+    flex: 1;
   }
 
-  .caracteristica-item {
-    flex: 0 0 50%;
+  &.secundaria {
+    box-sizing: border-box;
+    width: 224px;
+    border: 1px solid $linea;
+  }
+
+  // Con las fotos altas se reparten el ancho por igual
+  .altas &.secundaria {
+    width: 362px;
+  }
+
+  &.vacia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5A6172;
   }
 }
 
-ion-row:has(ion-col[size="8"]) {
-  margin-top: -8px !important;
+.detalle {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
 }
-ion-row:has(ion-col[size="12"]) {
-  margin-top: -11px !important;
+
+.columna-plano {
+  flex-shrink: 0;
+  width: 382px;
 }
-ion-row:has(ion-col[size="6"]) {
-  margin-top: -11px !important;
+
+.plano {
+  box-sizing: border-box;
+  width: 382px;
+  height: 470px;
+  margin-top: 6px;
+  border: 1px solid $linea;
+  border-radius: 6px;
+  background: #fff center / contain no-repeat;
+}
+
+.columna-datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+// Sin plano: datos y descripción lado a lado
+.sin-plano .columna-datos {
+  flex-direction: row;
+  gap: 20px;
+
+  .bloque {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.seccion-titulo {
+  padding-bottom: 3px;
+  border-bottom: 2px solid $dorado;
+  color: $marino;
+  font-family: Montserrat, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+  padding: 3px 6px;
+  border-bottom: 1px solid $linea;
+}
+
+.fila-nombre {
+  width: 116px;
+  flex-shrink: 0;
+  color: $marino;
+  font-weight: 600;
+}
+
+.parrafo {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
 }

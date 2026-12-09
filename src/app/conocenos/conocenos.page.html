@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    
+
     <ion-title>
       <ion-img class="logTop" src="../../assets/imagenes/Logo.png"></ion-img>
     </ion-title>
@@ -17,114 +17,123 @@
     </ion-toolbar>
   </ion-header>
 
+  <div class="page-hero">
+    <h1>Conócenos</h1>
+    <p>Expertos en remates bancarios e inversiones inmobiliarias</p>
+  </div>
+
   <!-- Presentación Triomphe -->
-  <div class="presentacion">
-    <ion-grid fixed>
-      <ion-row>
-        <!-- El título "Conócenos" ahora está arriba, no a la izquierda -->
-        <ion-col size="12">
-          <h2 class="titulo">Conócenos</h2>
-        </ion-col>
-        
-        <!-- Texto e imagen en la misma fila -->
-        <ion-col size="12" size-md="8">
-          <p class="texto">
-            Con más de 28 años de experiencia en el ramo inmobiliario y expertos en remates bancarios, con presencia física en los estados de
-            Chihuahua y Querétaro, oficinas en CD. Juárez, Chihuahua Capital y en el municipio de Querétaro.
-            <br><br>
-            Ofrecemos inventario de cesiones en toda la República, compraventa de propiedades, asesorías en: legal, notarial, servicios y productos financieros.
-          </p>
-        </ion-col>
+  <section class="page-section">
+    <div class="intro">
+      <div class="intro-text">
+        <p>
+          Con más de 28 años de experiencia en el ramo inmobiliario y expertos en remates bancarios,
+          con presencia física en los estados de Chihuahua y Querétaro, oficinas en CD. Juárez,
+          Chihuahua Capital y en el municipio de Querétaro.
+        </p>
+        <p>
+          Ofrecemos inventario de cesiones en toda la República, compraventa de propiedades,
+          asesorías en: legal, notarial, servicios y productos financieros.
+        </p>
+      </div>
+      <img class="intro-foto" src="../../assets/imagenes/T-agua.jpeg" alt="Oficina Triomphe">
+    </div>
 
-        <ion-col size="12" size-md="4">
-          <img class="foto" src="../../assets/imagenes/T-agua.jpeg" alt="Oficina Triomphe">
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  </div>
+    <!-- Cifras clave (tomadas del texto de arriba) -->
+    <div class="stats">
+      <div class="stat">
+        <strong>+28</strong>
+        <span>años de experiencia</span>
+      </div>
+      <div class="stat">
+        <strong>3</strong>
+        <span>oficinas: Juárez, Chihuahua y Querétaro</span>
+      </div>
+      <div class="stat">
+        <strong>30-70%</strong>
+        <span>de ahorro sobre el valor comercial en remates</span>
+      </div>
+    </div>
+  </section>
 
-  <!-- Servicios y Ventajas -->
-  <ion-grid fixed>
-    <ion-row>
-      <ion-col size="12" size-md="4">
-        <!-- VENTAJAS TRIOMPHE -->
-        <ion-card class="ventajas">
-          <img class="i-peque" src="../../assets/imagenes/Proceso/6--2.png" alt="Ventajas">
-          <h4>Ventajas de Asociarte Con Nosotros:</h4>
-          <hr class="ventajas-hr">
-          <p class="ventajas-text">
-            Te ayudamos a obtener los más altos rendimientos en inversiones inmobiliarias y 
-            servicios financieros, mediante un equipo altamente profesional y capacitado.
-          </p>
-        </ion-card>
-      </ion-col>
+  <!-- Ventajas de Triomphe -->
+  <section class="page-section">
+    <div class="section-header">
+      <h2>Por qué con nosotros</h2>
+    </div>
 
-      <ion-col size="12" size-md="4">
-        <ion-card class="ventajas">
-          <img class="i-peque" src="../../assets/imagenes/Proceso/7--2.png" alt="Asesoría">
-          <h4>Te Asesoramos Sin Costo</h4>
-          <hr class="ventajas-hr">
-          <p class="ventajas-text">
-            Todos nuestros trámites son ante notario público. 
-            Contamos con personal altamente calificado en las diferentes áreas Legal, Fiscal, Contable y Ventas.
-          </p>
-        </ion-card>
-      </ion-col>
+    <div class="card-grid cols-2">
+      <article class="info-box">
+        <span class="icon-badge"><i style="-webkit-mask-image:url(assets/imagenes/Proceso/6--2.png);mask-image:url(assets/imagenes/Proceso/6--2.png)"></i></span>
+        <h3>Ventajas de asociarte con nosotros</h3>
+        <p>
+          Te ayudamos a obtener los más altos rendimientos en inversiones inmobiliarias y
+          servicios financieros, mediante un equipo altamente profesional y capacitado.
+        </p>
+      </article>
 
-      <ion-col size="12" size-md="4">
-        <!-- QUE SON LOS REMATES BANCARIOS -->
-        <ion-card class="ventajas">
-          <img class="i-peque" src="../../assets/imagenes/Proceso/9--2.png" alt="Remates bancarios">
-          <h4>¿Qué Son Los Remates Bancarios?</h4>
-          <hr class="ventajas-hr">
-          <h6 class="ventajas-text">
-            Es cuando una persona saca un crédito hipotecario ante una institución financiera y lo 
-            incumple o deja de pagar y entra a cartera vencida, el Banco (Institución Financiera) pone a 
-            disposición de compra los derechos litigiosos o adjudicatarios por un tercero del bien inmueble en garantía, 
-            recuperando por este medio el préstamo otorgado.  
-          </h6>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+      <article class="info-box">
+        <span class="icon-badge"><i style="-webkit-mask-image:url(assets/imagenes/Proceso/7--2.png);mask-image:url(assets/imagenes/Proceso/7--2.png)"></i></span>
+        <h3>Te asesoramos sin costo</h3>
+        <p>
+          Todos nuestros trámites son ante notario público. Contamos con personal altamente
+          calificado en las diferentes áreas: legal, fiscal, contable y ventas.
+        </p>
+      </article>
+    </div>
+  </section>
 
-  <!-- VENTAJAS CESIONES -->
-  <div class="cuadro2">
-    <h2 class="subtitulo">
-      Ventajas de las Cesiones de Derechos (Remates Bancarios)
-    </h2>
-    <h3 class="sub">Como Procesos Litigiosos y/o Adjudicatarios</h3>
-    <br><br>
+  <!-- Qué son los remates bancarios -->
+  <section class="page-section">
+    <div class="info-box remates">
+      <span class="icon-badge"><i style="-webkit-mask-image:url(assets/imagenes/Proceso/9--2.png);mask-image:url(assets/imagenes/Proceso/9--2.png)"></i></span>
+      <div>
+        <h3>¿Qué son los remates bancarios?</h3>
+        <p>
+          Es cuando una persona saca un crédito hipotecario ante una institución financiera y lo
+          incumple o deja de pagar y entra a cartera vencida; el banco (institución financiera)
+          pone a disposición de compra los derechos litigiosos o adjudicatarios por un tercero del
+          bien inmueble en garantía, recuperando por este medio el préstamo otorgado.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <ion-grid fixed>
-      <ion-row>
-        <ion-col size="12" size-md="4">
-          <div class="ventajas">
-            <img class="i-peque" src="../../assets/imagenes/ventjass/ubicacion.png" alt="Ubicación">
-            <hr class="ventajas-hr">
-            <h5>Propiedades con la mejor ubicación, disponibles solo con remates bancarios</h5>
-            <h6 class="ventajas-text">Entrega de propiedad deshabitada</h6>
-          </div>
-        </ion-col>
+  <!-- Ventajas de las cesiones -->
+  <section class="page-section">
+    <div class="section-header">
+      <h2>Ventajas de las cesiones de derechos (remates bancarios)</h2>
+      <p>Como procesos litigiosos y/o adjudicatarios</p>
+    </div>
 
-        <ion-col size="12" size-md="4">
-          <div class="ventajas">
-            <img class="i-peque" src="../../assets/imagenes/ventjass/ahorro.png" alt="Ahorro">
-            <hr class="ventajas-hr">
-            <h5>Gran ahorro en cada activo de remate</h5>
-            <h6 class="ventajas-text">Ahorros del 30% al 70% del valor comercial</h6>
-          </div>
-        </ion-col>
+    <div class="card-grid">
+      <article class="info-box ventaja">
+        <span class="icon-badge"><i style="-webkit-mask-image:url(assets/imagenes/ventjass/ubicacion.png);mask-image:url(assets/imagenes/ventjass/ubicacion.png)"></i></span>
+        <h3>Propiedades con la mejor ubicación, disponibles solo con remates bancarios</h3>
+        <p class="destacado">Entrega de propiedad deshabitada</p>
+      </article>
 
-        <ion-col size="12" size-md="4">
-          <div class="ventajas">
-            <img class="i-peque" src="../../assets/imagenes/ventjass/legal.png" alt="Legal">
-            <hr class="ventajas-hr">
-            <h5>Trámites ante notario público y acompañamiento en todo tu proceso</h5>
-          </div>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  </div>
+      <article class="info-box ventaja">
+        <span class="icon-badge"><i style="-webkit-mask-image:url(assets/imagenes/ventjass/ahorro.png);mask-image:url(assets/imagenes/ventjass/ahorro.png)"></i></span>
+        <h3>Gran ahorro en cada activo de remate</h3>
+        <p class="destacado">Ahorros del 30% al 70% del valor comercial</p>
+      </article>
 
+      <article class="info-box ventaja">
+        <span class="icon-badge"><i style="-webkit-mask-image:url(assets/imagenes/ventjass/legal.png);mask-image:url(assets/imagenes/ventjass/legal.png)"></i></span>
+        <h3>Trámites ante notario público y acompañamiento en todo tu proceso</h3>
+      </article>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="info-box cta-box">
+      <h3>¿Quieres saber más?</h3>
+      <p>Revisa las propiedades disponibles o escríbenos.</p>
+      <div class="cta-actions">
+        <button type="button" class="btn-gold" routerLink="/catalogo">Ver propiedades</button>
+        <button type="button" class="btn-line" routerLink="/contacto">Contáctanos</button>
+      </div>
+    </div>
+  </section>
 </ion-content>

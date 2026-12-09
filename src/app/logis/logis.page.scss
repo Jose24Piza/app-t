@@ -32,3 +32,9 @@
 .submit-btn {
   @include app-form-submit-btn;
 }
+
+// Tipografía (ver src/theme/_typography.scss)
+h1 {
+  font-size: var(--fs-h1);
+  font-weight: 700;
+}

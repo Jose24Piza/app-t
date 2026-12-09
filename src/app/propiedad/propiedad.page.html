@@ -46,13 +46,37 @@
     <!-- Galería de imágenes -->
     <div class="gallery-section">
       <ion-grid fixed>
+        <!-- Galería estilo Mercado Libre: miniaturas en columna a la izquierda
+             (en móvil, en fila debajo) y una imagen principal grande. -->
         <ion-row *ngIf="propiedad?.images?.length; else sinImagenes">
-          <ion-col size="12" size-md="6" *ngFor="let imagen of propiedad.images">
-            <div class="image-container" (click)="openImage(imagen.url)">
-              <img [src]="imagen.url" alt="Foto de la propiedad" class="property-img">
-              <div class="image-overlay">
-                <ion-icon name="expand-outline"></ion-icon>
-                <span>Ver imagen</span>
+          <ion-col size="12">
+            <div class="ml-gallery">
+              <div class="ml-thumbs">
+                <button
+                  type="button"
+                  class="ml-thumb"
+                  *ngFor="let imagen of propiedad.images; let i = index"
+                  [class.active]="i === imagenActual"
+                  (mouseenter)="seleccionarImagen(i)"
+                  (click)="seleccionarImagen(i)">
+                  <img [src]="imagen.url" alt="Miniatura {{ i + 1 }}">
+                </button>
+              </div>
+
+              <div class="ml-main" (click)="openImage(propiedad.images[imagenActual]?.url)">
+                <img [src]="propiedad.images[imagenActual]?.url" alt="Foto de la propiedad" class="ml-main-img">
+
+                <button type="button" class="ml-arrow ml-prev" *ngIf="propiedad.images.length > 1"
+                        (click)="imagenAnterior($event)" aria-label="Imagen anterior">
+                  <ion-icon name="chevron-back-outline"></ion-icon>
+                </button>
+                <button type="button" class="ml-arrow ml-next" *ngIf="propiedad.images.length > 1"
+                        (click)="imagenSiguiente($event)" aria-label="Imagen siguiente">
+                  <ion-icon name="chevron-forward-outline"></ion-icon>
+                </button>
+
+                <span class="ml-counter">{{ imagenActual + 1 }} / {{ propiedad.images.length }}</span>
+                <span class="ml-zoom-hint"><ion-icon name="expand-outline"></ion-icon> Ampliar</span>
               </div>
             </div>
           </ion-col>
@@ -157,17 +181,12 @@
               </div>
             </div>
 
-            <!-- Botones de descarga -->
-            <div class="download-section">
+            <!-- Ficha técnica: solo para Admin (ver mostrarFichaTecnica en propiedad.page.ts) -->
+            <div class="download-section" *ngIf="mostrarFichaTecnica">
               <ion-button expand="block" class="generate-btn" (click)="Ficha(propiedad.code)">
                 <ion-icon slot="start" name="document-outline"></ion-icon>
                 <b>Generar ficha técnica</b>
               </ion-button>
-
-              <div class="download-note">
-                <ion-icon name="information-circle-outline"></ion-icon>
-                <strong>NOTA:</strong> Se recomienda generar en pantallas grandes para una mejor calidad
-              </div>
             </div>
           </div>
         </ion-col>

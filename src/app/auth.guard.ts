@@ -1,6 +1,6 @@
 // auth.guard.ts
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, Router, UrlTree } from '@angular/router';
 import { AuthService } from './auth.service';
 
 @Injectable({
@@ -13,9 +13,14 @@ export class AuthGuard implements CanActivate {
     private router: Router
   ) {}
 
-  canActivate(): boolean {
+  canActivate(route: ActivatedRouteSnapshot): boolean | UrlTree {
     // ✅ Cambiar de getToken() a isLoggedIn()
     if (this.authService.isLoggedIn()) {
+      // Rutas con data.roles: con sesión pero sin permiso, regresa a Administrar
+      const roles: string[] | undefined = route.data['roles'];
+      if (roles && !this.authService.hasRole(roles)) {
+        return this.router.parseUrl('/administrar');
+      }
       console.log('✅ AuthGuard: Acceso permitido');
       return true;
     } else {

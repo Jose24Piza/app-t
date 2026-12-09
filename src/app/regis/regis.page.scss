@@ -25,10 +25,30 @@
   }
 
 // Mismo formato compartido que en contacto.page.scss
-.custom-input {
+.custom-input, .custom-select {
   @include app-form-field;
+}
+
+// La etiqueta de ion-select no toma el estilo de la de ion-input: se iguala
+// (gris en reposo y dorada al enfocar, en vez del blanco/verde por defecto)
+ion-select.custom-select {
+  color: rgba(255, 255, 255, 0.6);
+  --highlight-color-focused: #ecb460;
+  --highlight-color-valid: #ecb460;
+}
+
+.nota {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--fs-small);
 }
 
 .submit-btn {
   @include app-form-submit-btn;
+}
+
+// Tipografía (ver src/theme/_typography.scss)
+h1 {
+  font-size: var(--fs-h1);
+  font-weight: 700;
 }

@@ -1,225 +1,90 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="../"></ion-back-button>
+      <ion-back-button defaultHref="/catalogo"></ion-back-button>
     </ion-buttons>
-    <ion-title> <b>Propiedad: {{ propiedad.code }}</b></ion-title>
+    <ion-title>Ficha técnica {{ propiedad?.code }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <!-- Contenedor principal centrado con ancho fijo para consistencia -->
-  <div class="content-wrapper">
-    <!-- Contenedor para PDF con márgenes de impresión -->
-    <div #content class="pdf-container cuadro printable-content">
-      
-      <!-- Espacio para margen superior -->
-      <div class="print-margin-top"></div>
-      
-      <!-- Contenido principal con márgenes laterales -->
-      <div class="print-content">
-      <!-- Ficha tecnica -->        
-        <ion-row>
-          <ion-col size="12">
-            <div class="titulo-principal">
-              <h1><b>FICHA TÉCNICA</b></h1>
-            </div>
-          </ion-col>
-        </ion-row>
-      <!-- Precios y logos -->        
-        <ion-row>
-          <ion-col size="2">
-            <img class="logo" src="../../assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png">
-          </ion-col>
-          <ion-col size="8">
-            <ion-row>
-              <ion-col size="12"  >
-                <p class="Precios1">PRECIO DE VENTA: ${{ formatearPrecio(propiedad.price) }}.00</p>
-            <div class="linea"></div>
-              </ion-col>
-            </ion-row>
-          </ion-col>
-          <ion-col size="2">
-            <img class="logo" src="../../assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png">
-          </ion-col>
-        </ion-row>
-<!-- Direccion -->
-        <ion-row>
-          <ion-col size="12" >
-            <h2 class="direc"><ion-icon name="location-sharp"></ion-icon> {{ propiedad.colonia }} - {{ cityLabel(propiedad.city) }}</h2>
-          </ion-col>
-        </ion-row>
+<ion-content>
+  <div #visor class="visor">
+    <p class="aviso" *ngIf="error">{{ error }}</p>
 
-        <!-- Galería + Descripción — el layout se adapta a cuántas fotos tenga -->
-        <!-- la propiedad (hasta 3, ver fotosFicha en el .ts). La "Descripción  -->
-        <!-- y Notas" es un solo bloque reutilizado (ng-template) en los 4     -->
-        <!-- casos, para no duplicar esa lógica y evitar que se desincronice.  -->
-        <ion-row class="seccion galeria-descripcion" [ngSwitch]="fotosFicha.length">
-
-          <!-- Sin fotos: placeholder a ancho completo -->
-          <ng-container *ngSwitchCase="0">
-            <ion-col size="12" class="columna">
-              <div class="imagen-contenedor imagen-contenedor--grande">
-                <img class="imagen-propiedad" src="../../assets/imagenes/NO-PLANO.png" alt="Sin fotos disponibles">
-              </div>
-            </ion-col>
-            <ion-col size="12" class="columna">
-              <ng-container *ngTemplateOutlet="descripcionNotas"></ng-container>
-            </ion-col>
+    <ng-container *ngIf="propiedad">
+      <!-- Controles: no salen en el PDF -->
+      <div class="controles">
+        <div class="plano-opciones">
+          <span class="controles-titulo">Plano (opcional)</span>
+          <ng-container *ngIf="galeria.length > 1">
+            <button type="button" class="miniatura" *ngFor="let url of galeria; let i = index"
+                    [class.activa]="plano === url" [style.background-image]="fondo(url)"
+                    [attr.aria-label]="'Usar la foto ' + (i + 1) + ' como plano'" (click)="elegirPlano(url)"></button>
           </ng-container>
-
-          <!-- Caso 1: 1 foto a ancho completo, descripción debajo -->
-          <ng-container *ngSwitchCase="1">
-            <ion-col size="12" class="columna">
-              <div class="imagen-contenedor imagen-contenedor--grande">
-                <img [src]="fotosFicha[0].url" alt="Foto de la propiedad" class="imagen-propiedad">
-              </div>
-            </ion-col>
-            <ion-col size="12" class="columna">
-              <ng-container *ngTemplateOutlet="descripcionNotas"></ng-container>
-            </ion-col>
-          </ng-container>
-
-          <!-- Caso 2: 2 fotos lado a lado, descripción debajo -->
-          <ng-container *ngSwitchCase="2">
-            <ion-col size="6" class="columna">
-              <div class="imagen-contenedor">
-                <img [src]="fotosFicha[0].url" alt="Foto 1 de la propiedad" class="imagen-propiedad">
-              </div>
-            </ion-col>
-            <ion-col size="6" class="columna">
-              <div class="imagen-contenedor">
-                <img [src]="fotosFicha[1].url" alt="Foto 2 de la propiedad" class="imagen-propiedad">
-              </div>
-            </ion-col>
-            <ion-col size="12" class="columna">
-              <ng-container *ngTemplateOutlet="descripcionNotas"></ng-container>
-            </ion-col>
-          </ng-container>
-
-          <!-- Caso 3: fotos 1 y 2 arriba; foto 3 y descripción comparten fila -->
-          <ng-container *ngSwitchCase="3">
-            <ion-col size="6" class="columna">
-              <div class="imagen-contenedor">
-                <img [src]="fotosFicha[0].url" alt="Foto 1 de la propiedad" class="imagen-propiedad">
-              </div>
-            </ion-col>
-            <ion-col size="6" class="columna">
-              <div class="imagen-contenedor">
-                <img [src]="fotosFicha[1].url" alt="Foto 2 de la propiedad" class="imagen-propiedad">
-              </div>
-            </ion-col>
-            <ion-col size="6" class="columna">
-              <div class="imagen-contenedor">
-                <img [src]="fotosFicha[2].url" alt="Foto 3 de la propiedad" class="imagen-propiedad">
-              </div>
-            </ion-col>
-            <ion-col size="6" class="columna">
-              <ng-container *ngTemplateOutlet="descripcionNotas"></ng-container>
-            </ion-col>
-          </ng-container>
-        </ion-row>
-
-        <!-- Bloque "Descripción y Notas" — una sola definición, reutilizada -->
-        <!-- arriba en los 4 casos vía *ngTemplateOutlet. -->
-        <ng-template #descripcionNotas>
-          <h3 class="subtitulo">Descripción</h3>
-          <div class="descripcion">
-            <!-- Descripción según la categoría -->
-            <p *ngIf="propiedad.category === 'remate'">
-              Las cesiones de derechos o normalmente conocidas como remates bancarios,
-              son cuando una persona adquiere un crédito hipotecario ante una institución financiera,
-              lo incumple o deja de pagar y entra a cartera vencida.
-              La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía,
-              recuperando por este medio el préstamo otorgado.
-            </p>
-
-            <p *ngIf="propiedad.category === 'renta'">
-              Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario)
-              a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario
-              sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.
-            </p>
-
-            <p *ngIf="propiedad.category === 'compra_venta'">
-              La compraventa es el contrato mediante el cual una persona (el vendedor o propietario)
-              se obliga a transferir la propiedad de un inmueble a otra persona (el comprador),
-              a cambio del pago de un precio cierto en dinero.
-            </p>
-
-            <p *ngIf="propiedad.businessLine === 'credito'">
-              Esta propiedad se puede adquirir mediante crédito hipotecario.
-            </p>
-          </div>
-          <h3 class="subtitulo">Notas</h3>
-          <p>{{ propiedad.description || 'Sin notas adicionales.' }}</p>
-        </ng-template>
-
-        <!-- Sección de características principales -->
-        <ion-row class="seccion">
-          <ion-col size="12">
-            <div class="caracteristicas-container">
-              <div class="caracteristica-item">
-                <div class="caracteristica-icono">
-                  <ion-icon name="bed"></ion-icon>
-                </div>
-                <div class="caracteristica-texto">
-                  <p class="caracteristica-titulo">Habitaciones</p>
-                  <p class="caracteristica-valor">{{ propiedad.bedrooms || 'N/A' }}</p>
-                </div>
-              </div>
-
-              <div class="caracteristica-item">
-                <div class="caracteristica-icono">
-                  <ion-icon name="water"></ion-icon>
-                </div>
-                <div class="caracteristica-texto">
-                  <p class="caracteristica-titulo">Baño{{ propiedad.bathrooms > 1 ? 's' : '' }}</p>
-                  <p class="caracteristica-valor">{{ propiedad.bathrooms || 'N/A' }}</p>
-                </div>
-              </div>
-
-              <div class="caracteristica-item">
-                <div class="caracteristica-icono">
-                  <ion-icon name="business"></ion-icon>
-                </div>
-                <div class="caracteristica-texto">
-                  <p class="caracteristica-titulo">Terreno</p>
-                  <p class="caracteristica-valor">{{ propiedad.terrainMeters || 'N/A' }} m²</p>
-                </div>
-              </div>
-
-              <div class="caracteristica-item">
-                <div class="caracteristica-icono">
-                  <ion-icon name="home"></ion-icon>
-                </div>
-                <div class="caracteristica-texto">
-                  <p class="caracteristica-titulo">Construcción</p>
-                  <p class="caracteristica-valor">{{ propiedad.constructionMeters || 'N/A' }} m²</p>
-                </div>
-              </div>
-            </div>
-          </ion-col>
-        </ion-row>
-
-
+          <button type="button" class="boton" (click)="archivo.click()">Subir imagen del plano</button>
+          <button type="button" class="boton" *ngIf="plano" (click)="plano = ''">Quitar plano</button>
+          <input #archivo type="file" accept="image/*" hidden (change)="subirPlano($event)">
+        </div>
+        <button type="button" class="boton principal" (click)="downloadPDF()" [disabled]="isLoading">
+          <ion-icon name="download-outline"></ion-icon>
+          {{ isLoading ? 'Generando PDF…' : 'Descargar PDF' }}
+        </button>
+        <p class="controles-nota">El plano solo se usa en este PDF; no se guarda en la propiedad.</p>
       </div>
-      
-      <!-- Espacio para margen inferior -->
-      <div class="print-margin-bottom"></div>
-      
-    </div>
-  </div>
 
-  <!-- Botón de descarga (se ocultará al generar PDF) -->
-  <ion-fab horizontal="end" vertical="bottom" slot="fixed" class="no-print">
-    <ion-fab-button color="danger" (click)="downloadPDF()" [disabled]="isLoading">
-      <ion-icon class="w" name="download"></ion-icon>
-    </ion-fab-button>
-  </ion-fab>
+      <!-- Vista previa de la hoja -->
+      <div class="marco" [style.width.px]="816 * escala" [style.height.px]="1056 * escala">
+        <div class="escala" [style.transform]="'scale(' + escala + ')'">
+          <div #hoja class="hoja">
 
-  <!-- Spinner de carga -->
-  <div *ngIf="isLoading" class="loading-overlay no-print">
-    <ion-spinner name="crescent"></ion-spinner>
-    <p>Generando PDF...</p>
+            <div class="encabezado">
+              <img class="logo" src="assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png" alt="Triomphe Bienes Raíces">
+              <div class="identificacion">
+                <div class="titulo">{{ titulo }}</div>
+                <div class="direccion">{{ direccion }}</div>
+                <div class="clave">TRIOMPHE BIENES RAÍCES · CLAVE {{ propiedad.code }}</div>
+              </div>
+              <div class="precio">
+                <div class="precio-monto">{{ precio }}</div>
+                <div class="precio-nota">{{ notaPrecio }}</div>
+                <div class="precio-venta">{{ notaVenta }}</div>
+              </div>
+            </div>
+
+            <!-- Fotos: más altas cuando no hay plano -->
+            <div class="fotos" [class.altas]="!plano">
+              <div class="foto principal" *ngIf="fotos[0]; else sinFotos" [style.background-image]="fondo(fotos[0])"></div>
+              <div class="foto secundaria" *ngIf="fotos[1]" [style.background-image]="fondo(fotos[1])"></div>
+              <ng-template #sinFotos>
+                <div class="foto principal vacia">Sin fotos disponibles</div>
+              </ng-template>
+            </div>
+
+            <div class="detalle" [class.sin-plano]="!plano">
+              <div class="columna-plano" *ngIf="plano">
+                <div class="seccion-titulo">PLANO Y DISTRIBUCIÓN</div>
+                <div class="plano" [style.background-image]="fondo(plano)"></div>
+              </div>
+
+              <div class="columna-datos">
+                <div class="bloque">
+                  <div class="seccion-titulo">DATOS GENERALES</div>
+                  <div class="fila" *ngFor="let dato of datos">
+                    <span class="fila-nombre">{{ dato.nombre }}</span>
+                    <span class="fila-valor">{{ dato.valor }}</span>
+                  </div>
+                </div>
+
+                <div class="bloque" *ngIf="parrafos.length">
+                  <div class="seccion-titulo">DESCRIPCIÓN</div>
+                  <p class="parrafo" *ngFor="let parrafo of parrafos">{{ parrafo }}</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </ng-container>
   </div>
 </ion-content>

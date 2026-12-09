@@ -7,6 +7,8 @@ import html2canvas from 'html2canvas';
 import { formatearPrecio } from '../utils/precio.util';
 import { cityLabel, typeLabel, categoryLabel, acquisitionStageLabel } from '../utils/propiedad-labels.util';
 import { abrirWhatsApp } from '../utils/whatsapp.util';
+import { AuthService } from '../auth.service';
+import { ROLES_FICHA } from '../utils/roles.util';
 
 @Component({
   selector: 'app-propiedad',
@@ -36,6 +38,12 @@ export class PropiedadPage implements OnInit {
 
   guardando: boolean = false;
 
+  // El botón "Generar ficha técnica" solo lo ve una cuenta Admin con sesión
+  mostrarFichaTecnica: boolean = false;
+
+  // Índice de la imagen mostrada en grande en la galería (estilo Mercado Libre)
+  imagenActual: number = 0;
+
   // ✅ Variables para el modal de imágenes
   showImageModal: boolean = false;
   selectedImage: string = '';
@@ -47,7 +55,13 @@ export class PropiedadPage implements OnInit {
     private router: Router,
     private servicioBackendService: ServicioBackendService,
     private toastController: ToastController,
+    private authService: AuthService,
   ) { }
+
+  // En cada entrada (Ionic reutiliza la página y pudo cambiar la sesión)
+  ionViewWillEnter() {
+    this.mostrarFichaTecnica = this.authService.isLoggedIn() && this.authService.hasRole(ROLES_FICHA);
+  }
 
   ngOnInit() {
     const clave = this.route.snapshot.paramMap.get('clave');
@@ -60,6 +74,7 @@ export class PropiedadPage implements OnInit {
     this.servicioBackendService.obtenerPropiedad(clave).subscribe(
       data => {
         this.propiedad = data;
+        this.imagenActual = 0;
         this.formData.clave = data?.code || clave; // autocompleta el campo del formulario
         console.log('Propiedad cargada:', this.propiedad);
       },
@@ -67,6 +82,22 @@ export class PropiedadPage implements OnInit {
         console.error('Error al obtener la propiedad:', error);
       }
     );
+  }
+
+  seleccionarImagen(indice: number) {
+    this.imagenActual = indice;
+  }
+
+  imagenAnterior(event?: Event) {
+    event?.stopPropagation(); // no abrir el modal al usar las flechas
+    const total = this.propiedad?.images?.length || 0;
+    if (total) this.imagenActual = (this.imagenActual - 1 + total) % total;
+  }
+
+  imagenSiguiente(event?: Event) {
+    event?.stopPropagation();
+    const total = this.propiedad?.images?.length || 0;
+    if (total) this.imagenActual = (this.imagenActual + 1) % total;
   }
 
   // ✅ Método para abrir imagen ampliada

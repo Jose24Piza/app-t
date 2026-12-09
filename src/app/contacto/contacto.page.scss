@@ -55,11 +55,10 @@ ion-header[collapse="condense"] {
     
     ion-title {
       color: #ecb460;
-      font-size: 2rem;
+      font-size: var(--fs-h1);
       font-weight: 700;
       
       @media (max-width: 768px) {
-        font-size: 1.5rem;
       }
     }
   }
@@ -86,7 +85,7 @@ ion-header[collapse="condense"] {
     
     .form-title {
       color: #ecb460;
-      font-size: 1.8rem;
+      font-size: var(--fs-h2);
       font-weight: 700;
       margin-bottom: 15px;
       display: flex;
@@ -99,13 +98,12 @@ ion-header[collapse="condense"] {
       }
       
       @media (max-width: 768px) {
-        font-size: 1.5rem;
       }
     }
     
     .form-description {
       color: #fff;
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       line-height: 1.6;
       opacity: 0.8;
     }
@@ -215,7 +213,7 @@ ion-header[collapse="condense"] {
     
     h4 {
       color: #ecb460;
-      font-size: 1.3rem;
+      font-size: var(--fs-h3);
       font-weight: 700;
       margin: 0;
     }
@@ -237,6 +235,7 @@ ion-header[collapse="condense"] {
       margin-top: 2px;
       flex-shrink: 0;
     }
+
     
     div {
       flex: 1;
@@ -251,7 +250,7 @@ ion-header[collapse="condense"] {
       
       p {
         color: #fff;
-        font-size: 0.9rem;
+        font-size: var(--fs-small);
         margin: 0;
         line-height: 1.4;
       }
@@ -269,7 +268,7 @@ ion-header[collapse="condense"] {
       }
     }
   }
-  
+
   .office-social {
     margin-top: 20px;
     padding-top: 15px;
@@ -394,3 +393,6 @@ ion-header[collapse="condense"] {
   }
 }
 
+ion-select{
+  color: rgba(255, 255, 255, 0.5);
+}

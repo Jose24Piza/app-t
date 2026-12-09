@@ -30,6 +30,7 @@ export class AdministrarPage implements OnInit {
   banosDisponibles = BANOS_DISPONIBLES;
 
   showFilters: boolean = false;
+  puedeEditar: boolean = false; // según el rol (ver utils/roles.util.ts)
 
   bscador: string = '';
   // Filtros adicionales — se combinan con la búsqueda de texto en aplicarFiltros().
@@ -68,6 +69,11 @@ export class AdministrarPage implements OnInit {
       return;
     }
     this.obtenerPropiedades();
+  }
+
+  // En cada entrada (Ionic reutiliza la página y pudo cambiar el usuario)
+  ionViewWillEnter() {
+    this.puedeEditar = this.authService.canManageProperties();
   }
 
   Propiedad(clave: string) {

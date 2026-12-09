@@ -26,6 +26,12 @@
       placeholder="Buscar por título, ciudad, colonia o clave"
       class="custom-searchbar">
     </ion-searchbar>
+    <!-- Filtros: dentro de la barra (antes era un botón flotante que tapaba el contenido) -->
+    <ion-buttons slot="end">
+      <ion-button class="filter-btn" (click)="toggleFiltros()" aria-label="Filtros">
+        <ion-icon slot="icon-only" name="funnel-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 
   <!-- Filtro rápido por línea de negocio (Property.businessLine) -->
@@ -53,22 +59,20 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<!-- Sin fullscreen: el contenido (y su barra de desplazamiento) empieza debajo del
+     encabezado en vez de correr por detrás y quedar tapado por él -->
+<ion-content>
   <ion-header collapse="condense">
     <ion-toolbar>
       <ion-title size="large">Catálogo de Propiedades</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <!-- Botón de filtros flotante -->
-  <ion-fab vertical="top" horizontal="end" slot="fixed">
-    <ion-fab-button (click)="toggleFiltros()" class="fab-filter">
-      <ion-icon name="funnel-outline"></ion-icon>
-    </ion-fab-button>
-  </ion-fab>
-
-  <!-- Panel de filtros -->
-  <div class="filter-panel" [ngClass]="{'filter-visible': showFilters, 'filter-hidden': !showFilters}">
+  <!-- Panel de filtros — slot="fixed" para que se quede anclado a la pantalla
+       (justo debajo del header) sin importar cuánto se haya bajado el scroll;
+       antes vivía en el flujo normal del contenido y quedaba fuera de vista
+       arriba si el usuario ya había bajado la pantalla. -->
+  <div class="filter-panel" slot="fixed" [ngClass]="{'filter-visible': showFilters, 'filter-hidden': !showFilters}">
     <div class="filter-header">
       <h3>
         <ion-icon name="options-outline"></ion-icon>
@@ -252,27 +256,39 @@
                 </div>
 
                 <!-- Detalles adicionales -->
-                <div class="property-features" *ngIf="propiedad.bedrooms || propiedad.bathrooms || propiedad.terrainMeters">
+                <div class="property-features" *ngIf="propiedad.bedrooms || propiedad.bathrooms || propiedad.terrainMeters || propiedad.constructionMeters">
                   <div class="feature-item" *ngIf="propiedad.bedrooms">
                     <ion-icon name="bed-outline"></ion-icon>
-                    <span>{{ propiedad.bedrooms }} rec.</span>
+                    <div class="feature-text">
+                      <span class="feature-label">{{ propiedad.bedrooms == 1 ? 'Recámara' : 'Recámaras' }}</span>
+                      <span class="feature-value">{{ propiedad.bedrooms }}</span>
+                    </div>
                   </div>
                   <div class="feature-item" *ngIf="propiedad.bathrooms">
-                    <ion-icon name="water-outline"></ion-icon>
-                    <span>{{ propiedad.bathrooms }} baños</span>
+                    <ion-icon src="assets/icons/shower-outline.svg"></ion-icon>
+                    <div class="feature-text">
+                      <span class="feature-label">{{ propiedad.bathrooms == 1 ? 'Baño' : 'Baños' }}</span>
+                      <span class="feature-value">{{ propiedad.bathrooms }}</span>
+                    </div>
                   </div>
                   <div class="feature-item" *ngIf="propiedad.terrainMeters">
                     <ion-icon name="resize-outline"></ion-icon>
-                    <span>{{ propiedad.terrainMeters }} m²</span>
+                    <div class="feature-text">
+                      <span class="feature-label">Terreno</span>
+                      <span class="feature-value">{{ propiedad.terrainMeters }}&nbsp;m²</span>
+                    </div>
                   </div>
                   <div class="feature-item" *ngIf="propiedad.constructionMeters">
-                    <ion-icon name="build-outline"></ion-icon>
-                    <span>{{ propiedad.constructionMeters }} m²</span>
+                    <ion-icon name="home-outline"></ion-icon>
+                    <div class="feature-text">
+                      <span class="feature-label">Construcción</span>
+                      <span class="feature-value">{{ propiedad.constructionMeters }}&nbsp;m²</span>
+                    </div>
                   </div>
                 </div>
 
                 <!-- Botones de acción -->
-                <div class="button-container">
+                <div class="button-container" *ngIf="puedeEditar">
                   <ion-button class="action-btn edit-btn" (click)="Propiedad(propiedad.code)">
                     <ion-icon slot="start" name="create-outline"></ion-icon>
                     <b>Editar</b>
@@ -290,7 +306,7 @@
               <ion-label class="empty-state">
                 <ion-icon name="home-outline" class="empty-icon"></ion-icon>
                 <h3>No hay propiedades disponibles</h3>
-                <p>Agrega tu primera propiedad usando el botón de abajo</p>
+                <p *ngIf="puedeEditar">Agrega tu primera propiedad usando el botón de abajo</p>
               </ion-label>
             </ion-item>
           </ion-list>
@@ -300,7 +316,7 @@
   </div>
 
   <!-- Botón flotante para agregar -->
-  <ion-fab horizontal="end" vertical="bottom" slot="fixed">
+  <ion-fab horizontal="end" vertical="bottom" slot="fixed" *ngIf="puedeEditar">
     <ion-fab-button class="add-fab" (click)="Agregar()">
       <ion-icon name="add"></ion-icon>
     </ion-fab-button>

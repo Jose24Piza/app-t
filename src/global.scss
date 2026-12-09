@@ -31,16 +31,14 @@
 @import 'swiper/scss/autoplay';
 @import 'swiper/scss/pagination';
 @import 'swiper/scss/navigation';
+
+// Tipografía de todo el sitio (va después de Ionic/Bootstrap para que mande)
+@import './theme/typography';
+
 ion-toolbar{//Barra de cabecera
     color: #ffffff;
     --background: #0D1014;
     font-weight: bold;
-
-    /*font-family: 'Roboto', sans-serif;
-    font-family: 'Montserrat', sans-serif;*/
-    font-family: 'Open Sans', sans-serif;
-    //font-family: 'Lato', sans-serif;
-    //font-family: 'Merriweather', serif;
 
   }
   ion-content {//todo lo de debajo de la barra

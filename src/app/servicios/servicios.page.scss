@@ -1,313 +1,51 @@
 // Estilos compartidos de formulario (mismo look en contacto/servicios/
 // propiedad/agregar/editar/logis/regis) — ver src/theme/_form-controls.scss
 @import '../../theme/form-controls';
+// Diseño compartido con conócenos y proceso
+@import '../../theme/page-layout';
 
 // Variables de color
 $color-primary: #0D1014;
-$color-secondary: #212934;
 $color-accent: #D2A057;
 $color-accent-light: #ecb460;
-$color-text: #fff;
-$color-text-dark: #212934;
 
-ion-content {
-  --background: none;
-  background-color: $color-primary;
-  position: relative;
-  
-  // Overlay para mejorar legibilidad
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(13, 16, 20, 0.92);
-    pointer-events: none;
-  }
-}
-
-// Logo en el header
-.logTop {
-  height: 45px;
-  width: auto;
-  margin: 0 auto;
-  display: block;
-  
-  @media (max-width: 768px) {
-    height: 35px;
-  }
-}
-
-ion-toolbar {
-  --background: rgba(13, 16, 20, 0.95);
-  --border-color: $color-accent-light;
-  --border-width: 0 0 1px 0;
-  --border-style: solid;
-}
-
-// Título del header colapsado
-ion-header[collapse="condense"] {
-  ion-toolbar {
-    --background: transparent;
-    
-    ion-title {
-      color: $color-accent-light;
-      font-size: 2.2rem;
-      font-weight: 700;
-
-      @media (max-width: 768px) {
-        font-size: 1.7rem;
-      }
-    }
-  }
-}
-
-// Card principal de servicios
-.servicios {
-  margin: 20px;
-  background: transparent;
-  box-shadow: none;
-  animation: fadeInUp 0.8s ease-out;
-  
-  .subtitulo {
-    color: $color-accent-light;
-    font-size: 2.8rem;
-    font-weight: 700;
-    margin-bottom: 40px;
-    position: relative;
-    display: inline-block;
-    text-align: left;
-    padding-bottom: 15px;
-    text-transform: capitalize;
-
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 80px;
-      height: 3px;
-      background: $color-accent-light;
-      border-radius: 2px;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 2.2rem;
-      text-align: center;
-      display: block;
-
-      &::after {
-        left: 50%;
-        transform: translateX(-50%);
-        width: 60px;
-      }
-    }
-  }
-}
-
-// Grid y columnas
-ion-grid {
-  position: relative;
-  z-index: 1;
-}
-
-ion-row {
-  margin: 0 -10px;
-}
-
-// Tarjetas de servicios
-.ventajas {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(160deg, rgba(33, 41, 52, 0.85) 0%, rgba(17, 20, 26, 0.85) 100%);
-  backdrop-filter: blur(10px);
-  border-radius: 18px;
-  padding: 26px 22px;
-  margin: 15px 10px;
-  text-align: center;
-  transition: all 0.35s ease;
-  border: 1px solid rgba($color-accent-light, 0.15);
-  height: 100%;
+// Tarjetas de servicio: el botón siempre queda al fondo, alineado entre tarjetas
+.service-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  animation: fadeInUp 0.8s ease-out;
-  animation-fill-mode: both;
+  align-items: flex-start;
 
-  // Barra de acento superior en vez del <hr> plano
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, $color-accent-light, transparent);
-    opacity: 0.7;
+  p {
+    margin-bottom: 20px;
   }
 
-  &:hover {
-    transform: translateY(-6px);
-    border-color: rgba($color-accent-light, 0.4);
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
-    background: linear-gradient(160deg, rgba(33, 41, 52, 0.95) 0%, rgba(17, 20, 26, 0.95) 100%);
-  }
-
-  // Animaciones escalonadas
-  &:nth-child(1) { animation-delay: 0.1s; }
-  &:nth-child(2) { animation-delay: 0.2s; }
-  &:nth-child(3) { animation-delay: 0.3s; }
-  &:nth-child(4) { animation-delay: 0.4s; }
-
-  // Insignia circular compartida por los iconos ion-icon y las imágenes
-  .i-peque,
-  .servicios-icon {
-    box-sizing: content-box;
-    width: 70px;
-    height: 70px;
-    padding: 24px;
-    margin: 0 auto 22px;
-    background: linear-gradient(135deg, rgba($color-accent-light, 0.18), rgba($color-accent-light, 0.04));
-    border: 1px solid rgba($color-accent-light, 0.3);
-    border-radius: 50%;
-    transition: transform 0.3s ease, background 0.3s ease;
-
-    @media (max-width: 768px) {
-      width: 65px;
-      height: 65px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-  }
-
-  &:hover .i-peque,
-  &:hover .servicios-icon {
-    transform: scale(1.08);
-    background: linear-gradient(135deg, rgba($color-accent-light, 0.28), rgba($color-accent-light, 0.08));
-  }
-
-  .i-peque {
-    filter: brightness(0) invert(1);
-  }
-
-  .servicios-icon {
-    font-size: 56px;
-    line-height: 56px;
-    color: #fff;
-
-    @media (max-width: 768px) {
-      font-size: 46px;
-      line-height: 46px;
-    }
-  }
-
-  h4 {
-    color: $color-accent-light;
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 0 0 14px;
-    line-height: 1.3;
-    text-transform: capitalize;
-
-    @media (max-width: 768px) {
-      font-size: 1.2rem;
-    }
-  }
-
-  h6 {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 1.15rem;
-    line-height: 1.65;
-    margin-top: 4px;
-
-    @media (max-width: 768px) {
-      font-size: 1.05rem;
-    }
-  }
-
-  // El <hr> se reemplaza visualmente por la barra de acento superior
-  .ventajas-hr {
-    display: none;
-  }
-
-  // Botón "Solicitar información" que abre el modal del formulario
-  .solicitar-btn {
-    margin-top: 18px;
-    --border-radius: 10px;
-    --border-color: rgba($color-accent-light, 0.5);
-    --border-width: 1px;
-    --color: #{$color-accent-light};
-    font-size: 0.9rem;
-    text-transform: none;
-
-    &:hover {
-      --background: rgba(236, 180, 96, 0.1);
-    }
+  .btn-line {
+    width: 100%;
+    margin-top: auto;
   }
 }
 
-// Estilo especial para la última tarjeta (que ocupa toda la fila):
-// mismo layout centrado (icono arriba, título debajo) que las otras tres,
-// pero con el texto notablemente más grande y usando casi todo el ancho de
-// la tarjeta, para que no se vea vacía a los lados como con las otras 3.
-// Nota: antes se intentaba seleccionar con "ion-col[size='12'] .ventajas h6",
-// pero TODOS los ion-col tienen el atributo HTML size="12" (size-md="4" es
-// aparte, solo aplica desde pantallas medianas) — ese selector hacía match
-// con las 4 tarjetas, no solo con esta. Por eso ahora usa una clase propia
-// (.ventajas-full) puesta directamente en el HTML de esta tarjeta.
-// Tarjeta "Especializados en" — el <div class="ventajas"> de este item es un
-// flex-column centrado (definido arriba, compartido con las otras 3 tarjetas);
-// esta regla hace que el grid de 3 sub-temas ocupe todo su ancho en vez de
-// encogerse al contenido (que es lo que haría un hijo normal de un flex
-// container con align-items: center).
-.ventajas-full {
-  .especializacion-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 40px;
-    row-gap: 28px;
-    width: 100%;
-    margin: 6px 0 10px;
+// Bloque "Especializados en": 3 columnas y un solo botón
+.especializados {
+  text-align: center;
 
-    @media (max-width: 900px) {
-      grid-template-columns: 1fr;
-      row-gap: 30px;
+  .card-grid {
+    gap: 28px;
+    text-align: left;
+  }
+
+  .btn-gold {
+    margin-top: 24px;
+
+    @media (max-width: 899px) {
+      width: 100%;
     }
   }
 
-  .especializacion-item {
-    position: relative;
-    text-align: left;
-
-    // Divisor vertical entre columnas (solo en escritorio, no tras la última)
-    &:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      right: -20px;
-      width: 1px;
-      background: rgba($color-accent-light, 0.18);
-
-      @media (max-width: 900px) {
-        display: none;
-      }
-    }
-
-    h4 {
-      text-align: left;
-    }
-
-    // Un poco más chico que el 1.4rem general de esta tarjeta: en 3 columnas
-    // angostas se lee mejor, pero sigue siendo más grande que las otras 3
-    // tarjetas de servicios (1.15rem).
-    h6 {
-      text-align: left;
-      font-size: 1.2rem;
-      max-width: none;
+  @media (max-width: 899px) {
+    .especializacion-item:not(:last-child) {
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba($color-accent-light, 0.18);
     }
   }
 }
@@ -353,7 +91,7 @@ ion-row {
 
     .form-title {
       color: $color-accent-light;
-      font-size: 1.4rem;
+      font-size: var(--fs-h2);
       font-weight: 700;
       margin-bottom: 12px;
       display: flex;
@@ -368,7 +106,7 @@ ion-row {
 
     .form-description {
       color: #fff;
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       line-height: 1.6;
       opacity: 0.8;
     }
@@ -391,93 +129,5 @@ ion-row {
     &[disabled] {
       opacity: 0.6;
     }
-  }
-}
-
-// Responsive para tablets
-@media (min-width: 769px) and (max-width: 1023px) {
-  .servicios {
-    margin: 15px;
-  }
-
-  .subtitulo {
-    font-size: 2.4rem;
-  }
-
-  .ventajas {
-    padding: 5px 5px;
-
-    h4 {
-      font-size: 1.55rem;  /* Tamaño intermedio para tablet */
-    }
-  }
-}
-
-// Responsive para móviles
-@media (max-width: 767px) {
-  .servicios {
-    margin: 10px;
-
-    .subtitulo {
-      margin-bottom: 30px;
-    }
-  }
-
-  .ventajas {
-    padding: 10px 10px;
-    margin: 10px 0;
-
-    h4 {
-      font-size: 1.65rem;
-    }
-
-    h6 {
-      font-size: 1.35rem;
-    }
-  }
-}
-
-// Animaciones
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-// Scrollbar personalizada
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: $color-primary;
-}
-
-::-webkit-scrollbar-thumb {
-  background: $color-accent-light;
-  border-radius: 4px;
-  
-  &:hover {
-    background: $color-accent;
-  }
-}
-
-// Ajustes de Ionic Card
-ion-card {
-  --background: transparent;
-  box-shadow: none;
-}
-
-// Reducción de animaciones para accesibilidad
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

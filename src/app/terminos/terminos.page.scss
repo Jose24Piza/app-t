@@ -53,11 +53,10 @@ ion-header[collapse="condense"] {
     
     ion-title {
       color: #ecb460;
-      font-size: 2rem;
+      font-size: var(--fs-h1);
       font-weight: 700;
       
       @media (max-width: 768px) {
-        font-size: 1.5rem;
       }
     }
   }
@@ -109,7 +108,7 @@ ion-header[collapse="condense"] {
   
   .terminos-titulo {
     color: #ffffff;
-    font-size: 2.2rem;
+    font-size: var(--fs-h1);
     font-weight: 700;
     margin: 0;
     
@@ -130,7 +129,6 @@ ion-header[collapse="condense"] {
     }
     
     @media (max-width: 768px) {
-      font-size: 1.8rem;
     }
   }
   
@@ -144,7 +142,7 @@ ion-header[collapse="condense"] {
   
   .terminos-fecha {
     color: #ffffff;
-    font-size: 0.9rem;
+    font-size: var(--fs-small);
     opacity: 0.7;
     margin: 0;
     
@@ -186,12 +184,11 @@ ion-header[collapse="condense"] {
   
   .section-title {
     color: #ecb460;
-    font-size: 1.3rem;
+    font-size: var(--fs-h3);
     font-weight: 700;
     margin: 5px 0 15px;
     
     @media (max-width: 768px) {
-      font-size: 1.1rem;
     }
   }
   
@@ -206,7 +203,7 @@ ion-header[collapse="condense"] {
   .section-content {
     p {
       color: #ffffff;
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       line-height: 1.8;
       text-align: justify;
       margin: 0;
@@ -218,13 +215,12 @@ ion-header[collapse="condense"] {
       }
       
       @media (max-width: 768px) {
-        font-size: 0.9rem;
         line-height: 1.6;
       }
     }
     
     .intro-text {
-      font-size: 1rem;
+      font-size: var(--fs-body);
       line-height: 1.8;
       opacity: 0.95;
       
@@ -233,7 +229,6 @@ ion-header[collapse="condense"] {
       }
       
       @media (max-width: 768px) {
-        font-size: 0.95rem;
       }
     }
   }
@@ -385,24 +380,22 @@ ion-header[collapse="condense"] {
     div {
       h3 {
         color: #ecb460;
-        font-size: 1.1rem;
+        font-size: var(--fs-h3);
         font-weight: 700;
         margin: 0 0 8px;
         
         @media (max-width: 768px) {
-          font-size: 1rem;
         }
       }
       
       p {
         color: #ffffff;
-        font-size: 0.95rem;
+        font-size: var(--fs-body);
         line-height: 1.6;
         margin: 0;
         opacity: 0.92;
         
         @media (max-width: 768px) {
-          font-size: 0.9rem;
         }
       }
     }
@@ -418,7 +411,7 @@ ion-header[collapse="condense"] {
   
   p {
     color: #ffffff;
-    font-size: 0.85rem;
+    font-size: var(--fs-small);
     margin: 0;
     opacity: 0.7;
     
@@ -435,7 +428,7 @@ ion-header[collapse="condense"] {
   
   .footer-sub {
     margin-top: 8px;
-    font-size: 0.8rem;
+    font-size: var(--fs-small);
     opacity: 0.5;
   }
 }

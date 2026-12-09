@@ -16,117 +16,91 @@
     </ion-toolbar>
   </ion-header> 
 
-  <ion-card class="servicios">
-    <h1 class="subtitulo">Servicios:</h1>
-    
-    <ion-grid fixed>
-      <ion-row>
-        <!-- ============================================================ -->
-        <!-- SERVICIO 1: Corretaje, compra y venta de propiedades -->
-        <!-- ============================================================ -->
-        <ion-col size="12" size-md="4">
-          <div class="ventajas">
-            <img class="i-peque" src="../../assets/imagenes/Proceso/3--2.png" alt="Corretaje">
-            <hr class="ventajas-hr">
-            <h4>Corretaje, Compra y venta de Propiedades:</h4>
-            <h6>
-              Asesoramos y facilitamos todo el proceso de compra y venta de inmuebles,
-              garantizando transacciones seguras y beneficiosas de crédito o Contado.
-            </h6>
-            <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
-            <ion-button class="solicitar-btn" fill="outline"
-              (click)="abrirFormulario('vender', 'Te ayudamos a vender tu propiedad')">
-              Te ayudamos a vender tu propiedad
-              <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
-            </ion-button>
-          </div>
-        </ion-col>
+  <div class="page-hero">
+    <h1>Servicios</h1>
+    <p>Elige el servicio que necesitas y déjanos tus datos.</p>
+  </div>
 
-        <!-- ============================================================ -->
-        <!-- SERVICIO 2: Intermediación en compra de cesiones de derechos -->
-        <!-- ============================================================ -->
-        <ion-col size="12" size-md="4">
-          <div class="ventajas">
-            <ion-icon class="servicios-icon" name="people-outline"></ion-icon>
-            <hr class="ventajas-hr">
-            <h4>Intermediación en la compra de cesiones de derechos:</h4>
-            <h6>
-              Contamos con una amplia cartera de propiedades de instituciones financieras a
-              nivel nacional, ideales para inversión o vivienda (remates bancarios).
-            </h6>
-            <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
-            <ion-button class="solicitar-btn" fill="outline"
-              (click)="abrirFormulario('comprar', 'Solicitar información sobre propiedades en nuestro inventario')">
-              Solicitar información sobre propiedades
-              <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
-            </ion-button>
-          </div>
-        </ion-col>
+  <!-- Servicios principales. Cada botón abre el modal "Solicitar información"
+       que está al final del archivo. -->
+  <section class="page-section">
+    <div class="card-grid">
+      <article class="info-box service-card">
+        <span class="icon-badge"><i style="-webkit-mask-image:url(assets/imagenes/Proceso/3--2.png);mask-image:url(assets/imagenes/Proceso/3--2.png)"></i></span>
+        <h3>Corretaje, compra y venta de propiedades</h3>
+        <p>
+          Asesoramos y facilitamos todo el proceso de compra y venta de inmuebles,
+          garantizando transacciones seguras y beneficiosas de crédito o contado.
+        </p>
+        <button type="button" class="btn-line" (click)="abrirFormulario('vender', 'Te ayudamos a vender tu propiedad')">
+          Te ayudamos a vender tu propiedad
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </article>
 
-        <!-- ============================================================ -->
-        <!-- SERVICIO 3: Asesorías (inmobiliario, contable, legal, etc.) -->
-        <!-- ============================================================ -->
-        <ion-col size="12" size-md="4">
-          <div class="ventajas">
-            <ion-icon class="servicios-icon" name="trending-up-outline"></ion-icon>
-            <hr class="ventajas-hr">
-            <h4>Asesorías en:</h4>
-            <h6>
-              Inmobiliario, Inversiones, Contable, legal, Notarial y Financieras.
-            </h6>
-            <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
-            <ion-button class="solicitar-btn" fill="outline"
-              (click)="abrirFormulario('asesoria', 'Asesorías (inmobiliario, contable, legal, notarial y financieras)')">
-              Solicitar información
-              <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
-            </ion-button>
-          </div>
-        </ion-col>
+      <article class="info-box service-card">
+        <ion-icon class="icon-badge" name="people-outline"></ion-icon>
+        <h3>Intermediación en la compra de cesiones de derechos</h3>
+        <p>
+          Contamos con una amplia cartera de propiedades de instituciones financieras a
+          nivel nacional, ideales para inversión o vivienda (remates bancarios).
+        </p>
+        <button type="button" class="btn-line" (click)="abrirFormulario('comprar', 'Solicitar información sobre propiedades en nuestro inventario')">
+          Solicitar información sobre propiedades
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </article>
 
-        <!-- ============================================================ -->
-        <!-- SERVICIO 4 (ancho completo): Especializados en crédito hipotecario, legal y notarial -->
-        <!-- ============================================================ -->
-        <ion-col size="12">
-          <div class="ventajas ventajas-full">
-            <img class="i-peque" src="../../assets/imagenes/Proceso/7--2.png" alt="Asesoría">
-            <hr class="ventajas-hr">
-            <!-- 3 sub-temas en columnas (mismos títulos/textos, solo agrupados en grid) -->
-            <div class="especializacion-grid">
-              <div class="especializacion-item">
-                <h4>Especializadas en: </h4>
-                <h6>
-                  Resolución de su crédito hipotecario (Cancelación , traspaso o reestructura).
-                </h6>
-              </div>
+      <article class="info-box service-card">
+        <ion-icon class="icon-badge" name="trending-up-outline"></ion-icon>
+        <h3>Asesorías</h3>
+        <p>Inmobiliarias, de inversiones, contables, legales, notariales y financieras.</p>
+        <button type="button" class="btn-line" (click)="abrirFormulario('asesoria', 'Asesorías (inmobiliario, contable, legal, notarial y financieras)')">
+          Solicitar información
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </article>
+    </div>
+  </section>
 
-              <div class="especializacion-item">
-                <h4>Legal:</h4>
-                <h6>
-                  Ofrecemos servicios legales especializados para la protección de sus intereses
-                  y la resolución de cualquier conflicto inmobiliario.
-                </h6>
-              </div>
+  <section class="page-section">
+    <div class="section-header">
+      <h2>Especializados en</h2>
+    </div>
 
-              <div class="especializacion-item">
-                <h4>Notarial:</h4>
-                <h6>
-                  Trabajamos con diversas notarías a nivel nacional, por lo que garantizamos el
-                  mejor asesoramiento para cada caso particular.
-                </h6>
-              </div>
-            </div>
+    <div class="info-box especializados">
+      <div class="card-grid">
+        <div class="especializacion-item">
+          <span class="icon-badge"><i style="-webkit-mask-image:url(assets/imagenes/Proceso/7--2.png);mask-image:url(assets/imagenes/Proceso/7--2.png)"></i></span>
+          <h3>Crédito hipotecario</h3>
+          <p>Resolución de su crédito hipotecario (cancelación, traspaso o reestructura).</p>
+        </div>
 
-            <!-- Botón que abre el formulario (modal de "Solicitar información" al final del archivo) -->
-            <ion-button class="solicitar-btn" fill="outline"
-              (click)="abrirFormulario('credito', 'Te ayudamos a resolver tu crédito hipotecario')">
-              Solicitar información
-              <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
-            </ion-button>
-          </div>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  </ion-card>
+        <div class="especializacion-item">
+          <ion-icon class="icon-badge" name="shield-checkmark-outline"></ion-icon>
+          <h3>Legal</h3>
+          <p>
+            Ofrecemos servicios legales especializados para la protección de sus intereses
+            y la resolución de cualquier conflicto inmobiliario.
+          </p>
+        </div>
+
+        <div class="especializacion-item">
+          <ion-icon class="icon-badge" name="document-text-outline"></ion-icon>
+          <h3>Notarial</h3>
+          <p>
+            Trabajamos con diversas notarías a nivel nacional, por lo que garantizamos el
+            mejor asesoramiento para cada caso particular.
+          </p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-gold" (click)="abrirFormulario('credito', 'Te ayudamos a resolver tu crédito hipotecario')">
+        Te ayudamos con tu crédito hipotecario
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </button>
+    </div>
+  </section>
 
   <!-- ================================================================== -->
   <!-- MODAL "SOLICITAR INFORMACIÓN" — mismo formato visual que el         -->

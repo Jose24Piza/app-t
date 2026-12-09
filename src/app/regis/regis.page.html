@@ -48,6 +48,37 @@
                  name="confirmPassword">
       </ion-input>
 
+      <ion-select class="custom-select"
+                  label="Rol"
+                  label-placement="floating"
+                  fill="outline"
+                  interface="popover"
+                  [(ngModel)]="role"
+                  name="role">
+        <ion-select-option *ngFor="let rol of rolesDisponibles" [value]="rol.value">
+          {{ rol.label }}
+        </ion-select-option>
+      </ion-select>
+
+      <ng-container *ngIf="role === 'asesor_ventas'">
+        <ion-select class="custom-select"
+                    *ngIf="coordinadores.length; else sinCoordinadores"
+                    label="Supervisor (Coordinador de Ventas)"
+                    label-placement="floating"
+                    fill="outline"
+                    interface="popover"
+                    [(ngModel)]="supervisorId"
+                    name="supervisorId">
+          <ion-select-option [value]="null">Sin supervisor</ion-select-option>
+          <ion-select-option *ngFor="let coordinador of coordinadores" [value]="coordinador.id">
+            {{ coordinador.name }}
+          </ion-select-option>
+        </ion-select>
+        <ng-template #sinCoordinadores>
+          <p class="nota">No hay coordinadores de ventas registrados; el asesor quedará sin supervisor.</p>
+        </ng-template>
+      </ng-container>
+
       <div class="button-container">
         <ion-button expand="full"
                    class="submit-btn"

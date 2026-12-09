@@ -1,11 +1,25 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Router } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import { formatearPrecio } from '../utils/precio.util';
-import { cityLabel } from '../utils/propiedad-labels.util';
+import { formatearPrecio, limpiarPrecio } from '../utils/precio.util';
+import { acquisitionStageLabel, cityLabel, typeLabel } from '../utils/propiedad-labels.util';
+
+// Hoja tamaño carta a 96 dpi (igual que el diseño de referencia)
+const ANCHO_HOJA = 816;
+
+const ESTADOS: Record<string, string> = { juarez: 'Chih.', chihuahua: 'Chih.', queretaro: 'Qro.' };
+
+// En la BD hay textos en MAYÚSCULAS: "GENERAL J.L. MONTERDE" -> "General J.L. Monterde"
+function presentable(texto: string | null | undefined): string {
+  const limpio = (texto || '').trim();
+  if (limpio !== limpio.toUpperCase()) return limpio;
+  return limpio
+    .toLowerCase()
+    .replace(/(^|[\s.\-(/])([a-záéíóúñü])/g, (_, antes, letra) => antes + letra.toUpperCase())
+    .replace(/ (De|Del|La|Las|Los|Y)(?= )/g, (palabra) => palabra.toLowerCase());
+}
 
 @Component({
   selector: 'app-ficha-tecnica',
@@ -13,156 +27,175 @@ import { cityLabel } from '../utils/propiedad-labels.util';
   styleUrls: ['./ficha-tecnica.page.scss'],
 })
 export class FichaTecnicaPage implements OnInit {
-  @ViewChild('content', { static: false }) content!: ElementRef;
+  @ViewChild('hoja') hoja?: ElementRef<HTMLElement>;
+  @ViewChild('visor') visor?: ElementRef<HTMLElement>;
 
-  // Precios guardados como string y a veces con comas (ver utils/precio.util.ts);
-  // se expone así para poder llamarlo desde el HTML como formatearPrecio(propiedad.price)
-  formatearPrecio = formatearPrecio;
-  cityLabel = cityLabel;
-
-  propiedad: any = {};
-  clave: string | null = '';
+  propiedad: any = null;
+  clave: string = '';
+  error: string = '';
   isLoading: boolean = false;
+  escala: number = 1; // para que la hoja quepa en pantallas angostas
 
-  // La ficha técnica solo muestra hasta 3 fotos, en el orden en que vienen
-  // de la galería (propiedad.images, ya ordenadas por "order" desde el
-  // backend). El layout (1, 2 o 3 columnas) se decide según cuántas haya.
-  get fotosFicha(): any[] {
-    return (this.propiedad?.images || []).slice(0, 3);
-  }
+  // Fotos de la galería: portada primero y luego según su orden
+  galeria: string[] = [];
+  // El plano no se guarda en la BD: se elige de la galería o desde el equipo,
+  // y solo se usa para este PDF.
+  plano: string = '';
 
-  constructor(        
-    private router: Router,
+  // Datos de la hoja, armados a partir de los campos de la propiedad
+  titulo = '';
+  direccion = '';
+  precio = '';
+  notaPrecio = '';
+  notaVenta = '';
+  datos: { nombre: string, valor: string }[] = [];
+  parrafos: string[] = [];
+
+  constructor(
     private servicioBackendService: ServicioBackendService,
     private route: ActivatedRoute,
   ) { }
 
   ngOnInit() {
-    this.clave = this.route.snapshot.paramMap.get('clave');
-    if (this.clave) {
-      this.obtenerPropiedad(this.clave);
-    }
-  }
-
-  obtenerPropiedad(clave: string) {
-    this.servicioBackendService.obtenerPropiedad(clave).subscribe(
-      data => {
-        this.propiedad = data;
+    this.clave = this.route.snapshot.paramMap.get('clave') || '';
+    this.servicioBackendService.obtenerPropiedad(this.clave).subscribe({
+      next: (propiedad: any) => {
+        this.prepararFicha(propiedad);
+        setTimeout(() => this.ajustarEscala());
       },
-      error => {
+      error: (error) => {
         console.error('Error al obtener la propiedad:', error);
+        this.error = 'No se pudo cargar la propiedad.';
       }
-    );
+    });
   }
 
-  // Método mejorado para descargar el contenido como PDF
+  ionViewDidEnter() {
+    this.ajustarEscala();
+  }
+
+  @HostListener('window:resize')
+  ajustarEscala() {
+    const ancho = this.visor?.nativeElement.clientWidth;
+    if (ancho) this.escala = Math.min(1, (ancho - 24) / ANCHO_HOJA);
+  }
+
+  // Foto principal y segunda imagen: las primeras que no se usen como plano
+  get fotos(): string[] {
+    return this.galeria.filter(url => url !== this.plano).slice(0, 2);
+  }
+
+  elegirPlano(url: string) {
+    this.plano = this.plano === url ? '' : url;
+  }
+
+  subirPlano(evento: Event) {
+    const input = evento.target as HTMLInputElement;
+    const archivo = input.files?.[0];
+    if (!archivo) return;
+    const lector = new FileReader();
+    lector.onload = () => this.plano = String(lector.result);
+    lector.readAsDataURL(archivo);
+    input.value = ''; // permite volver a elegir el mismo archivo
+  }
+
+  fondo(url: string): string {
+    return `url("${url}")`;
+  }
+
+  private prepararFicha(p: any) {
+    this.propiedad = p;
+    this.galeria = [...(p.images || [])]
+      .sort((a, b) => Number(b.isCover) - Number(a.isCover) || a.order - b.order)
+      .map(imagen => imagen.url);
+
+    const ciudad = cityLabel(p.city);
+    const colonia = presentable(p.colonia);
+    const calle = presentable(p.address);
+    this.titulo = colonia ? `${colonia} · ${ciudad}` : p.title;
+    this.direccion = [
+      calle,
+      // La dirección a veces ya incluye la colonia
+      calle.toLowerCase().includes(colonia.toLowerCase()) ? '' : colonia,
+      ciudad,
+      ESTADOS[p.city],
+    ].filter(Boolean).join(', ');
+
+    const monto = Number(limpiarPrecio(p.price));
+    this.precio = monto > 0 ? `$${formatearPrecio(p.price)}` : 'A consultar';
+
+    const credito = p.businessLine === 'credito' || p.category === 'credito';
+    const renta = p.category === 'renta' || p.businessLine === 'renta';
+    const remate = p.category === 'remate' && !credito;
+    // En remates no se aceptan créditos (ver Preguntas frecuentes)
+    const soloContado = remate || p.businessLine === 'contado';
+
+    const venta = remate ? 'Remate bancario'
+      : credito ? 'Crédito hipotecario'
+      : renta ? 'Renta'
+      : p.businessLine === 'inversion' ? 'Inversión'
+      : 'Compraventa';
+    this.notaPrecio = ['MXN', soloContado ? 'Solo de contado' : renta ? 'Renta' : ''].filter(Boolean).join(' · ');
+    this.notaVenta = remate ? 'Remate bancario · Pago únicamente de contado' : venta;
+
+    const metros = (valor: any) => Number(valor) > 0 ? `${Number(valor).toLocaleString('en-US')} m²` : '';
+    this.datos = [
+      { nombre: 'Tipo de inmueble', valor: typeLabel(p.type) },
+      { nombre: 'Terreno', valor: metros(p.terrainMeters) },
+      { nombre: 'Construcción', valor: metros(p.constructionMeters) },
+      { nombre: 'Recámaras', valor: p.bedrooms ? String(p.bedrooms) : '' },
+      { nombre: 'Baños', valor: p.bathrooms ? String(p.bathrooms) : '' },
+      { nombre: 'Tipo de venta', valor: venta },
+      { nombre: 'Pago', valor: soloContado ? 'Solo contado, sin créditos' : '' },
+      { nombre: 'Legal', valor: remate ? 'Cesión de derechos' : '' },
+      {
+        nombre: 'Etapa',
+        valor: p.acquisitionStage && p.acquisitionStage !== 'sin_proceso'
+          ? acquisitionStageLabel(p.acquisitionStage) : ''
+      },
+      {
+        nombre: 'Fecha de remate',
+        valor: p.auctionDate ? new Date(p.auctionDate).toLocaleDateString('es-MX', { timeZone: 'UTC' }) : ''
+      },
+    ].filter(dato => dato.valor);
+
+    // Se recorta para que siempre quepa en una sola hoja
+    let descripcion = (p.description || '').trim();
+    if (descripcion.length > 700) {
+      descripcion = descripcion.slice(0, 700).replace(/\s+\S*$/, '') + '…';
+    }
+    this.parrafos = descripcion.split(/\n+/).map((t: string) => t.trim()).filter(Boolean);
+  }
+
   async downloadPDF() {
+    if (!this.hoja) return;
     this.isLoading = true;
-    
+
+    // Se captura una copia fuera de pantalla a tamaño real, para que el PDF
+    // salga igual en cualquier dispositivo sin importar la escala visible.
+    const lienzo = document.createElement('div');
+    lienzo.style.cssText = `position:fixed;left:-10000px;top:0;width:${ANCHO_HOJA}px`;
+    const copia = this.hoja.nativeElement.cloneNode(true) as HTMLElement;
+    lienzo.appendChild(copia);
+    document.body.appendChild(lienzo);
+
     try {
-      // Ocultar elementos que no deben aparecer en el PDF
-      this.hideElements();
-      
-      // Esperar a que se actualice la vista
-      await new Promise(resolve => setTimeout(resolve, 100));
-      
-      const data = this.content.nativeElement;
-
-      // El cálculo de abajo asume que el ancho capturado (canvas.width)
-      // corresponde a 210mm (imgWidth). En celular, .pdf-container mide
-      // solo ~344px real (el ancho de la pantalla) en vez de los ~794px que
-      // ocupa en PC (794px ≈ 210mm a 96dpi) — con ese ancho más chico la
-      // misma fórmula "estira" el alto resultante de forma desproporcionada
-      // (185.mm en vez de ~297mm), por eso salían 2 hojas. Se soluciona
-      // forzando el ancho real del contenedor a los 794px de escritorio
-      // antes de capturar, sin importar el dispositivo — no basta con
-      // "width" porque .pdf-container es hijo de un flex (.content-wrapper)
-      // que lo encoge de vuelta; hace falta también flex-shrink: 0.
-      const anchoOriginal = data.style.width;
-      const maxAnchoOriginal = data.style.maxWidth;
-      const flexShrinkOriginal = data.style.flexShrink;
-      data.style.width = '794px';
-      data.style.maxWidth = '794px';
-      data.style.flexShrink = '0';
-      await new Promise(resolve => setTimeout(resolve, 50));
-
-      // Configuración optimizada de html2canvas
-      const canvas = await html2canvas(data, {
-        scale: 3, // Escala equilibrada entre calidad y rendimiento
+      await document.fonts.ready;
+      const canvas = await html2canvas(copia, {
+        scale: 2.5,
         useCORS: true,
         logging: false,
         backgroundColor: '#ffffff',
-        onclone: (clonedDoc) => {
-          // Asegurar que los estilos se apliquen correctamente en el clon
-          this.applyPrintStyles(clonedDoc);
-        }
       });
-
-      // Restaurar el ancho forzado y los elementos ocultos
-      data.style.width = anchoOriginal;
-      data.style.maxWidth = maxAnchoOriginal;
-      data.style.flexShrink = flexShrinkOriginal;
-      this.showElements();
-
-      const imgWidth = 210; // Ancho de la página A4 en mm (= los 794px forzados arriba)
-      const imgHeight = canvas.height * imgWidth / canvas.width;
-
-      // Convertir la imagen a base64
-      const contentDataURL = canvas.toDataURL('image/png', 1.0);
-      const nombreArchivo = `Ficha_Tecnica_${this.clave}.pdf`;
-
-      // Todo el contenido debe caber en una sola hoja, sin importar qué tan
-      // largo salga ni desde qué dispositivo se descargue (computadora o
-      // celular): se genera una página de tamaño personalizado (ancho A4,
-      // alto = el del contenido) en vez de la A4 estándar con corte por
-      // páginas.
-      const pdf = new jsPDF({
-        orientation: 'portrait',
-        unit: 'mm',
-        format: [imgWidth, imgHeight],
-      });
-      pdf.addImage(contentDataURL, 'PNG', 0, 0, imgWidth, imgHeight);
-      pdf.save(nombreArchivo);
-      
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 215.9, 279.4);
+      pdf.save(`Ficha_Tecnica_${this.clave}.pdf`);
     } catch (error) {
       console.error('Error al generar el PDF:', error);
+      alert('No se pudo generar el PDF. Intenta de nuevo.');
     } finally {
+      lienzo.remove();
       this.isLoading = false;
     }
-  }
-
-  // Ocultar elementos que no deben aparecer en el PDF
-  private hideElements() {
-    const elementsToHide = document.querySelectorAll('.no-print');
-    elementsToHide.forEach(el => {
-      (el as HTMLElement).style.display = 'none';
-    });
-  }
-
-  // Mostrar elementos nuevamente
-  private showElements() {
-    const elementsToShow = document.querySelectorAll('.no-print');
-    elementsToShow.forEach(el => {
-      (el as HTMLElement).style.display = '';
-    });
-  }
-
-  // Aplicar estilos específicos para impresión
-  private applyPrintStyles(clonedDoc: Document) {
-    const style = clonedDoc.createElement('style');
-    style.innerHTML = `
-      @media print {
-        body { 
-          -webkit-print-color-adjust: exact !important; 
-          print-color-adjust: exact !important;
-        }
-        .pdf-container {
-          box-shadow: none !important;
-          margin: 0 !important;
-          padding: 0 !important;
-        }
-      }
-    `;
-    clonedDoc.head.appendChild(style);
   }
 }

@@ -3,6 +3,8 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './auth.guard';
 
 
+import { ROLES_FICHA, ROLES_INVENTARIO, ROLES_USUARIOS } from './utils/roles.util';
+
 const routes: Routes = [
   // Direccion predeterminada
   {
@@ -47,11 +49,13 @@ const routes: Routes = [
   {
     path: 'editar/:clave',
     loadChildren: () => import('./editar/editar.module').then(m => m.EditarPageModule),
+    data: { roles: ROLES_INVENTARIO },
     canActivate: [AuthGuard]  // Aplica el AuthGuard a esta ruta
   },
   {
     path: 'agregar',
     loadChildren: () => import('./agregar/agregar.module').then(m => m.AgregarPageModule),
+    data: { roles: ROLES_INVENTARIO },
     canActivate: [AuthGuard]  // Aplica el AuthGuard a esta ruta
   },
   {
@@ -65,6 +69,7 @@ const routes: Routes = [
   {
     path: 'regis',
     loadChildren: () => import('./regis/regis.module').then(m => m.RegisPageModule),
+    data: { roles: ROLES_USUARIOS },
     canActivate: [AuthGuard]  // Aplica el AuthGuard a esta ruta
 
   },
@@ -74,7 +79,9 @@ const routes: Routes = [
   },
   {
     path: 'ficha-tecnica/:clave',
-    loadChildren: () => import('./ficha-tecnica/ficha-tecnica.module').then( m => m.FichaTecnicaPageModule)
+    loadChildren: () => import('./ficha-tecnica/ficha-tecnica.module').then( m => m.FichaTecnicaPageModule),
+    data: { roles: ROLES_FICHA },
+    canActivate: [AuthGuard]
   },
   {
     path: 'aviso',

@@ -1,0 +1,58 @@
+// ============================================================
+// Tipografía de TODO el sitio — editar aquí, no en cada página
+// ============================================================
+// Dos familias: Montserrat para títulos, Open Sans para texto. Se cargan en
+// src/index.html. En cada *.page.scss usar font-size: var(--fs-...) en vez de
+// tamaños sueltos, así todas las páginas quedan iguales.
+
+:root {
+  --app-font-body: 'Open Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --app-font-heading: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  // Componentes de Ionic y estilos base de Bootstrap
+  --ion-font-family: var(--app-font-body);
+  --bs-body-font-family: var(--app-font-body);
+
+  // Escala (computadora)
+  --fs-display: 2.5rem;   // solo la portada de inicio
+  --fs-h1: 2rem;          // título principal de cada página
+  --fs-h2: 1.5rem;        // título de sección / de formulario
+  --fs-h3: 1.2rem;        // título de tarjeta / subsección
+  --fs-lead: 1.1rem;      // texto introductorio
+  --fs-body: 1rem;        // texto normal
+  --fs-small: 0.875rem;   // notas y pies de página
+  --fs-bar: 1.15rem;      // título en la barra superior
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-display: 1.75rem;
+    --fs-h1: 1.5rem;
+    --fs-h2: 1.25rem;
+    --fs-h3: 1.05rem;
+    --fs-lead: 1rem;
+    --fs-body: 0.95rem;
+    --fs-small: 0.8125rem;
+    --fs-bar: 1.05rem;
+  }
+}
+
+body {
+  font-family: var(--app-font-body);
+}
+
+h1, h2, h3, h4, h5, h6,
+ion-title,
+ion-toolbar,
+.header-title {
+  font-family: var(--app-font-heading);
+}
+
+// El h6 se usa como párrafo en conócenos/servicios: va con la fuente de texto
+h6 {
+  font-family: var(--app-font-body);
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}

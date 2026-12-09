@@ -14,70 +14,62 @@
     </ion-toolbar>
   </ion-header>
 
-  <!-- Sección Hero + Botones con fondo unificado -->
+  <!-- Sección Hero + accesos con fondo unificado -->
   <div class="hero-buttons-section">
     <div class="section-background"></div>
-    
+
     <!-- Hero Section -->
     <div class="hero-section">
-      <div class="hero-content">
-        <img class="logo-inicio" src="../../assets/imagenes/logo-inicio.png" alt="Logo">
-        <h1 class="titulo-principal">BIENVENIDO</h1>
-        <p class="subtitulo">Has llegado al lugar correcto para hacer crecer tus inversiones</p>
-      </div>
+      <img class="logo-inicio" src="../../assets/imagenes/logo-inicio.png" alt="Logo">
+      <h1 class="titulo-principal">BIENVENIDO</h1>
+      <p class="subtitulo">Has llegado al lugar correcto para hacer crecer tus inversiones</p>
     </div>
 
-    <!-- Botones de navegación -->
-    <div class="button-container">
-      <ion-grid fixed>
-        <ion-row class="ion-justify-content-center">
-          <ion-col size="12" size-md="6" size-lg="4">
-            <button (click)="Triompe()" class="btn-nav">
-              <span>Conócenos</span>
-              <div class="btn-border"></div>
-            </button>
-          </ion-col>
-          <ion-col size="12" size-md="6" size-lg="4">
-            <button (click)="Catalogo()" class="btn-nav">
-              <span>Propiedades</span>
-              <div class="btn-border"></div>
-            </button>
-          </ion-col>
-          <ion-col size="12" size-md="6" size-lg="4">
-            <button (click)="servicios()" class="btn-nav">
-              <span>Servicios</span>
-              <div class="btn-border"></div>
-            </button>
-          </ion-col>
-          <ion-col size="12" size-md="6" size-lg="4">
-            <button (click)="Contacto()" class="btn-nav">
-              <span>Contáctanos</span>
-              <div class="btn-border"></div>
-            </button>
-          </ion-col>
-          <ion-col size="12" size-md="6" size-lg="4">
-            <button (click)="proceso()" class="btn-nav">
-              <span>Proceso</span>
-              <div class="btn-border"></div>
-            </button>
-          </ion-col>
-          <ion-col size="12" size-md="6" size-lg="4">
-            <button (click)="FAQ()" class="btn-nav">
-              <span>FAQ</span>
-              <div class="btn-border"></div>
-            </button>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </div>
+    <!-- Accesos de navegación: 2 columnas en celular, 3 en computadora -->
+    <nav class="nav-grid">
+      <button type="button" class="nav-card" (click)="Catalogo()">
+        <ion-icon name="home-outline"></ion-icon>
+        <span class="nav-title">Propiedades</span>
+        <span class="nav-desc">Explora el catálogo</span>
+      </button>
+      <button type="button" class="nav-card" (click)="servicios()">
+        <ion-icon name="briefcase-outline"></ion-icon>
+        <span class="nav-title">Servicios</span>
+        <span class="nav-desc">Compra, vende o asesórate</span>
+      </button>
+      <button type="button" class="nav-card" (click)="proceso()">
+        <ion-icon name="git-branch-outline"></ion-icon>
+        <span class="nav-title">Proceso</span>
+        <span class="nav-desc">Conoce los pasos</span>
+      </button>
+      <button type="button" class="nav-card" (click)="Triompe()">
+        <ion-icon name="business-outline"></ion-icon>
+        <span class="nav-title">Conócenos</span>
+        <span class="nav-desc">Quiénes somos</span>
+      </button>
+      <button type="button" class="nav-card" (click)="FAQ()">
+        <ion-icon name="help-circle-outline"></ion-icon>
+        <span class="nav-title">FAQ</span>
+        <span class="nav-desc">Preguntas frecuentes</span>
+      </button>
+      <button type="button" class="nav-card" (click)="Contacto()">
+        <ion-icon name="chatbubbles-outline"></ion-icon>
+        <span class="nav-title">Contáctanos</span>
+        <span class="nav-desc">Estamos para ayudarte</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Propiedades destacadas (Property.isFeatured, "Destacar en el sitio
-       público" en agregar/editar) — sección propia, va ANTES del carrusel de
-       ejemplo. Si no hay ninguna marcada, la sección no se muestra. -->
-  <div class="destacadas-wrapper" *ngIf="propiedadesDestacadas.length">
-    <div class="destacadas-titulo-box">
-      <span>Propiedades destacadas</span>
+       público" en agregar/editar). Si no hay ninguna marcada, la sección no
+       se muestra. -->
+  <section class="destacadas-wrapper" *ngIf="propiedadesDestacadas.length">
+    <div class="destacadas-header">
+      <h2>Propiedades destacadas</h2>
+      <button type="button" class="ver-todas" (click)="Catalogo()">
+        Ver todas
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </button>
     </div>
 
     <div class="destacadas-grid">
@@ -89,49 +81,15 @@
         </div>
         <div class="destacada-info">
           <h3>{{ propiedad.title }}</h3>
-          <p class="destacada-ciudad">{{ cityLabel(propiedad.city) }}</p>
+          <p class="destacada-ciudad">
+            <ion-icon name="location-outline"></ion-icon>
+            {{ cityLabel(propiedad.city) }}
+          </p>
           <span class="destacada-precio">${{ formatearPrecio(propiedad.price) }} MXN</span>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- ✅ Carrusel con Swiper (sección de ejemplo, sin cambios). Ya no lleva su
-       propio título — quedaba duplicado justo debajo del de "Propiedades
-       destacadas" de arriba. -->
-  <div class="carousel-wrapper">
-    <div class="carousel-container">
-      <swiper-container
-        #swiper
-        (swiper)="slideChanged()"
-        [config]="swiperConfig"
-        init="true">
-
-        <swiper-slide *ngFor="let slide of slidesData; let i = index">
-          <div class="slide-card" [style.backgroundImage]="'url(' + slide.image + ')'">
-            <div class="slide-overlay">
-              <h3>{{ slide.title }}</h3>
-              <p>{{ slide.description }}</p>
-              <ion-button class="slide-btn" (click)="Contacto()">
-                {{ slide.buttonText }}
-              </ion-button>
-            </div>
-            <div class="slide-number">{{ i + 1 }}</div>
-          </div>
-        </swiper-slide>
-      </swiper-container>
-
-      <!-- Indicadores personalizados -->
-      <div class="custom-indicators">
-        <span
-          *ngFor="let slide of slidesData; let i = index"
-          class="indicator-dot"
-          [class.active]="i === currentSlideIndex"
-          (click)="goToSlide(i)">
-        </span>
-      </div>
-    </div>
-  </div>
+  </section>
 
   <!-- Footer decorativo -->
   <div class="footer-decoration">

@@ -48,11 +48,10 @@ ion-header[collapse="condense"] {
     
     ion-title {
       color: $color-accent-light;
-      font-size: 2rem;
+      font-size: var(--fs-h1);
       font-weight: 700;
       
       @media (max-width: 768px) {
-        font-size: 1.5rem;
       }
     }
   }
@@ -91,7 +90,7 @@ ion-header[collapse="condense"] {
   
   .faq-titulo-principal {
     color: $color-text;
-    font-size: 2.5rem;
+    font-size: var(--fs-h1);
     font-weight: 700;
     margin-bottom: 15px;
     
@@ -113,7 +112,6 @@ ion-header[collapse="condense"] {
     }
     
     @media (max-width: 768px) {
-      font-size: 1.8rem;
     }
   }
   
@@ -127,14 +125,13 @@ ion-header[collapse="condense"] {
   
   .faq-subtitulo {
     color: $color-text;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     opacity: 0.8;
     max-width: 600px;
     margin: 0 auto;
     line-height: 1.6;
     
     @media (max-width: 768px) {
-      font-size: 0.9rem;
       padding: 0 20px;
     }
   }
@@ -239,14 +236,13 @@ ion-header[collapse="condense"] {
     
     .accordion {
       color: $color-text;
-      font-size: 1.05rem;
+      font-size: var(--fs-lead);
       font-weight: 600;
       margin: 0;
       flex: 1;
       transition: color 0.3s ease;
       
       @media (max-width: 768px) {
-        font-size: 0.9rem;
       }
     }
     
@@ -275,14 +271,13 @@ ion-header[collapse="condense"] {
       
       p {
         color: $color-text;
-        font-size: 0.95rem;
+        font-size: var(--fs-body);
         line-height: 1.8;
         margin: 0;
         opacity: 0.92;
         text-align: justify;
         
         @media (max-width: 768px) {
-          font-size: 0.9rem;
           line-height: 1.6;
         }
       }
@@ -309,20 +304,18 @@ ion-header[collapse="condense"] {
     
     p {
       color: $color-text;
-      font-size: 1.1rem;
+      font-size: var(--fs-lead);
       margin: 0 0 5px 0;
       
       @media (max-width: 768px) {
-        font-size: 1rem;
       }
     }
     
     .footer-sub {
-      font-size: 0.9rem;
+      font-size: var(--fs-small);
       opacity: 0.6;
       
       @media (max-width: 768px) {
-        font-size: 0.8rem;
       }
     }
     
@@ -419,7 +412,6 @@ ion-header[collapse="condense"] {
   .faq-item {
     .faq-pregunta {
       .accordion {
-        font-size: 0.85rem;
       }
     }
   }

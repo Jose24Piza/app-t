@@ -39,7 +39,7 @@ ion-content {
   
   .header-title {
     color: $color-accent-light;
-    font-size: 1.1rem;
+    font-size: var(--fs-bar);
     font-weight: 700;
   }
 }
@@ -69,18 +69,17 @@ ion-content {
     
     .property-title {
       color: $color-text;
-      font-size: 2rem;
+      font-size: var(--fs-h1);
       font-weight: 700;
       margin: 0 0 10px;
       
       @media (max-width: 768px) {
-        font-size: 1.5rem;
       }
     }
     
     .property-location {
       color: rgba($color-text, 0.8);
-      font-size: 1rem;
+      font-size: var(--fs-body);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -134,12 +133,11 @@ ion-content {
       
       .price-value {
         color: $color-accent-light;
-        font-size: 2rem;
+        font-size: var(--fs-h1);
         font-weight: 700;
         margin: 8px 0;
         
         @media (max-width: 768px) {
-          font-size: 1.5rem;
         }
       }
       
@@ -163,90 +161,144 @@ ion-content {
   }
 }
 
-// Gallery Section - MEJORADO
+// Gallery Section — estilo Mercado Libre: miniaturas en columna a la izquierda
+// y una imagen principal grande (en móvil las miniaturas pasan debajo, en fila).
 .gallery-section {
   padding: 30px 0;
-  
-  .image-container {
+
+  .ml-gallery {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+
+    @media (max-width: 768px) {
+      flex-direction: column-reverse;
+      gap: 10px;
+    }
+  }
+
+  .ml-thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 0 0 74px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 2px;
+
+    &::-webkit-scrollbar { width: 4px; }
+
+    @media (max-width: 768px) {
+      flex: none;
+      flex-direction: row;
+      max-height: none;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  }
+
+  .ml-thumb {
+    flex: 0 0 auto;
+    width: 70px;
+    height: 70px;
+    padding: 2px;
+    border-radius: 8px;
+    border: 2px solid rgba($color-text, 0.12);
+    background: #1a1a2e;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+    }
+
+    &:hover { border-color: rgba($color-accent-light, 0.6); }
+    &.active { border-color: $color-accent-light; }
+  }
+
+  .ml-main {
     position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 520px;
     border-radius: 16px;
     overflow: hidden;
-    margin-bottom: 20px;
+    background: #1a1a2e;
     border: 1px solid rgba($color-accent-light, 0.1);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-    cursor: pointer;
-    background: #1a1a2e;
-    height: 300px;
+    cursor: zoom-in;
     display: flex;
     align-items: center;
     justify-content: center;
-    
+
     @media (max-width: 768px) {
-      height: 220px;
+      width: 100%;
+      height: 300px;
     }
-    
-    .property-img {
+
+    .ml-main-img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transition: transform 0.5s ease;
-      padding: 10px;
-      background: #1a1a2e;
-    }
-    
-    .image-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(13, 16, 20, 0.6);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      backdrop-filter: blur(3px);
-      
-      ion-icon {
-        color: $color-text;
-        font-size: 3rem;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-      }
-      
-      span {
-        color: $color-text;
-        font-size: 0.9rem;
-        margin-top: 10px;
-        font-weight: 500;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-      }
-    }
-    
-    &:hover {
-      .property-img {
-        transform: scale(1.05);
-      }
-      
-      .image-overlay {
-        opacity: 1;
-      }
-    }
-    
-    &.plano {
-      height: 200px;
-      
-      @media (max-width: 768px) {
-        height: 160px;
-      }
-    }
-    
-    &:active {
-      transform: scale(0.98);
     }
   }
-  
+
+  .ml-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(13, 16, 20, 0.7);
+    color: $color-text;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    ion-icon { font-size: 1.4rem; }
+
+    &:hover {
+      background: $color-accent-light;
+      color: $color-primary;
+    }
+
+    &.ml-prev { left: 12px; }
+    &.ml-next { right: 12px; }
+  }
+
+  .ml-counter,
+  .ml-zoom-hint {
+    position: absolute;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(13, 16, 20, 0.7);
+    color: $color-text;
+    font-size: 0.8rem;
+  }
+
+  .ml-counter { right: 12px; }
+
+  .ml-zoom-hint {
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    opacity: 0.85;
+
+    @media (max-width: 768px) { display: none; }
+  }
+
   .image-placeholder {
     background: rgba(33, 41, 52, 0.5);
     border-radius: 16px;
@@ -298,7 +350,7 @@ ion-content {
   
   .section-title {
     color: $color-accent-light;
-    font-size: 1.2rem;
+    font-size: var(--fs-h3);
     font-weight: 600;
     margin-bottom: 15px;
     display: flex;
@@ -315,14 +367,14 @@ ion-content {
   .description-content {
     .transaction-type {
       color: $color-text;
-      font-size: 1.1rem;
+      font-size: var(--fs-h3);
       font-weight: 600;
       margin-bottom: 12px;
     }
     
     .description-text {
       color: $color-text;
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       line-height: 1.8;
       text-align: justify;
       opacity: 0.9;
@@ -333,13 +385,9 @@ ion-content {
 // Details Grid
 .details-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr; // una sola columna en todos los tamaños
   gap: 12px;
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-  
+
   .detail-item {
     display: flex;
     justify-content: space-between;
@@ -392,7 +440,7 @@ ion-content {
   .download-btn {
     --border-radius: 12px;
     height: 48px;
-    --background: $color-success;
+    --background: #{$color-success};
     --background-hover: #218838;
     --color: #ffffff;
     margin-bottom: 12px;
@@ -409,7 +457,7 @@ ion-content {
   .generate-btn {
     --border-radius: 12px;
     height: 48px;
-    --background: $color-danger;
+    --background: #{$color-danger};
     --background-hover: #c82333;
     --color: #ffffff;
     margin-bottom: 12px;
@@ -462,7 +510,7 @@ ion-content {
   
   .form-title {
     color: $color-accent-light;
-    font-size: 1.5rem;
+    font-size: var(--fs-h2);
     font-weight: 700;
     margin-bottom: 8px;
     display: flex;
@@ -477,7 +525,7 @@ ion-content {
   
   .form-subtitle {
     color: rgba($color-text, 0.7);
-    font-size: 0.9rem;
+    font-size: var(--fs-body);
     text-align: center;
     margin-bottom: 20px;
   }
@@ -680,14 +728,12 @@ ion-content {
 
 @media (max-width: 480px) {
   .hero-section .title-section .property-title {
-    font-size: 1.3rem;
   }
   
   .hero-section .price-section .price-card {
     padding: 15px 20px;
     
     .price-value {
-      font-size: 1.3rem;
     }
   }
   

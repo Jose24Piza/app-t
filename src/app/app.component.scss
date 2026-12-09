@@ -25,13 +25,13 @@ ion-menu.md ion-list#inbox-list {
 }
 
 ion-menu.md ion-list#inbox-list ion-list-header {
-  font-size: 22px;
+  font-size: var(--fs-h3);
   font-weight: 600;
   min-height: 20px;
 }
 
 ion-menu.md ion-list ion-list-header {
-  font-size: 16px;
+  font-size: var(--fs-body);
   margin-bottom: 18px;
   color: #bc4a15;
   min-height: 26px;

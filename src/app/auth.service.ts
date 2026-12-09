@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
+import { ROLES_INVENTARIO } from './utils/roles.util';
 
 @Injectable({
   providedIn: 'root'
@@ -16,11 +17,17 @@ export class AuthService {
 
   constructor(private http: HttpClient) { }
 
-  // El backend exige estar logueado para registrar un usuario nuevo (POST
-  // /api/auth/register va detrás de authenticate), por eso lleva el Bearer token.
-  register(user: { name: string, email: string, password: string }): Observable<any> {
+  // El backend solo deja registrar usuarios a un admin (POST /api/auth/register),
+  // por eso lleva el Bearer token.
+  register(user: { name: string, email: string, password: string, role: string, supervisorId: number | null }): Observable<any> {
     const headers = new HttpHeaders({ 'Authorization': `Bearer ${this.getToken()}` });
     return this.http.post(`${this.apiUrl}/register`, user, { headers });
+  }
+
+  // Coordinadores activos, para elegir el supervisor de un asesor (solo admin)
+  getCoordinadores(): Observable<{ id: number, name: string }[]> {
+    const headers = new HttpHeaders({ 'Authorization': `Bearer ${this.getToken()}` });
+    return this.http.get<{ id: number, name: string }[]>(`${this.apiUrl}/coordinadores`, { headers });
   }
 
   login(email: string, password: string): Observable<any> {
@@ -47,6 +54,15 @@ export class AuthService {
   getUserData(): any {
     const data = localStorage.getItem(this.userKey);
     return data ? JSON.parse(data) : null;
+  }
+
+  // true si el usuario con sesión tiene alguno de estos roles
+  hasRole(roles: string[]): boolean {
+    return roles.includes(this.getUserData()?.role);
+  }
+
+  canManageProperties(): boolean {
+    return this.hasRole(ROLES_INVENTARIO);
   }
 
   // ✅ Decodifica el payload de un JWT (base64url) sin verificar la firma

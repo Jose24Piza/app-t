@@ -39,7 +39,7 @@ ion-content {
   
   .header-title {
     color: #ecb460;
-    font-size: 1.2rem;
+    font-size: var(--fs-bar);
     font-weight: 700;
   }
 }
@@ -50,7 +50,7 @@ ion-header[collapse="condense"] {
     
     ion-title {
       color: #ecb460;
-      font-size: 2rem;
+      font-size: var(--fs-h1);
       font-weight: 700;
     }
   }
@@ -70,7 +70,7 @@ ion-header[collapse="condense"] {
   
   .form-title {
     color: #ecb460;
-    font-size: 1.8rem;
+    font-size: var(--fs-h1);
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -91,7 +91,6 @@ ion-header[collapse="condense"] {
     }
     
     @media (max-width: 768px) {
-      font-size: 1.4rem;
       
       ion-icon {
         font-size: 1.6rem;
@@ -106,7 +105,7 @@ ion-header[collapse="condense"] {
   
   .form-subtitle {
     color: #ffffff;
-    font-size: 0.95rem;
+    font-size: var(--fs-body);
     opacity: 0.7;
     margin-top: 8px;
   }
@@ -137,7 +136,7 @@ ion-header[collapse="condense"] {
   
   .section-title {
     color: #ecb460;
-    font-size: 1.1rem;
+    font-size: var(--fs-h3);
     font-weight: 600;
     margin-bottom: 20px;
     display: flex;
@@ -429,11 +428,9 @@ ion-select{
 
 @media (max-width: 480px) {
   .form-header .form-title {
-    font-size: 1.2rem;
   }
   
   .section-group .section-title {
-    font-size: 0.95rem;
   }
   
   .upload-box {
