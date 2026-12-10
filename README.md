@@ -161,7 +161,7 @@ Para usar un backend local, cambia `apiUrl` en `environment.ts` (por ejemplo `ht
 ## Estructura del proyecto
 
 ```
-app-t/
+app
 ├── android/                    Proyecto nativo de Android (Capacitor)
 ├── src/
 │   ├── app/
