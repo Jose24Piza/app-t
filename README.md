@@ -196,12 +196,3 @@ app-t/
 
 ---
 
-## Pendientes conocidos
-
-- Probar en un dispositivo Android real la descarga de la ficha técnica en PDF y el flujo completo de roles contra producción.
-- En la vista de administración en celular, el botón **Eliminar** puede verse recortado.
-- Antes de publicar en Google Play conviene:
-  - cambiar el identificador `io.ionic.starter` (en `capacitor.config.ts` y `android/app/build.gradle`) por uno propio, como `mx.com.triomphebienesraices.app`;
-  - desactivar `webContentsDebuggingEnabled` y `allowMixedContent` en `capacitor.config.ts`.
-
-Más detalle técnico en [`Resumen_App_Triomphe_Estadias.md`](./Resumen_App_Triomphe_Estadias.md).
