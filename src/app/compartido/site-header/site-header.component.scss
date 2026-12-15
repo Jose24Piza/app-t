@@ -1,0 +1,254 @@
+$dorado: #D2A057;
+$dorado-claro: #ecb460;
+$fondo: #0D1014;
+
+:host {
+  display: block;
+  position: relative;
+
+  // Línea dorada que se desvanece hacia los lados
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($dorado, 0.7) 50%, transparent);
+    pointer-events: none;
+  }
+}
+
+.site-toolbar {
+  --background: rgba(13, 16, 20, 0.92);
+  --color: #fff;
+  --border-width: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --min-height: 68px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  @media (max-width: 767px) {
+    --min-height: 58px;
+  }
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1200px;
+  height: 68px;
+  margin: 0 auto;
+  padding: 0 20px 0 8px;
+
+  @media (min-width: 992px) {
+    padding: 0 24px;
+  }
+
+  @media (max-width: 767px) {
+    height: 58px;
+    padding: 0 12px 0 4px;
+  }
+}
+
+.menu-btn {
+  --color: #{$dorado-claro};
+  flex-shrink: 0;
+
+  // En computadora los enlaces están en la barra: no hace falta el menú
+  @media (min-width: 992px) {
+    display: none;
+  }
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  img {
+    height: 40px;
+    width: auto;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover img {
+    opacity: 0.85;
+  }
+
+  @media (max-width: 767px) {
+    img {
+      height: 32px;
+    }
+  }
+}
+
+// Enlaces: solo en pantallas grandes
+.nav-escritorio {
+  display: none;
+  flex: 1;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+
+  a {
+    position: relative;
+    padding: 8px 11px;
+    white-space: nowrap;
+    font-family: var(--app-font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 0.2s ease;
+
+    // Subrayado dorado que crece desde el centro
+    &::after {
+      content: '';
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: $dorado-claro;
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+
+    &:hover {
+      color: #fff;
+    }
+
+    &:hover::after,
+    &.activo::after {
+      transform: scaleX(1);
+    }
+
+    &.activo {
+      color: $dorado-claro;
+    }
+  }
+
+  @media (min-width: 992px) {
+    display: flex;
+  }
+
+}
+
+// Acceso a Administrar: solo aparece con sesión iniciada
+.btn-admin {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 9px 16px;
+  border: 1px solid rgba($dorado, 0.6);
+  border-radius: 999px;
+  color: $dorado-claro;
+  font-family: var(--app-font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  ion-icon {
+    font-size: 1.1rem;
+  }
+
+  &:hover,
+  &.activo {
+    background: rgba($dorado, 0.15);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 992px) {
+    margin-left: 0;
+  }
+
+  // Celular y pantallas medianas: solo el ícono
+  @media (max-width: 575px), (min-width: 992px) and (max-width: 1199px) {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+
+    span {
+      display: none;
+    }
+  }
+
+  // Con este botón presente, el de WhatsApp ya no empuja a la derecha
+  & + .cta {
+    margin-left: 0;
+  }
+}
+
+.cta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, $dorado-claro, $dorado);
+  color: $fondo;
+  font-family: var(--app-font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba($dorado, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  ion-icon {
+    font-size: 1.15rem;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba($dorado, 0.45);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 992px) {
+    margin-left: 0;
+  }
+
+  // En celular y en pantallas medianas (cuando no cabe junto a los enlaces): solo el ícono
+  @media (max-width: 575px), (min-width: 992px) and (max-width: 1199px) {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+
+    span {
+      display: none;
+    }
+
+    ion-icon {
+      font-size: 1.3rem;
+    }
+  }
+}

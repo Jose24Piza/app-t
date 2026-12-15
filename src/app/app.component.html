@@ -13,6 +13,14 @@
               <ion-label>{{ p.title }}</ion-label>
             </ion-item>
           </ion-menu-toggle>
+
+          <!-- Solo con sesión iniciada -->
+          <ion-menu-toggle auto-hide="false" *ngIf="sesionIniciada">
+            <ion-item routerDirection="root" routerLink="/administrar" lines="none" detail="false" routerLinkActive="selected">
+              <ion-icon aria-hidden="true" slot="start" ios="grid-outline" md="grid-sharp"></ion-icon>
+              <ion-label>Administrar</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
         </ion-list>
 
 

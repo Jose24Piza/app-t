@@ -181,7 +181,7 @@
               </div>
             </div>
 
-            <!-- Ficha técnica: solo para Admin (ver mostrarFichaTecnica en propiedad.page.ts) -->
+            <!-- Ficha técnica: solo con sesión iniciada (ver mostrarFichaTecnica en propiedad.page.ts) -->
             <div class="download-section" *ngIf="mostrarFichaTecnica">
               <ion-button expand="block" class="generate-btn" (click)="Ficha(propiedad.code)">
                 <ion-icon slot="start" name="document-outline"></ion-icon>

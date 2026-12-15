@@ -14,5 +14,5 @@ export const ROLES_INVENTARIO = ['admin', 'asistente_administrativo'];
 // Registrar usuarios
 export const ROLES_USUARIOS = ['admin'];
 
-// Generar la ficha técnica
-export const ROLES_FICHA = ['admin'];
+// Generar la ficha técnica: cualquier usuario con sesión (todos los roles)
+export const ROLES_FICHA = ROLES_DISPONIBLES.map((rol) => rol.value);

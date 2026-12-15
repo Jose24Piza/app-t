@@ -1,0 +1,31 @@
+<footer class="pie">
+  <div class="pie-contenido">
+    <div class="pie-marca">
+      <a routerLink="/inicio" aria-label="Triomphe Bienes Raíces, ir a inicio">
+        <img src="assets/imagenes/Logo.png" alt="Triomphe Bienes Raíces" />
+      </a>
+      <p>Remates bancarios e inversión inmobiliaria en Ciudad Juárez, Chihuahua y Querétaro.</p>
+    </div>
+
+    <nav class="pie-columna" aria-label="Ayuda e información legal">
+      <h3>Ayuda y legal</h3>
+      <a *ngFor="let enlace of legales" [routerLink]="enlace.url" routerDirection="root">{{ enlace.titulo }}</a>
+    </nav>
+
+    <div class="pie-columna">
+      <h3>Oficinas</h3>
+      <a *ngFor="let oficina of oficinas"
+         class="oficina"
+         [href]="'https://wa.me/' + oficina.whatsapp"
+         target="_blank"
+         rel="noopener">
+        <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
+        <span><strong>{{ oficina.ciudad }}</strong> {{ oficina.telefono }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="pie-legal">
+    <p>© {{ anio }} Triomphe Bienes Raíces</p>
+  </div>
+</footer>

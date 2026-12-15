@@ -1,12 +1,5 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
-    </ion-buttons>
-    <ion-title>
-      <ion-img class="logTop" src="../../assets/imagenes/Logo.png"></ion-img>
-    </ion-title>
-  </ion-toolbar>
+  <app-site-header></app-site-header>
 
   <!-- Barra de búsqueda (mismo formato que la página Administrar) -->
   <ion-toolbar class="search-toolbar">
@@ -357,4 +350,6 @@
       </ion-content>
     </ng-template>
   </ion-modal>
+
+  <app-site-footer></app-site-footer>
 </ion-content>

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthService } from './auth.service';
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -18,6 +19,11 @@ export class AppComponent {
     { title: 'Aviso de Privacidad', url: '/aviso', icon: 'reader' }
   ];
   public labels = [''];
-  constructor() {}
+  constructor(private authService: AuthService) {}
+
+  // La opción Administrar del menú solo aparece con sesión iniciada
+  get sesionIniciada(): boolean {
+    return this.authService.isLoggedIn();
+  }
   
 }

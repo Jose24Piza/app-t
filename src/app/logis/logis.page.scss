@@ -38,3 +38,8 @@ h1 {
   font-size: var(--fs-h1);
   font-weight: 700;
 }
+
+// Botón de menú (mismo dorado que el header de las páginas públicas)
+.menu-btn {
+  --color: #ecb460;
+}

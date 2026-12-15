@@ -377,20 +377,6 @@ ion-content {
   }
 }
 
-// Footer
-.footer-decoration {
-  text-align: center;
-  padding: 24px 20px;
-  border-top: 1px solid rgba($color-accent-light, 0.3);
-
-  p {
-    color: $color-text;
-    opacity: 0.7;
-    font-size: var(--fs-small);
-    margin: 0;
-  }
-}
-
 // Animaciones
 @keyframes fadeInUp {
   from {

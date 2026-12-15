@@ -1,0 +1,121 @@
+$dorado: #D2A057;
+$dorado-claro: #ecb460;
+
+:host {
+  display: block;
+
+  // En celular no se muestra el pie
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.pie {
+  position: relative;
+  margin-top: 48px;
+  background: linear-gradient(180deg, #111419 0%, #0A0C0F 100%);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--fs-small);
+
+  // Línea dorada superior, igual que la del header
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($dorado, 0.7) 50%, transparent);
+  }
+}
+
+.pie-contenido {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 36px;
+}
+
+.pie-marca {
+  img {
+    height: 44px;
+    width: auto;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  p {
+    max-width: 320px;
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+.pie-columna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  h3 {
+    margin: 0 0 6px;
+    font-family: var(--app-font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $dorado-claro;
+  }
+
+  a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $dorado-claro;
+    }
+  }
+}
+
+.oficina {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 1.05rem;
+    color: $dorado;
+  }
+
+  strong {
+    color: #fff;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+}
+
+.pie-legal {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 24px;
+  text-align: center;
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+// Tableta: la marca arriba y las dos columnas debajo
+@media (max-width: 991px) {
+  .pie-contenido {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .pie-marca {
+    grid-column: 1 / -1;
+  }
+}

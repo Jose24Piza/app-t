@@ -1,0 +1,30 @@
+<ion-toolbar class="site-toolbar">
+  <div class="barra">
+    <ion-menu-button class="menu-btn" aria-label="Abrir menú"></ion-menu-button>
+
+    <a class="marca" routerLink="/inicio" aria-label="Triomphe Bienes Raíces, ir a inicio">
+      <img src="assets/imagenes/Logo.png" alt="Triomphe Bienes Raíces" />
+    </a>
+
+    <nav class="nav-escritorio" aria-label="Navegación principal">
+      <a *ngFor="let enlace of enlaces"
+         [routerLink]="enlace.url"
+         routerLinkActive="activo"
+         routerDirection="root">{{ enlace.titulo }}</a>
+    </nav>
+
+    <a *ngIf="sesionIniciada"
+       class="btn-admin"
+       routerLink="/administrar"
+       routerLinkActive="activo"
+       aria-label="Ir a Administrar">
+      <ion-icon name="grid-outline" aria-hidden="true"></ion-icon>
+      <span>Administrar</span>
+    </a>
+
+    <button type="button" class="cta" (click)="contactar()" aria-label="Contáctanos por WhatsApp">
+      <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
+      <span>Contáctanos</span>
+    </button>
+  </div>
+</ion-toolbar>

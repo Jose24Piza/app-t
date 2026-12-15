@@ -38,7 +38,7 @@ export class PropiedadPage implements OnInit {
 
   guardando: boolean = false;
 
-  // El botón "Generar ficha técnica" solo lo ve una cuenta Admin con sesión
+  // El botón "Generar ficha técnica" aparece para cualquier usuario con sesión
   mostrarFichaTecnica: boolean = false;
 
   // Índice de la imagen mostrada en grande en la galería (estilo Mercado Libre)
