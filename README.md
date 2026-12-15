@@ -82,19 +82,6 @@ Las páginas públicas (Inicio, Catálogo, Servicios, Contacto, Conócenos, Proc
 
 El botón **Administrar** se muestra u oculta según `AuthService.isLoggedIn()`: aparece al iniciar sesión y desaparece al cerrarla o cuando vence el token.
 
----
-
-## Roles y permisos
-
-Los roles vienen del CRM de la empresa y están definidos en `src/app/utils/roles.util.ts`.
-
-| Rol | Valor | Permisos |
-|-----|-------|----------|
-| Administrador | `admin` | Todo: propiedades e imágenes, registro de usuarios y ficha técnica |
-| Asistente administrativo | `asistente_administrativo` | Crear, editar y eliminar propiedades e imágenes; ficha técnica |
-| Coordinador de ventas | `coordinador_ventas` | Consulta del inventario; ficha técnica |
-| Asesor de ventas | `asesor_ventas` | Consulta del inventario; ficha técnica. Puede tener un coordinador como supervisor |
-
 La **ficha técnica** la puede generar cualquier usuario con sesión iniciada (`ROLES_FICHA` incluye los cuatro roles). Sin sesión, el botón no aparece y la ruta `/ficha-tecnica/:clave` redirige al login.
 
 ---
