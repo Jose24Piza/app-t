@@ -78,7 +78,7 @@ Las páginas públicas (Inicio, Catálogo, Servicios, Contacto, Conócenos, Proc
 | Elemento | Computadora (≥ 992 px) | Celular |
 |----------|------------------------|---------|
 | **Header** | Logo, enlaces (Inicio, Propiedades, Servicios, Proceso, Conócenos, Contacto), botón **Administrar** (solo con sesión) y botón de WhatsApp | Botón de menú, logo, **Administrar** (solo con sesión, como ícono) y WhatsApp |
-| **Footer** | Logo, enlaces de ayuda y legales (Preguntas frecuentes, Términos y condiciones, Aviso de privacidad), WhatsApp de las tres oficinas y © 2027 | Oculto (menos de 768 px); esas páginas quedan en el menú lateral |
+| **Footer** | Logo, enlaces de ayuda y legales (Preguntas frecuentes, Términos y condiciones, Aviso de privacidad), WhatsApp de las tres oficinas y © 2026 | Oculto (menos de 768 px); esas páginas quedan en el menú lateral |
 
 El botón **Administrar** se muestra u oculta según `AuthService.isLoggedIn()`: aparece al iniciar sesión y desaparece al cerrarla o cuando vence el token.
 

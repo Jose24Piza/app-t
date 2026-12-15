@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
   styleUrls: ['./site-footer.component.scss'],
 })
 export class SiteFooterComponent {
-  anio = 2027;
+  anio = 2026;
 
   legales = [
     { titulo: 'Preguntas frecuentes', url: '/dudas' },
