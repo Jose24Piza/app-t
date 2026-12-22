@@ -1,9 +1,11 @@
-// Ficha técnica: hoja tamaño carta (816 x 1056 px) según el diseño de referencia.
-// Dentro de .hoja se usan medidas fijas y background-image (html2canvas no
-// soporta object-fit).
-$marino: #0E1E3A;
-$dorado: #C9A227;
-$linea: #D9DCE3;
+// Ficha técnica: hoja tamaño carta (816 x 1056 px) con el diseño de la ficha
+// original (barra "FICHA TÉCNICA", precio entre logos, foto, descripción,
+// notas y banda de características). Dentro de .hoja se usan medidas fijas y
+// background-image, porque html2canvas no soporta object-fit.
+$oscuro: #24283A;
+$gris-texto: #3C4050;
+$serif: 'Times New Roman', Times, serif;
+
 
 ion-content {
   --background: #0D1014;
@@ -99,192 +101,216 @@ ion-content {
   transform-origin: top left;
 }
 
+
 .hoja {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   width: 816px;
   height: 1056px;
-  padding: 40px 40px 0;
+  padding: 16px 24px 16px;
   overflow: hidden;
   background: #fff;
-  color: #1A1F2B;
-  font-family: Inter, sans-serif;
-  font-size: 12px;
-  line-height: 1.4;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
   text-align: left;
 }
 
+.barra-titulo {
+  flex-shrink: 0;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: $oscuro;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+// Precio entre los dos logos
 .encabezado {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  margin-top: 2px;
 }
 
 .logo {
   flex-shrink: 0;
-  width: 121px;
-  height: 66px;
-}
-
-.identificacion {
-  flex: 1;
-  min-width: 0;
-}
-
-.titulo {
-  color: $marino;
-  font-family: Montserrat, sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.direccion {
-  margin-top: 3px;
-  color: #3A4152;
-  font-size: 13px;
-}
-
-.clave {
-  margin-top: 3px;
-  color: #5A6172;
-  font-size: 11px;
+  width: 96px;
+  height: 52px;
 }
 
 .precio {
-  flex-shrink: 0;
-  max-width: 220px;
-  padding: 8px 16px;
-  border-radius: 6px;
-  background: $dorado;
-  color: $marino;
+  flex: 1;
+  padding: 0 16px;
+  color: #000;
+  font-family: $serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
   text-align: center;
 }
 
-.precio-monto {
-  font-family: Montserrat, sans-serif;
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1.1;
+.precio-linea {
+  height: 2px;
+  margin: 4px 20px 0;
+  background: #000;
 }
 
-.precio-nota {
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.precio-venta {
-  margin-top: 4px;
-  padding-top: 3px;
-  border-top: 1px solid $marino;
-  font-size: 10px;
-}
-
-.fotos {
+.ubicacion {
   display: flex;
   flex-shrink: 0;
-  gap: 12px;
-  height: 300px;
-  margin-top: 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0 4px;
+  color: #000;
+  font-family: $serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
 
-  &.altas {
-    height: 610px;
+  .pin {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: #000;
   }
 }
 
+// Foto: toma todo el alto que sobre
 .foto {
-  border-radius: 6px;
-  background: #F3F4F6 center / contain no-repeat;
-
-  &.principal {
-    flex: 1;
-  }
-
-  &.secundaria {
-    box-sizing: border-box;
-    width: 224px;
-    border: 1px solid $linea;
-  }
-
-  // Con las fotos altas se reparten el ancho por igual
-  .altas &.secundaria {
-    width: 362px;
-  }
+  flex: 1;
+  min-height: 0;
+  border-radius: 10px;
+  background: center / contain no-repeat;
 
   &.vacia {
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #F3F4F6;
     color: #5A6172;
   }
 }
 
 .detalle {
   display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.columna-plano {
   flex-shrink: 0;
-  width: 382px;
-}
-
-.plano {
-  box-sizing: border-box;
-  width: 382px;
-  height: 470px;
+  gap: 18px;
   margin-top: 6px;
-  border: 1px solid $linea;
-  border-radius: 6px;
-  background: #fff center / contain no-repeat;
 }
 
 .columna-datos {
-  display: flex;
   flex: 1;
-  flex-direction: column;
-  gap: 12px;
   min-width: 0;
 }
 
-// Sin plano: datos y descripción lado a lado
-.sin-plano .columna-datos {
-  flex-direction: row;
-  gap: 20px;
+.subtitulo {
+  margin: 2px 0 3px;
+  color: $gris-texto;
+  font-family: $serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
 
-  .bloque {
-    flex: 1;
-    min-width: 0;
+.descripcion {
+  padding: 6px 10px;
+  border-left: 4px solid $oscuro;
+  border-radius: 4px;
+  background: #F9F9F9;
+
+  p {
+    margin: 0;
+    color: #222;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: justify;
+  }
+
+  p + p {
+    margin-top: 4px;
   }
 }
 
-.seccion-titulo {
-  padding-bottom: 3px;
-  border-bottom: 2px solid $dorado;
-  color: $marino;
-  font-family: Montserrat, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.fila {
-  display: flex;
-  gap: 8px;
-  padding: 3px 6px;
-  border-bottom: 1px solid $linea;
-}
-
-.fila-nombre {
-  width: 116px;
-  flex-shrink: 0;
-  color: $marino;
-  font-weight: 600;
-}
-
-.parrafo {
-  margin: 6px 0 0;
-  font-size: 11px;
+.notas {
+  margin: 0;
+  color: #222;
+  font-size: 12px;
   line-height: 1.45;
+  text-align: justify;
+}
+
+// Con plano: la foto se reduce y la fila inferior se divide en datos (izq.)
+// y plano (der.)
+.con-plano {
+  .detalle {
+    height: 290px;
+  }
+
+  .descripcion p {
+    font-size: 11px;
+  }
+
+  .notas {
+    font-size: 11px;
+  }
+}
+
+.columna-plano {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 330px;
+}
+
+.plano {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #D9DCE3;
+  border-radius: 8px;
+  background: #fff center / contain no-repeat;
+}
+
+// Banda inferior con las 4 características
+.caracteristicas {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-around;
+  margin-top: 8px;
+  padding: 8px 8px 7px;
+  border-radius: 8px;
+  background: $oscuro;
+  color: #fff;
+  text-align: center;
+}
+
+.caracteristica {
+  flex: 1;
+}
+
+.icono {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 3px;
+}
+
+.caracteristica-nombre {
+  color: #E3E4E7;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.caracteristica-valor {
+  margin-top: 1px;
+  font-size: 16px;
+  font-weight: 700;
 }

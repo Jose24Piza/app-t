@@ -26,3 +26,11 @@ export function formatearPrecio(valor: string | number | null | undefined): stri
   if (isNaN(numero)) return '0';
   return numero.toLocaleString('en-US');
 }
+
+// true si la propiedad tiene un precio mayor a 0. En el catálogo, las que no
+// tienen precio (vacío, "0", texto sin números) se muestran sin la línea del
+// precio en vez de "$0 MXN".
+export function tienePrecio(valor: string | number | null | undefined): boolean {
+  const numero = Number(limpiarPrecio(valor));
+  return isFinite(numero) && numero > 0;
+}

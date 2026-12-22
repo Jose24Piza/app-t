@@ -35,50 +35,60 @@
       <!-- Vista previa de la hoja -->
       <div class="marco" [style.width.px]="816 * escala" [style.height.px]="1056 * escala">
         <div class="escala" [style.transform]="'scale(' + escala + ')'">
-          <div #hoja class="hoja">
+          <div #hoja class="hoja" [class.con-plano]="plano">
 
+            <div class="barra-titulo">FICHA TÉCNICA</div>
+
+            <!-- Precio entre dos logos -->
             <div class="encabezado">
               <img class="logo" src="assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png" alt="Triomphe Bienes Raíces">
-              <div class="identificacion">
-                <div class="titulo">{{ titulo }}</div>
-                <div class="direccion">{{ direccion }}</div>
-                <div class="clave">TRIOMPHE BIENES RAÍCES · CLAVE {{ propiedad.code }}</div>
-              </div>
               <div class="precio">
-                <div class="precio-monto">{{ precio }}</div>
-                <div class="precio-nota">{{ notaPrecio }}</div>
-                <div class="precio-venta">{{ notaVenta }}</div>
+                <div>PRECIO DE VENTA:</div>
+                <div>{{ precio }}</div>
+                <div class="precio-linea"></div>
               </div>
+              <img class="logo" src="assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png" alt="">
             </div>
 
-            <!-- Fotos: más altas cuando no hay plano -->
-            <div class="fotos" [class.altas]="!plano">
-              <div class="foto principal" *ngIf="fotos[0]; else sinFotos" [style.background-image]="fondo(fotos[0])"></div>
-              <div class="foto secundaria" *ngIf="fotos[1]" [style.background-image]="fondo(fotos[1])"></div>
-              <ng-template #sinFotos>
-                <div class="foto principal vacia">Sin fotos disponibles</div>
-              </ng-template>
+            <div class="ubicacion">
+              <svg class="pin" width="20" height="20" fill="#000000" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+              <span>{{ ubicacion }}</span>
             </div>
 
-            <div class="detalle" [class.sin-plano]="!plano">
+            <!-- Foto principal: ocupa el espacio que quede libre en la hoja -->
+            <div class="foto" *ngIf="foto; else sinFoto" [style.background-image]="fondo(foto)"></div>
+            <ng-template #sinFoto>
+              <div class="foto vacia">Sin fotos disponibles</div>
+            </ng-template>
+
+            <!-- Datos a la izquierda; con plano, el plano va a la derecha -->
+            <div class="detalle">
+              <div class="columna-datos">
+                <ng-container *ngIf="descripcionTipo.length">
+                  <div class="subtitulo">Descripción</div>
+                  <div class="descripcion">
+                    <p *ngFor="let texto of descripcionTipo">{{ texto }}</p>
+                  </div>
+                </ng-container>
+
+                <div class="subtitulo">Notas</div>
+                <p class="notas">{{ notas }}</p>
+              </div>
+
               <div class="columna-plano" *ngIf="plano">
-                <div class="seccion-titulo">PLANO Y DISTRIBUCIÓN</div>
+                <div class="subtitulo">Plano</div>
                 <div class="plano" [style.background-image]="fondo(plano)"></div>
               </div>
+            </div>
 
-              <div class="columna-datos">
-                <div class="bloque">
-                  <div class="seccion-titulo">DATOS GENERALES</div>
-                  <div class="fila" *ngFor="let dato of datos">
-                    <span class="fila-nombre">{{ dato.nombre }}</span>
-                    <span class="fila-valor">{{ dato.valor }}</span>
-                  </div>
-                </div>
-
-                <div class="bloque" *ngIf="parrafos.length">
-                  <div class="seccion-titulo">DESCRIPCIÓN</div>
-                  <p class="parrafo" *ngFor="let parrafo of parrafos">{{ parrafo }}</p>
-                </div>
+            <!-- Características -->
+            <div class="caracteristicas">
+              <div class="caracteristica" *ngFor="let c of caracteristicas">
+                <img class="icono" [src]="iconos[c.icono]" alt="">
+                <div class="caracteristica-nombre">{{ c.nombre }}</div>
+                <div class="caracteristica-valor">{{ c.valor }}</div>
               </div>
             </div>
 

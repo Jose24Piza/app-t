@@ -3,22 +3,31 @@ import { ActivatedRoute } from '@angular/router';
 import { ServicioBackendService } from '../servicio-backend.service';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import { formatearPrecio, limpiarPrecio } from '../utils/precio.util';
-import { acquisitionStageLabel, cityLabel, typeLabel } from '../utils/propiedad-labels.util';
+import { limpiarPrecio } from '../utils/precio.util';
+import { cityLabel } from '../utils/propiedad-labels.util';
 
-// Hoja tamaño carta a 96 dpi (igual que el diseño de referencia)
+// Hoja tamaño carta a 96 dpi
 const ANCHO_HOJA = 816;
 
-const ESTADOS: Record<string, string> = { juarez: 'Chih.', chihuahua: 'Chih.', queretaro: 'Qro.' };
+// Íconos de la banda de características (trazos SVG de 24 x 24). Se convierten
+// a PNG porque html2canvas no dibuja bien los <svg> en línea y en el PDF se
+// perdían.
+const TRAZOS_ICONOS: Record<string, string> = {
+  cama: 'M2 19V5h2v9h7V8h8a3 3 0 0 1 3 3v8h-2v-2H4v2zm5-6.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z',
+  gota: 'M12 2s-7 7.6-7 12.5a7 7 0 0 0 14 0C19 9.6 12 2 12 2zm-2.6 13.3c.3 1.5 1.5 2.6 3 2.8l-.2 1.5a5 5 0 0 1-4.3-4z',
+  edificio: 'M4 22V2h11v5h5v15zm2-2h2v-2H6zm0-4h2v-2H6zm0-4h2v-2H6zm0-4h2V6H6zm4 12h2v-2h-2zm0-4h2v-2h-2zm0-4h2v-2h-2zm0-4h2V6h-2zm6 12h2v-2h-2zm0-4h2v-2h-2zm0-4h2v-2h-2z',
+  casa: 'M12 3 1.5 12H5v9h5.5v-6h3v6H19v-9h3.5z',
+};
 
-// En la BD hay textos en MAYÚSCULAS: "GENERAL J.L. MONTERDE" -> "General J.L. Monterde"
-function presentable(texto: string | null | undefined): string {
-  const limpio = (texto || '').trim();
-  if (limpio !== limpio.toUpperCase()) return limpio;
-  return limpio
-    .toLowerCase()
-    .replace(/(^|[\s.\-(/])([a-záéíóúñü])/g, (_, antes, letra) => antes + letra.toUpperCase())
-    .replace(/ (De|Del|La|Las|Los|Y)(?= )/g, (palabra) => palabra.toLowerCase());
+function iconoPng(trazo: string): string {
+  const lienzo = document.createElement('canvas');
+  lienzo.width = lienzo.height = 96; // 4x para que se vea nítido en el PDF
+  const contexto = lienzo.getContext('2d');
+  if (!contexto) return '';
+  contexto.scale(4, 4);
+  contexto.fillStyle = '#ffffff';
+  contexto.fill(new Path2D(trazo));
+  return lienzo.toDataURL('image/png');
 }
 
 @Component({
@@ -43,13 +52,17 @@ export class FichaTecnicaPage implements OnInit {
   plano: string = '';
 
   // Datos de la hoja, armados a partir de los campos de la propiedad
-  titulo = '';
-  direccion = '';
+  ubicacion = '';
   precio = '';
-  notaPrecio = '';
-  notaVenta = '';
-  datos: { nombre: string, valor: string }[] = [];
-  parrafos: string[] = [];
+  // Texto fijo que explica el tipo de operación (remate, renta, compraventa…)
+  descripcionTipo: string[] = [];
+  // Descripción capturada de la propiedad (sección "Notas")
+  private notasCompletas = '';
+  caracteristicas: { nombre: string, valor: string, icono: string }[] = [];
+  iconos: Record<string, string> = Object.keys(TRAZOS_ICONOS).reduce(
+    (iconos, nombre) => ({ ...iconos, [nombre]: iconoPng(TRAZOS_ICONOS[nombre]) }),
+    {} as Record<string, string>
+  );
 
   constructor(
     private servicioBackendService: ServicioBackendService,
@@ -80,9 +93,17 @@ export class FichaTecnicaPage implements OnInit {
     if (ancho) this.escala = Math.min(1, (ancho - 24) / ANCHO_HOJA);
   }
 
-  // Foto principal y segunda imagen: las primeras que no se usen como plano
-  get fotos(): string[] {
-    return this.galeria.filter(url => url !== this.plano).slice(0, 2);
+  // Foto principal: la primera de la galería que no se use como plano
+  get foto(): string {
+    return this.galeria.find(url => url !== this.plano) || '';
+  }
+
+  // Las notas se recortan para que todo quepa en una hoja; con plano la
+  // columna de texto es más angosta y cabe menos.
+  get notas(): string {
+    const limite = this.plano ? 420 : 650;
+    if (this.notasCompletas.length <= limite) return this.notasCompletas;
+    return this.notasCompletas.slice(0, limite).replace(/\s+\S*$/, '') + '…';
   }
 
   elegirPlano(url: string) {
@@ -109,62 +130,42 @@ export class FichaTecnicaPage implements OnInit {
       .sort((a, b) => Number(b.isCover) - Number(a.isCover) || a.order - b.order)
       .map(imagen => imagen.url);
 
+    // "ADICION ORIENTAL - Ciudad Juárez" (la colonia tal como está capturada)
+    const colonia = (p.colonia || '').trim();
     const ciudad = cityLabel(p.city);
-    const colonia = presentable(p.colonia);
-    const calle = presentable(p.address);
-    this.titulo = colonia ? `${colonia} · ${ciudad}` : p.title;
-    this.direccion = [
-      calle,
-      // La dirección a veces ya incluye la colonia
-      calle.toLowerCase().includes(colonia.toLowerCase()) ? '' : colonia,
-      ciudad,
-      ESTADOS[p.city],
-    ].filter(Boolean).join(', ');
+    this.ubicacion = [colonia, ciudad].filter(Boolean).join(' - ') || p.title;
 
+    // "$1,650,000.00"
     const monto = Number(limpiarPrecio(p.price));
-    this.precio = monto > 0 ? `$${formatearPrecio(p.price)}` : 'A consultar';
+    this.precio = monto > 0
+      ? '$' + monto.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : 'A consultar';
 
-    const credito = p.businessLine === 'credito' || p.category === 'credito';
-    const renta = p.category === 'renta' || p.businessLine === 'renta';
-    const remate = p.category === 'remate' && !credito;
-    // En remates no se aceptan créditos (ver Preguntas frecuentes)
-    const soloContado = remate || p.businessLine === 'contado';
-
-    const venta = remate ? 'Remate bancario'
-      : credito ? 'Crédito hipotecario'
-      : renta ? 'Renta'
-      : p.businessLine === 'inversion' ? 'Inversión'
-      : 'Compraventa';
-    this.notaPrecio = ['MXN', soloContado ? 'Solo de contado' : renta ? 'Renta' : ''].filter(Boolean).join(' · ');
-    this.notaVenta = remate ? 'Remate bancario · Pago únicamente de contado' : venta;
-
-    const metros = (valor: any) => Number(valor) > 0 ? `${Number(valor).toLocaleString('en-US')} m²` : '';
-    this.datos = [
-      { nombre: 'Tipo de inmueble', valor: typeLabel(p.type) },
-      { nombre: 'Terreno', valor: metros(p.terrainMeters) },
-      { nombre: 'Construcción', valor: metros(p.constructionMeters) },
-      { nombre: 'Recámaras', valor: p.bedrooms ? String(p.bedrooms) : '' },
-      { nombre: 'Baños', valor: p.bathrooms ? String(p.bathrooms) : '' },
-      { nombre: 'Tipo de venta', valor: venta },
-      { nombre: 'Pago', valor: soloContado ? 'Solo contado, sin créditos' : '' },
-      { nombre: 'Legal', valor: remate ? 'Cesión de derechos' : '' },
-      {
-        nombre: 'Etapa',
-        valor: p.acquisitionStage && p.acquisitionStage !== 'sin_proceso'
-          ? acquisitionStageLabel(p.acquisitionStage) : ''
-      },
-      {
-        nombre: 'Fecha de remate',
-        valor: p.auctionDate ? new Date(p.auctionDate).toLocaleDateString('es-MX', { timeZone: 'UTC' }) : ''
-      },
-    ].filter(dato => dato.valor);
-
-    // Se recorta para que siempre quepa en una sola hoja
-    let descripcion = (p.description || '').trim();
-    if (descripcion.length > 700) {
-      descripcion = descripcion.slice(0, 700).replace(/\s+\S*$/, '') + '…';
+    // Explicación del tipo de operación (mismos textos que la versión anterior)
+    this.descripcionTipo = [];
+    if (p.category === 'remate') {
+      this.descripcionTipo.push('Las cesiones de derechos o normalmente conocidas como remates bancarios, son cuando una persona adquiere un crédito hipotecario ante una institución financiera, lo incumple o deja de pagar y entra a cartera vencida. La institución pone a la venta los derechos del crédito por un tercero del bien inmueble en garantía, recuperando por este medio el préstamo otorgado.');
+    } else if (p.category === 'renta') {
+      this.descripcionTipo.push('Es un acuerdo donde el propietario (arrendador) cede el uso de un inmueble al inquilino (arrendatario) a cambio de un pago mensual, donde el inquilino paga por el derecho de uso, mientras que el propietario sigue siendo responsable de los gastos como hipoteca, impuestos y mantenimiento general.');
+    } else if (p.category === 'compra_venta') {
+      this.descripcionTipo.push('La compraventa es el contrato mediante el cual una persona (el vendedor o propietario) se obliga a transferir la propiedad de un inmueble a otra persona (el comprador), a cambio del pago de un precio cierto en dinero.');
     }
-    this.parrafos = descripcion.split(/\n+/).map((t: string) => t.trim()).filter(Boolean);
+    if (p.businessLine === 'credito' || p.category === 'credito') {
+      this.descripcionTipo.push('Esta propiedad se puede adquirir mediante crédito hipotecario.');
+    }
+
+    this.notasCompletas = (p.description || '').replace(/\s+/g, ' ').trim() || 'Sin notas adicionales.';
+
+    // "204.00 m²" o "N/A"
+    const metros = (valor: any) => Number(valor) > 0
+      ? Number(valor).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m²'
+      : 'N/A';
+    this.caracteristicas = [
+      { nombre: 'Habitaciones', valor: p.bedrooms ? String(p.bedrooms) : 'N/A', icono: 'cama' },
+      { nombre: Number(p.bathrooms) > 1 ? 'Baños' : 'Baño', valor: p.bathrooms ? String(p.bathrooms) : 'N/A', icono: 'gota' },
+      { nombre: 'Terreno', valor: metros(p.terrainMeters), icono: 'edificio' },
+      { nombre: 'Construcción', valor: metros(p.constructionMeters), icono: 'casa' },
+    ];
   }
 
   async downloadPDF() {

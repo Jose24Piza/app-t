@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 import { ServicioBackendService } from '../servicio-backend.service';
-import { formatearPrecio, limpiarPrecio } from '../utils/precio.util';
+import { formatearPrecio, limpiarPrecio, tienePrecio } from '../utils/precio.util';
 import {
   CIUDADES_DISPONIBLES, TIPOS_DISPONIBLES, CATEGORIAS_DISPONIBLES,
   RECAMARAS_DISPONIBLES, BANOS_DISPONIBLES,
@@ -17,6 +17,7 @@ import {
 export class CatalogoPage implements OnInit {
 
   formatearPrecio = formatearPrecio;
+  tienePrecio = tienePrecio;
   cityLabel = cityLabel;
   typeLabel = typeLabel;
   categoryLabel = categoryLabel;
