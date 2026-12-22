@@ -1,0 +1,96 @@
+// Mismo aspecto que el resto de los formularios (ver agregar.page.scss / editar.page.scss)
+@import '../../../theme/form-controls';
+
+:host {
+  display: block;
+}
+
+.section-group {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(236, 180, 96, 0.1);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  flex: 1 1 260px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ecb460;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+
+  ion-icon {
+    font-size: 1.3rem;
+    color: #ecb460;
+  }
+
+  .opcional {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.8em;
+    font-weight: 400;
+  }
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(236, 180, 96, 0.3), transparent);
+  }
+}
+
+ion-checkbox {
+  --checkbox-background-checked: #ecb460;
+  --border-color-checked: #ecb460;
+  --checkmark-color: #0D1014;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.mostrar-publico {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.precio-pendiente {
+  display: block;
+  margin-top: -6px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+
+  b {
+    color: #ecb460;
+  }
+}
+
+.destacar {
+  display: block;
+}
+
+.ayuda {
+  margin: -8px 0 10px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.78rem;
+}
+
+.custom-input, .custom-select {
+  @include app-form-field;
+}
+
+// Igual que en las páginas de Agregar/Editar (así se ve igual que "Etapa del proceso")
+ion-select {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+ion-select.custom-select {
+  --color: rgba(255, 255, 255, 0.6);
+}

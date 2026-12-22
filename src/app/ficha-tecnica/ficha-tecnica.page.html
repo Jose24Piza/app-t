@@ -15,21 +15,27 @@
       <!-- Controles: no salen en el PDF -->
       <div class="controles">
         <div class="plano-opciones">
-          <span class="controles-titulo">Plano (opcional)</span>
+          <span class="controles-titulo">Plano</span>
+          <ng-container *ngIf="planosGuardados.length">
+            <button type="button" class="miniatura" *ngFor="let url of planosGuardados; let i = index"
+                    [class.activa]="plano === url" [style.background-image]="fondo(url)"
+                    [attr.aria-label]="'Usar el plano guardado ' + (i + 1)" (click)="elegirPlano(url)"></button>
+          </ng-container>
           <ng-container *ngIf="galeria.length > 1">
             <button type="button" class="miniatura" *ngFor="let url of galeria; let i = index"
                     [class.activa]="plano === url" [style.background-image]="fondo(url)"
                     [attr.aria-label]="'Usar la foto ' + (i + 1) + ' como plano'" (click)="elegirPlano(url)"></button>
           </ng-container>
-          <button type="button" class="boton" (click)="archivo.click()">Subir imagen del plano</button>
-          <button type="button" class="boton" *ngIf="plano" (click)="plano = ''">Quitar plano</button>
+          <button type="button" class="boton" (click)="abrirSelectorPlano()">Subir imagen del plano</button>
+          <button type="button" class="boton" *ngIf="plano" (click)="quitarPlano()">Quitar plano</button>
           <input #archivo type="file" accept="image/*" hidden (change)="subirPlano($event)">
         </div>
-        <button type="button" class="boton principal" (click)="downloadPDF()" [disabled]="isLoading">
+        <button type="button" class="boton principal" (click)="descargarFicha()" [disabled]="isLoading">
           <ion-icon name="download-outline"></ion-icon>
           {{ isLoading ? 'Generando PDF…' : 'Descargar PDF' }}
         </button>
-        <p class="controles-nota">El plano solo se usa en este PDF; no se guarda en la propiedad.</p>
+        <p class="controles-nota" *ngIf="planosGuardados.length">Se usa el plano guardado en la propiedad (puedes cambiarlo por otro). Una imagen subida desde tu equipo solo se usa en este PDF.</p>
+        <p class="controles-nota" *ngIf="!planosGuardados.length">Esta propiedad no tiene un plano guardado (se agregan al editarla): al descargar se te pedirá uno. Lo que subas solo se usa en este PDF; no se guarda.</p>
       </div>
 
       <!-- Vista previa de la hoja -->
@@ -43,9 +49,12 @@
             <div class="encabezado">
               <img class="logo" src="assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png" alt="Triomphe Bienes Raíces">
               <div class="precio">
-                <div>PRECIO DE VENTA:</div>
-                <div>{{ precio }}</div>
-                <div class="precio-linea"></div>
+                <div class="precio-etiqueta"><span>Precio de venta</span></div>
+                <div class="precio-monto">{{ precio }}</div>
+                <div class="precio-comercial" *ngIf="precioComercial">
+                  <span class="comercial-etiqueta">Precio comercial</span>
+                  <span class="comercial-monto">{{ precioComercial }}</span>
+                </div>
               </div>
               <img class="logo" src="assets/imagenes/LOGO TRIOMOHE CUADRADO (1).png" alt="">
             </div>
@@ -63,7 +72,7 @@
               <div class="foto vacia">Sin fotos disponibles</div>
             </ng-template>
 
-            <!-- Datos a la izquierda; con plano, el plano va a la derecha -->
+            <!-- Datos a la izquierda (con los adeudos en Notas); con plano, el plano va a la derecha -->
             <div class="detalle">
               <div class="columna-datos">
                 <ng-container *ngIf="descripcionTipo.length">
@@ -75,6 +84,12 @@
 
                 <div class="subtitulo">Notas</div>
                 <p class="notas">{{ notas }}</p>
+
+                <div class="adeudos" *ngIf="adeudos.length">
+                  <span class="adeudos-titulo">Adeudos</span>
+                  <span class="adeudo" *ngFor="let a of adeudos"><b>{{ a.nombre }}:</b> {{ a.valor }}</span>
+                  <span class="adeudos-fecha" *ngIf="fechaAdeudos">Actualizado al {{ fechaAdeudos }}</span>
+                </div>
               </div>
 
               <div class="columna-plano" *ngIf="plano">

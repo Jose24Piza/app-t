@@ -234,6 +234,41 @@ ion-select{
   }
 }
 
+// Vista previa de los planos elegidos (se ven completos y el botón de quitar
+// siempre está visible: en celular no existe el "hover")
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.plan-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(236, 180, 96, 0.1);
+  aspect-ratio: 4 / 3;
+  background: #fff;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .plan-delete {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    margin: 0;
+    --padding-start: 6px;
+    --padding-end: 6px;
+    height: 32px;
+  }
+}
+
 // Upload Box
 .upload-box {
   border: 2px dashed rgba(236, 180, 96, 0.3);

@@ -245,6 +245,8 @@
                 <h3 class="card-price" *ngIf="tienePrecio(propiedad.price)">${{ formatearPrecio(propiedad.price) }} MXN</h3>
                 <p class="card-code">{{ propiedad.code }}</p>
               </div>
+              <!-- Precio comercial: solo si está capturado -->
+              <p class="card-price-comercial" *ngIf="tienePrecio(propiedad.commercialPrice1)">Precio comercial: ${{ formatearPrecio(propiedad.commercialPrice1) }} MXN</p>
 
               <p class="card-title">{{ propiedad.title }}</p>
 

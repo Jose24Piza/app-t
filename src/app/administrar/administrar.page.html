@@ -240,7 +240,19 @@
                       {{ cityLabel(propiedad.city) }}
                     </span>
                   </div>
-                  <ion-badge class="property-code">{{ propiedad.code }}</ion-badge>
+                  <div class="header-derecha">
+                    <!-- Disponibilidad: quien puede editar la cambia aquí mismo; los demás solo la ven -->
+                    <ion-select *ngIf="puedeEditar; else estatusFijo"
+                      class="estatus-select" [ngClass]="'estatus-' + propiedad.status"
+                      [ngModel]="propiedad.status" (ngModelChange)="cambiarEstatus(propiedad, $event)"
+                      interface="popover" aria-label="Disponibilidad de la propiedad">
+                      <ion-select-option *ngFor="let estatus of estatusDisponibles" [value]="estatus.value">{{ estatus.label }}</ion-select-option>
+                    </ion-select>
+                    <ng-template #estatusFijo>
+                      <span class="estatus-select estatus-fijo" [ngClass]="'estatus-' + propiedad.status">{{ statusLabel(propiedad.status) }}</span>
+                    </ng-template>
+                    <ion-badge class="property-code">{{ propiedad.code }}</ion-badge>
+                  </div>
                 </div>
 
                 <!-- Título/colonia y precio -->

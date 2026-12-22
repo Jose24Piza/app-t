@@ -36,6 +36,7 @@
               <div class="price-card" *ngIf="propiedad?.price">
                 <span class="price-label">Precio Triomphe</span>
                 <h2 class="price-value">${{ formatearPrecio(propiedad.price) }} MXN</h2>
+                <span class="price-comercial" *ngIf="tienePrecio(propiedad?.commercialPrice1)">Precio comercial: ${{ formatearPrecio(propiedad.commercialPrice1) }} MXN</span>
               </div>
             </div>
           </ion-col>
@@ -161,6 +162,10 @@
                 <div class="detail-item highlight">
                   <span class="detail-label">Precio Triomphe</span>
                   <span class="detail-value price-highlight">${{ formatearPrecio(propiedad.price) }} MXN</span>
+                </div>
+                <div class="detail-item" *ngIf="tienePrecio(propiedad?.commercialPrice1)">
+                  <span class="detail-label">Precio comercial</span>
+                  <span class="detail-value">${{ formatearPrecio(propiedad.commercialPrice1) }} MXN</span>
                 </div>
                 <div class="detail-item" *ngIf="propiedad?.terrainMeters">
                   <span class="detail-label">Superficie de terreno</span>

@@ -244,6 +244,7 @@ ion-select{
 
 // Tarjeta de propiedad
 .propiedad-card {
+  container-type: inline-size; // permite usar 100cqw (ancho de la tarjeta) en la foto
   background: rgba(33, 41, 52, 0.7);
   backdrop-filter: blur(10px);
   border-radius: 20px;
@@ -266,20 +267,31 @@ ion-select{
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    // Caja con la proporción de los flyers (2:3), pero sin pasar del alto
-    // que deja libre la pantalla, para que la tarjeta completa (con sus
-    // botones) se vea sin deslizar:
-    // 495px = encabezado y filtros (~225) + resto de la tarjeta (~257) + margen
-    aspect-ratio: 2 / 3;
-    max-height: max(240px, calc(100vh - 495px));
+    // Ocupa todo el ancho de la tarjeta. Su alto MÍNIMO se calcula con el ANCHO
+    // de la tarjeta (100cqw), no con el alto de la ventana, así se adapta a
+    // cualquier pantalla: más ancha la tarjeta, más grande la foto. El flyer (2:3)
+    // queda centrado con object-fit: contain.
+    // Escritorio: deja libre a la derecha el espacio de la columna de datos (~280px).
+    // Se usa un alto explícito (no aspect-ratio + max-height): algunos navegadores
+    // trasladan el max-height al ancho y encogen la caja.
+    // flex: 1 0 auto -> si la tarjeta se estira para igualar a las de su fila, el
+    // espacio sobrante lo absorbe la foto (y no se abre un hueco antes de los
+    // botones); así los botones quedan alineados en todas las tarjetas.
+    width: 100%;
+    flex: 1 0 auto;
+    min-height: 349px; // respaldo para navegadores sin unidades de contenedor
+    min-height: clamp(317px, calc((100cqw - 280px) * 1.188), 571px);
 
     @media (max-width: 768px) {
-      // En celular el encabezado es más bajo, pero el título suele ocupar 2 líneas
-      max-height: max(240px, calc(100vh - 455px));
+      // Celular: la foto ocupa casi todo el ancho y los datos van encima
+      min-height: 333px; // respaldo
+      min-height: clamp(269px, 103cqw, 444px);
     }
     background: #1a1a2e; // Fondo oscuro por si la imagen no llena
 
     .propiedad-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: contain; // ✅ Ajusta la imagen sin recortar
@@ -383,8 +395,8 @@ ion-select{
   }
   
   .card-content {
-    padding: 16px 20px 6px;
-    flex: 1;
+    padding: 16px 20px 0;
+    flex: 0 0 auto; // el sobrante de altura lo absorbe la foto, no esta zona
     
     .card-header {
       display: flex;
@@ -411,6 +423,13 @@ ion-select{
       }
     }
 
+    // Precio comercial (debajo del precio Triomphe, más discreto)
+    .card-price-comercial {
+      margin: -8px 0 10px;
+      color: rgba($color-text, 0.65);
+      font-size: 0.8rem;
+    }
+
     .card-title {
       color: $color-text;
       font-size: var(--fs-body);
@@ -420,7 +439,7 @@ ion-select{
     }
 
     .card-location {
-      margin-bottom: 15px;
+      margin-bottom: 6px;
       
       ion-icon {
         color: $color-accent-light;
@@ -657,7 +676,7 @@ ion-select{
     }
 
     .card-content {
-      padding: 12px 15px 4px;
+      padding: 12px 15px 0;
     }
   }
   

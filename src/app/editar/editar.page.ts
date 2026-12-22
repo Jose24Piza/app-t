@@ -11,6 +11,7 @@ import { AlertController, ToastController } from '@ionic/angular';
 export class EditarPage implements OnInit {
 
   @ViewChild('filesInput') filesInput!: ElementRef;
+  @ViewChild('planosInput') planosInput!: ElementRef;
 
   // Datos de la propiedad (esquema MySQL — ver server/models/mysql/Property.js).
   // propiedad.images trae el arreglo de la tabla "images" (id/url/order/isCover).
@@ -34,7 +35,7 @@ export class EditarPage implements OnInit {
   }
 
   obtenerPropiedad(clave: string) {
-    this.servicioBackendService.obtenerPropiedad(clave).subscribe(
+    this.servicioBackendService.obtenerPropiedadAdmin(clave).subscribe(
       data => {
         this.propiedad = data;
         console.log('Propiedad cargada:', this.propiedad);
@@ -125,6 +126,48 @@ export class EditarPage implements OnInit {
       error: (error) => {
         console.error('Error al marcar portada:', error);
         this.presentToast('Error al marcar la portada', 'danger');
+      }
+    });
+  }
+
+  // ============================================
+  // PLANOS Y DISTRIBUCIÓN (tabla "property_plans", Cloudinary) — igual que las
+  // fotos: se suben/borran al instante. propiedad.plans trae la lista guardada.
+  // ============================================
+  triggerPlanosInput() {
+    this.planosInput?.nativeElement.click();
+  }
+
+  onPlanosSelected(event: any) {
+    const files: File[] = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+
+    this.servicioBackendService.subirPlanos(this.clave, files).subscribe({
+      next: (response: any) => {
+        this.presentToast(response.mensaje || 'Planos subidos correctamente', 'success');
+        this.obtenerPropiedad(this.clave); // refresca la lista con los nuevos planos
+        event.target.value = '';
+      },
+      error: (error) => {
+        console.error('Error al subir planos:', error);
+        const mensaje = error?.error?.mensaje || 'Error al subir los planos';
+        this.presentToast(mensaje, 'danger');
+        event.target.value = '';
+      }
+    });
+  }
+
+  eliminarPlano(planId: number) {
+    if (!confirm('¿Quieres eliminar este plano?')) return;
+
+    this.servicioBackendService.eliminarPlano(this.clave, planId).subscribe({
+      next: () => {
+        this.presentToast('Plano eliminado', 'success');
+        this.propiedad.plans = (this.propiedad.plans || []).filter((p: any) => p.id !== planId);
+      },
+      error: (error) => {
+        console.error('Error al eliminar el plano:', error);
+        this.presentToast('Error al eliminar el plano', 'danger');
       }
     });
   }

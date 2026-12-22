@@ -140,6 +140,13 @@ ion-content {
         @media (max-width: 768px) {
         }
       }
+
+      // Precio comercial (debajo del precio Triomphe)
+      .price-comercial {
+        display: block;
+        color: rgba($color-text, 0.7);
+        font-size: 0.85rem;
+      }
       
       .price-badge {
         margin-top: 8px;

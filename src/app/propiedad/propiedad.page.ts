@@ -4,7 +4,7 @@ import { ToastController } from '@ionic/angular';
 import { ServicioBackendService } from '../servicio-backend.service';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import { formatearPrecio } from '../utils/precio.util';
+import { formatearPrecio, tienePrecio } from '../utils/precio.util';
 import { cityLabel, typeLabel, categoryLabel, acquisitionStageLabel } from '../utils/propiedad-labels.util';
 import { abrirWhatsApp } from '../utils/whatsapp.util';
 import { AuthService } from '../auth.service';
@@ -20,6 +20,7 @@ export class PropiedadPage implements OnInit {
   // Precios guardados como string y a veces con comas (ver utils/precio.util.ts);
   // se expone así para poder llamarlo desde el HTML como formatearPrecio(propiedad.price)
   formatearPrecio = formatearPrecio;
+  tienePrecio = tienePrecio;
   cityLabel = cityLabel;
   typeLabel = typeLabel;
   categoryLabel = categoryLabel;

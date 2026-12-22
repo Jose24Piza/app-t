@@ -1,0 +1,237 @@
+<ng-container *ngIf="propiedad">
+
+  <!-- Dirección exacta -->
+  <div class="section-group">
+    <div class="section-head">
+      <h3 class="section-title">
+        <ion-icon name="location-outline"></ion-icon>
+        Dirección exacta <span class="opcional">(opcional)</span>
+      </h3>
+      <ion-checkbox class="mostrar-publico" labelPlacement="end" [(ngModel)]="propiedad.showLocationInfo">Mostrar al público</ion-checkbox>
+    </div>
+    <ion-row>
+      <ion-col size="12">
+        <ion-input [(ngModel)]="propiedad.address" maxlength="255"
+          label="Calle y número" label-placement="floating" fill="outline"
+          placeholder="Ej: Calle Alabama 123"
+          class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.propertyNumber" maxlength="20"
+          label="Número de propiedad" label-placement="floating" fill="outline"
+          class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.postalCode" maxlength="10"
+          label="Código postal" label-placement="floating" fill="outline"
+          class="custom-input">
+        </ion-input>
+      </ion-col>
+    </ion-row>
+  </div>
+
+  <!-- Detalles -->
+  <div class="section-group">
+    <div class="section-head">
+      <h3 class="section-title">
+        <ion-icon name="home-outline"></ion-icon>
+        Detalles <span class="opcional">(opcional)</span>
+      </h3>
+      <ion-checkbox class="mostrar-publico" labelPlacement="end" [(ngModel)]="propiedad.showDetailsInfo">Mostrar al público</ion-checkbox>
+    </div>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.terrainMeters" type="number" inputmode="decimal"
+          label="M² Terreno" label-placement="floating" fill="outline"
+          class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.constructionMeters" type="number" inputmode="decimal"
+          label="M² Construcción" label-placement="floating" fill="outline"
+          class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.bedrooms" type="number" inputmode="numeric"
+          label="Recámaras" label-placement="floating" fill="outline"
+          class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.bathrooms" type="number" inputmode="numeric"
+          label="Baños completos" label-placement="floating" fill="outline"
+          class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.halfBathrooms" type="number" inputmode="numeric"
+          label="Medios baños" label-placement="floating" fill="outline"
+          class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <!-- Siempre con un valor seleccionado ("No especificado" = vacío) para que la
+             etiqueta quede arriba, igual que en "Etapa del proceso" -->
+        <ion-select [ngModel]="propiedad.legalProcessType || ''" (ngModelChange)="propiedad.legalProcessType = $event || null"
+          label="Tipo de proceso legal" label-placement="floating" fill="outline"
+          interface="popover"
+          class="custom-select">
+          <ion-select-option value="">No especificado</ion-select-option>
+          <ion-select-option *ngFor="let proceso of procesosLegales" [value]="proceso.valor">{{ proceso.texto }}</ion-select-option>
+        </ion-select>
+      </ion-col>
+    </ion-row>
+  </div>
+
+  <!-- Remate y estatus -->
+  <div class="section-group">
+    <div class="section-head">
+      <h3 class="section-title">
+        <ion-icon name="cash-outline"></ion-icon>
+        Remate y estatus
+      </h3>
+      <ion-checkbox class="mostrar-publico" labelPlacement="end" [(ngModel)]="propiedad.showAuctionInfo">Mostrar al público</ion-checkbox>
+    </div>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-select [(ngModel)]="propiedad.status"
+          label="Estatus" label-placement="floating" fill="outline"
+          interface="popover"
+          class="custom-select">
+          <ion-select-option value="disponible">Disponible</ion-select-option>
+          <ion-select-option value="apartado">Apartado</ion-select-option>
+          <ion-select-option value="vendido">Vendido</ion-select-option>
+        </ion-select>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.price" type="number" inputmode="decimal"
+          [disabled]="precioPendiente"
+          label="Precio" label-placement="floating" fill="outline"
+          placeholder="0.00"
+          class="custom-input">
+        </ion-input>
+        <ion-checkbox class="precio-pendiente" labelPlacement="end"
+          [checked]="precioPendiente"
+          (ionChange)="alternarPrecioPendiente($event.detail.checked)">
+          Precio pendiente — se mostrará como <b>PENDIENTE</b>
+        </ion-checkbox>
+      </ion-col>
+      <ion-col size="12">
+        <ion-checkbox class="destacar" labelPlacement="end" [(ngModel)]="propiedad.isFeatured">Destacar en el sitio público</ion-checkbox>
+      </ion-col>
+    </ion-row>
+  </div>
+
+  <!-- Datos catastrales y legales -->
+  <div class="section-group">
+    <div class="section-head">
+      <h3 class="section-title">
+        <ion-icon name="document-text-outline"></ion-icon>
+        Datos catastrales y legales <span class="opcional">(opcional)</span>
+      </h3>
+      <ion-checkbox class="mostrar-publico" labelPlacement="end" [(ngModel)]="propiedad.showLegalInfo">Mostrar al público</ion-checkbox>
+    </div>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.lot" maxlength="20"
+          label="LT" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.block" maxlength="20"
+          label="MZ" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.portfolio" maxlength="20"
+          label="Portafolio" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.zone" maxlength="50"
+          label="Zona" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.waterDebt" maxlength="50"
+          label="Adeudo de agua" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.electricityDebt" maxlength="50"
+          label="Adeudo de luz" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.propertyTaxDebt" maxlength="50"
+          label="Adeudo predial" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input type="date" [value]="soloFecha(propiedad.debtsUpdateDate)" (ionInput)="asignarFecha('debtsUpdateDate', $event)"
+          label="Fecha de actualización de adeudos" label-placement="stacked" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.commercialPrice1" type="number" inputmode="decimal"
+          label="Precio comercial 1" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+        <p class="ayuda">Si lo capturas, se muestra en el catálogo, en la información de la propiedad y en la ficha técnica.</p>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input type="date" [value]="soloFecha(propiedad.commercialPrice1Date)" (ionInput)="asignarFecha('commercialPrice1Date', $event)"
+          label="Fecha comercial 1" label-placement="stacked" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.cofinavit" type="number" inputmode="decimal"
+          label="Cofinavit" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.viabilidad" maxlength="150"
+          label="Viabilidad" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.tipo" maxlength="150"
+          label="Tipo" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.template" maxlength="50"
+          label="Plantilla" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.cadastralPlan" maxlength="50"
+          label="Plano catastral" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.photoType" maxlength="50"
+          label="Tipo de foto" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.technicalSheet" maxlength="50"
+          label="Ficha técnica" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.zoneType" maxlength="50"
+          label="Tipo de zona" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-input [(ngModel)]="propiedad.utility" type="number" inputmode="decimal"
+          label="Utilidad" label-placement="floating" fill="outline" class="custom-input">
+        </ion-input>
+      </ion-col>
+    </ion-row>
+  </div>
+
+</ng-container>

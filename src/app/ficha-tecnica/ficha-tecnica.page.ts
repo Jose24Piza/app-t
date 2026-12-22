@@ -1,5 +1,6 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { AlertController } from '@ionic/angular';
 import { ServicioBackendService } from '../servicio-backend.service';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -38,6 +39,7 @@ function iconoPng(trazo: string): string {
 export class FichaTecnicaPage implements OnInit {
   @ViewChild('hoja') hoja?: ElementRef<HTMLElement>;
   @ViewChild('visor') visor?: ElementRef<HTMLElement>;
+  @ViewChild('archivo') archivo?: ElementRef<HTMLInputElement>;
 
   propiedad: any = null;
   clave: string = '';
@@ -47,17 +49,29 @@ export class FichaTecnicaPage implements OnInit {
 
   // Fotos de la galería: portada primero y luego según su orden
   galeria: string[] = [];
-  // El plano no se guarda en la BD: se elige de la galería o desde el equipo,
-  // y solo se usa para este PDF.
+  // Planos guardados en la propiedad (tabla property_plans), en su orden
+  planosGuardados: string[] = [];
+  // Plano que sale en la hoja: por defecto el primero guardado; también se puede
+  // elegir otro, una foto de la galería o subir uno desde el equipo (este último
+  // solo se usa para este PDF).
   plano: string = '';
+  // true si ya se decidió generar la ficha sin plano (no se vuelve a preguntar)
+  confirmadoSinPlano = false;
+  // true si se pidió subir el plano desde el aviso: al elegirlo se genera el PDF
+  private generarAlSubir = false;
 
   // Datos de la hoja, armados a partir de los campos de la propiedad
   ubicacion = '';
   precio = '';
+  // Precio comercial: solo sale en la hoja si está capturado
+  precioComercial = '';
   // Texto fijo que explica el tipo de operación (remate, renta, compraventa…)
   descripcionTipo: string[] = [];
   // Descripción capturada de la propiedad (sección "Notas")
   private notasCompletas = '';
+  // Adeudos capturados (agua, luz y predial) y fecha de su última actualización
+  adeudos: { nombre: string, valor: string }[] = [];
+  fechaAdeudos = '';
   caracteristicas: { nombre: string, valor: string, icono: string }[] = [];
   iconos: Record<string, string> = Object.keys(TRAZOS_ICONOS).reduce(
     (iconos, nombre) => ({ ...iconos, [nombre]: iconoPng(TRAZOS_ICONOS[nombre]) }),
@@ -67,11 +81,12 @@ export class FichaTecnicaPage implements OnInit {
   constructor(
     private servicioBackendService: ServicioBackendService,
     private route: ActivatedRoute,
+    private alertCtrl: AlertController,
   ) { }
 
   ngOnInit() {
     this.clave = this.route.snapshot.paramMap.get('clave') || '';
-    this.servicioBackendService.obtenerPropiedad(this.clave).subscribe({
+    this.servicioBackendService.obtenerPropiedadAdmin(this.clave).subscribe({
       next: (propiedad: any) => {
         this.prepararFicha(propiedad);
         setTimeout(() => this.ajustarEscala());
@@ -98,16 +113,27 @@ export class FichaTecnicaPage implements OnInit {
     return this.galeria.find(url => url !== this.plano) || '';
   }
 
-  // Las notas se recortan para que todo quepa en una hoja; con plano la
-  // columna de texto es más angosta y cabe menos.
+  // Las notas se recortan para que todo quepa en una hoja (con adeudos o con plano
+  // la foto cede espacio, así que se acortan un poco).
   get notas(): string {
-    const limite = this.plano ? 420 : 650;
+    const limite = this.plano ? 380 : this.adeudos.length ? 520 : 650;
     if (this.notasCompletas.length <= limite) return this.notasCompletas;
     return this.notasCompletas.slice(0, limite).replace(/\s+\S*$/, '') + '…';
   }
 
   elegirPlano(url: string) {
     this.plano = this.plano === url ? '' : url;
+    this.confirmadoSinPlano = !this.plano;
+  }
+
+  quitarPlano() {
+    this.plano = '';
+    this.confirmadoSinPlano = true; // lo quitó a propósito: no se le vuelve a pedir
+  }
+
+  abrirSelectorPlano() {
+    this.generarAlSubir = false;
+    this.archivo?.nativeElement.click();
   }
 
   subirPlano(evento: Event) {
@@ -115,7 +141,15 @@ export class FichaTecnicaPage implements OnInit {
     const archivo = input.files?.[0];
     if (!archivo) return;
     const lector = new FileReader();
-    lector.onload = () => this.plano = String(lector.result);
+    lector.onload = () => {
+      this.plano = String(lector.result);
+      this.confirmadoSinPlano = false;
+      if (this.generarAlSubir) {
+        this.generarAlSubir = false;
+        // espera a que la hoja se vuelva a dibujar con el plano antes de capturarla
+        setTimeout(() => this.downloadPDF(), 400);
+      }
+    };
     lector.readAsDataURL(archivo);
     input.value = ''; // permite volver a elegir el mismo archivo
   }
@@ -130,6 +164,11 @@ export class FichaTecnicaPage implements OnInit {
       .sort((a, b) => Number(b.isCover) - Number(a.isCover) || a.order - b.order)
       .map(imagen => imagen.url);
 
+    this.planosGuardados = [...(p.plans || [])]
+      .sort((a, b) => a.order - b.order || a.id - b.id)
+      .map(plano => plano.url);
+    this.plano = this.planosGuardados[0] || '';
+
     // "ADICION ORIENTAL - Ciudad Juárez" (la colonia tal como está capturada)
     const colonia = (p.colonia || '').trim();
     const ciudad = cityLabel(p.city);
@@ -140,6 +179,11 @@ export class FichaTecnicaPage implements OnInit {
     this.precio = monto > 0
       ? '$' + monto.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : 'A consultar';
+
+    const comercial = Number(limpiarPrecio(p.commercialPrice1));
+    this.precioComercial = comercial > 0
+      ? '$' + comercial.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : '';
 
     // Explicación del tipo de operación (mismos textos que la versión anterior)
     this.descripcionTipo = [];
@@ -154,6 +198,23 @@ export class FichaTecnicaPage implements OnInit {
       this.descripcionTipo.push('Esta propiedad se puede adquirir mediante crédito hipotecario.');
     }
 
+    // Adeudos: monto en pesos si es un número; si no, el texto tal como se capturó
+    const adeudo = (valor: any) => {
+      const texto = String(valor ?? '').trim();
+      if (!texto) return '';
+      const numero = Number(limpiarPrecio(texto));
+      return /^[\d.,\s$]+$/.test(texto) && isFinite(numero)
+        ? '$' + numero.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : texto;
+    };
+    this.adeudos = [
+      { nombre: 'Agua', valor: adeudo(p.waterDebt) },
+      { nombre: 'Luz', valor: adeudo(p.electricityDebt) },
+      { nombre: 'Predial', valor: adeudo(p.propertyTaxDebt) },
+    ].filter(a => a.valor);
+    const [anio, mes, dia] = String(p.debtsUpdateDate || '').slice(0, 10).split('-');
+    this.fechaAdeudos = anio && mes && dia ? `${dia}/${mes}/${anio}` : '';
+
     this.notasCompletas = (p.description || '').replace(/\s+/g, ' ').trim() || 'Sin notas adicionales.';
 
     // "204.00 m²" o "N/A"
@@ -166,6 +227,37 @@ export class FichaTecnicaPage implements OnInit {
       { nombre: 'Terreno', valor: metros(p.terrainMeters), icono: 'edificio' },
       { nombre: 'Construcción', valor: metros(p.constructionMeters), icono: 'casa' },
     ];
+  }
+
+  // Botón "Descargar PDF": si la propiedad no tiene un plano guardado (ni se eligió
+  // uno), primero se pide. El plano solo se usa para este PDF; no se guarda.
+  async descargarFicha() {
+    if (this.plano || this.confirmadoSinPlano) {
+      await this.downloadPDF();
+      return;
+    }
+    const aviso = await this.alertCtrl.create({
+      header: 'Falta el plano',
+      message: 'Esta propiedad no tiene un plano guardado. Sube uno para incluirlo en la ficha; solo se usa en este PDF y no se guarda en la propiedad.',
+      buttons: [
+        {
+          text: 'Subir plano',
+          handler: () => {
+            this.generarAlSubir = true;
+            this.archivo?.nativeElement.click();
+          },
+        },
+        {
+          text: 'Generar sin plano',
+          handler: () => {
+            this.confirmadoSinPlano = true;
+            this.downloadPDF();
+          },
+        },
+        { text: 'Cancelar', role: 'cancel' },
+      ],
+    });
+    await aviso.present();
   }
 
   async downloadPDF() {

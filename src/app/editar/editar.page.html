@@ -57,7 +57,7 @@
             Clasificación
           </h3>
           <ion-row>
-            <ion-col size="12" size-md="4">
+            <ion-col size="12" size-md="6">
               <ion-select [(ngModel)]="propiedad.city" required
                 label="Ciudad" label-placement="floating" fill="outline"
                 interface="popover"
@@ -67,7 +67,7 @@
                 <ion-select-option value="queretaro">Querétaro</ion-select-option>
               </ion-select>
             </ion-col>
-            <ion-col size="12" size-md="4">
+            <ion-col size="12" size-md="6">
               <ion-select [(ngModel)]="propiedad.type" required
                 label="Tipo de inmueble" label-placement="floating" fill="outline"
                 interface="popover"
@@ -77,16 +77,6 @@
                 <ion-select-option value="terreno">Terreno</ion-select-option>
                 <ion-select-option value="local">Local</ion-select-option>
                 <ion-select-option value="bodega">Bodega</ion-select-option>
-              </ion-select>
-            </ion-col>
-            <ion-col size="12" size-md="4">
-              <ion-select [(ngModel)]="propiedad.status"
-                label="Estatus" label-placement="floating" fill="outline"
-                interface="popover"
-                class="custom-select">
-                <ion-select-option value="disponible">Disponible</ion-select-option>
-                <ion-select-option value="apartado">Apartado</ion-select-option>
-                <ion-select-option value="vendido">Vendido</ion-select-option>
               </ion-select>
             </ion-col>
             <ion-col size="12" size-md="6">
@@ -141,54 +131,20 @@
                 class="custom-input">
               </ion-input>
             </ion-col>
-            <ion-col size="12">
-              <ion-input [(ngModel)]="propiedad.address"
-                label="Calle y número" label-placement="floating" fill="outline"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
           </ion-row>
         </div>
 
-        <!-- Datos del inmueble -->
+        <!-- Dirección exacta, detalles, remate y estatus, datos catastrales y legales
+             (componente compartido con Agregar) -->
+        <app-campos-propiedad [propiedad]="propiedad"></app-campos-propiedad>
+
+        <!-- Descripción y notas -->
         <div class="section-group">
           <h3 class="section-title">
-            <ion-icon name="home-outline"></ion-icon>
-            Datos del inmueble
+            <ion-icon name="document-text-outline"></ion-icon>
+            Descripción y notas
           </h3>
           <ion-row>
-            <ion-col size="12" size-md="6">
-              <ion-input [(ngModel)]="propiedad.price" type="number"
-                label="Precio" label-placement="floating" fill="outline"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
-            <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.terrainMeters" type="number"
-                label="Metros de terreno" label-placement="floating" fill="outline"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
-            <ion-col size="12" size-md="4">
-              <ion-input [(ngModel)]="propiedad.constructionMeters" type="number"
-                label="Metros de construcción" label-placement="floating" fill="outline"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
-            <ion-col size="12" size-md="4">
-            </ion-col>
-            <ion-col size="12" size-md="6">
-              <ion-input [(ngModel)]="propiedad.bedrooms" type="number"
-                label="Recámaras" label-placement="floating" fill="outline"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
-            <ion-col size="12" size-md="6">
-              <ion-input [(ngModel)]="propiedad.bathrooms" type="number"
-                label="Baños" label-placement="floating" fill="outline"
-                class="custom-input">
-              </ion-input>
-            </ion-col>
             <ion-col size="12">
               <ion-textarea [(ngModel)]="propiedad.description"
                 label="Descripción" label-placement="floating" fill="outline"
@@ -202,12 +158,6 @@
                 rows="3"
                 class="custom-textarea">
               </ion-textarea>
-            </ion-col>
-            <ion-col size="12">
-              <ion-item lines="none" class="featured-toggle">
-                <ion-checkbox [(ngModel)]="propiedad.isFeatured" slot="start"></ion-checkbox>
-                <ion-label>Destacar en el sitio público</ion-label>
-              </ion-item>
             </ion-col>
           </ion-row>
         </div>
@@ -256,6 +206,37 @@
               <ion-icon name="cloud-upload-outline"></ion-icon>
               <p>Haz clic para agregar fotos (puedes elegir varias a la vez)</p>
               <span class="upload-hint">JPG, PNG o WEBP — máx. 5MB c/u</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PLANOS Y DISTRIBUCIÓN — tabla propia (property_plans, Cloudinary). -->
+        <!-- Se suben/borran al instante; la ficha técnica usa el primero.     -->
+        <!-- ================================================================ -->
+        <div class="section-group">
+          <h3 class="section-title">
+            <ion-icon name="map-outline"></ion-icon>
+            Planos y distribución
+          </h3>
+
+          <div class="gallery-grid plan-grid" *ngIf="propiedad.plans?.length">
+            <div class="gallery-item plan-item" *ngFor="let plano of propiedad.plans">
+              <img [src]="plano.url" alt="Plano de la propiedad">
+              <ion-button class="plan-delete" size="small" color="danger" (click)="eliminarPlano(plano.id)" title="Eliminar plano">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+
+          <p class="no-images" *ngIf="!propiedad.plans?.length">Esta propiedad todavía no tiene planos.</p>
+
+          <div class="upload-box" (click)="triggerPlanosInput()">
+            <input type="file" #planosInput (change)="onPlanosSelected($event)" accept="image/*" multiple style="display: none;">
+            <div class="upload-placeholder">
+              <ion-icon name="map-outline"></ion-icon>
+              <p>Haz clic para agregar planos (puedes elegir varios a la vez)</p>
+              <span class="upload-hint">JPG, PNG o WEBP — máx. 5MB c/u, hasta 10 por propiedad</span>
             </div>
           </div>
         </div>

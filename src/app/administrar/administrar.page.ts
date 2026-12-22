@@ -5,7 +5,7 @@ import { AuthService } from '../auth.service';
 import { AlertController, ToastController } from '@ionic/angular';
 import { formatearPrecio, limpiarPrecio } from '../utils/precio.util';
 import {
-  CIUDADES_DISPONIBLES, TIPOS_DISPONIBLES, CATEGORIAS_DISPONIBLES, ESTATUS_DISPONIBLES,
+  CIUDADES_DISPONIBLES, TIPOS_DISPONIBLES, CATEGORIAS_DISPONIBLES, ESTATUS_DISPONIBLES, statusLabel,
   RECAMARAS_DISPONIBLES, BANOS_DISPONIBLES,
   cityLabel, imagenPortada,
 } from '../utils/propiedad-labels.util';
@@ -26,6 +26,7 @@ export class AdministrarPage implements OnInit {
   tiposDisponibles = TIPOS_DISPONIBLES;
   categoriasDisponibles = CATEGORIAS_DISPONIBLES;
   estatusDisponibles = ESTATUS_DISPONIBLES;
+  statusLabel = statusLabel;
   recamarasDisponibles = RECAMARAS_DISPONIBLES;
   banosDisponibles = BANOS_DISPONIBLES;
 
@@ -158,6 +159,22 @@ export class AdministrarPage implements OnInit {
     this.banosMin = null;
     this.bscador = '';
     this.aplicarFiltros();
+  }
+
+  // Cambia la disponibilidad (estatus) de una propiedad desde la lista. Solo se
+  // manda el estatus: el backend actualiza únicamente los campos que vienen.
+  cambiarEstatus(propiedad: any, nuevo: string) {
+    const anterior = propiedad.status;
+    if (!nuevo || nuevo === anterior) return;
+    propiedad.status = nuevo;
+    this.servicioBackendService.actualizarPropiedad({ code: propiedad.code, status: nuevo }).subscribe(
+      () => this.presentToast(`${propiedad.code}: ${statusLabel(nuevo)}`, 'success'),
+      (error) => {
+        console.error('Error al cambiar el estatus:', error);
+        propiedad.status = anterior; // se regresa al valor anterior
+        this.presentToast('No se pudo cambiar la disponibilidad', 'danger');
+      }
+    );
   }
 
   async eliminarPropiedad(clave: string) {

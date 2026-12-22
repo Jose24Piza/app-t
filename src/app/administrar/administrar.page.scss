@@ -343,6 +343,42 @@ ion-select{
   }
 }
 
+.header-derecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+// Disponibilidad (select o texto fijo según el rol)
+.estatus-select {
+  --padding-start: 10px;
+  --padding-end: 6px;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  min-height: 26px;
+  width: auto;
+  max-width: 130px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 20px;
+  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ecb460;
+
+  &::part(icon) { opacity: 1; margin-inline-start: 4px; }
+
+  &.estatus-disponible { color: #4cd07d; background: rgba(76, 208, 125, 0.12); }
+  &.estatus-apartado { color: #ecb460; background: rgba(236, 180, 96, 0.12); }
+  &.estatus-vendido { color: #ff6b78; background: rgba(255, 107, 120, 0.12); }
+
+  &.estatus-fijo {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+  }
+}
+
 .property-details {
   display: flex;
   justify-content: space-between;

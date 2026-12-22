@@ -243,6 +243,31 @@ ion-header[collapse="condense"] {
   }
 }
 
+// Planos y distribución (tabla "property_plans"): se ven completos (sin recortar)
+// y el botón de borrar siempre está visible (en celular no existe el "hover").
+.plan-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.plan-item {
+  aspect-ratio: 4 / 3;
+  background: #fff;
+
+  img {
+    object-fit: contain;
+  }
+
+  .plan-delete {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    margin: 0;
+    --padding-start: 6px;
+    --padding-end: 6px;
+    height: 32px;
+  }
+}
+
 .no-images {
   color: rgba(255, 255, 255, 0.5);
   font-size: 0.9rem;

@@ -41,6 +41,14 @@ private getHeaders() {
     return this.http.get(`${this.apiUrl}/${clave}`);
   }
 
+  // Igual que obtenerPropiedad, pero con el token: el backend solo manda al personal
+  // con sesión los planos y los campos internos (adeudos, datos catastrales, "mostrar
+  // al público"…) y deja ver propiedades que no están disponibles. Lo usan Editar y
+  // la ficha técnica.
+  obtenerPropiedadAdmin(clave: string): Observable<any> {
+    return this.http.get(`${this.apiUrl}/${clave}`, { headers: this.getHeaders() });
+  }
+
   // Escrituras: solo se llaman desde rutas protegidas por AuthGuard,
   // van con el token para que el backend también las valide.
   agregarPropiedad(propiedad: any): Observable<any> {
@@ -76,6 +84,21 @@ private getHeaders() {
 
   reordenarImagenes(clave: string, imageIds: number[]): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/${clave}/images/reorder`, { imageIds }, { headers: this.getHeaders() });
+  }
+
+  // ============================================
+  // PLANOS Y DISTRIBUCIÓN (tabla "property_plans", Cloudinary) — mismo esquema que
+  // las fotos: la propiedad debe existir y cada plano se sube/borra al instante.
+  // files: uno o varios File, campo de formulario "plans"
+  // ============================================
+  subirPlanos(clave: string, files: File[]): Observable<any> {
+    const formData = new FormData();
+    files.forEach(file => formData.append('plans', file, file.name));
+    return this.http.post<any>(`${this.apiUrl}/${clave}/plans`, formData, { headers: this.getHeaders() });
+  }
+
+  eliminarPlano(clave: string, planId: number): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/${clave}/plans/${planId}`, { headers: this.getHeaders() });
   }
 
   // ============================================================
